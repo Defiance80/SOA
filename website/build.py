@@ -11,6 +11,7 @@ in the "site" folder. "site" is the only folder that goes on the internet.
 
 It uses only what comes with Python, so there is nothing to install.
 """
+import hashlib
 import html
 import json
 import re
@@ -46,6 +47,17 @@ MENU = [
     ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
+
+# Where each page lives on the site. In pages and content files, keep writing links the short way,
+# such as houses.html#rolt: this list turns them into /world/houses#rolt when the site is built.
+# A page that isn't listed lives at its own name. Never change an address once people have shared it,
+# or, if you must, add the old one to "redirects" in the vercel.json at the top of the repository.
+PATHS = {
+    "index": "",
+    "places": "world/lands", "houses": "world/houses", "arsenal": "world/arsenal", "lore": "world/lore",
+    "listen": "books/listen", "thanks": "cart/thanks",
+    "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
+}
 
 # The call to action at the end of each page: a line, then two links (page, words on the button).
 NEXT = {
@@ -112,6 +124,18 @@ arsenal = load("arsenal")
 
 # The six people offered on the home page, in this order. Any id from characters.json works.
 PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
+
+
+# What the scenery behind a character shows, for people who can't see it.
+BACKDROPS = {
+    "places/lower-city": "The narrow streets and hanging lights of Utilta’s Lower City",
+    "places/utilta": "The walled capital of Utilta",
+    "places/nirarch": "The Nirarch Mountains",
+    "places/uwell": "The buried cities of Uwell",
+    "scenes/lesson": "Aelayla’s library by candlelight",
+    "scenes/wren": "A four-masted airship over a cold grey sea",
+    "scenes/khalderis": "The dead city of Khalderis",
+}
 
 
 def check_content():
@@ -188,10 +212,10 @@ def character_stage():
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
-  <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="" loading="lazy">
+  <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" loading="lazy">
   <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
   <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" loading="lazy">
-    <img class="close" src="assets/img/people/{c["id"]}.webp" alt="" loading="lazy">
+    <img class="close" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, seen close up" loading="lazy">
     <button class="nearer" type="button">Look closer</button></div>
   <div class="about framed">
     {seal_of(house)}
@@ -210,7 +234,7 @@ def party():
     chosen = [next(c for c in characters if c["id"] == name) for name in PARTY]
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{c["id"]}" aria-controls="who-{c["id"]}" style="--light:{c["light"]}">'
-        f'<img class="standing" src="assets/img/figures/{c["id"]}.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/{c["id"]}.webp" alt="" loading="lazy">'
+        f'<img class="standing" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" height="1080" loading="lazy"><img class="face" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, portrait" loading="lazy">'
         f'<span>{safe(c["name"].split()[0])}</span></button>' for c in chosen)
     panels = "".join(f'''
 <article class="who" role="tabpanel" id="who-{c["id"]}" aria-labelledby="tab-{c["id"]}" style="--light:{c["light"]}">
@@ -254,7 +278,7 @@ def newsletter_window():
         return ""
     return f'''<dialog class="letter" aria-labelledby="letter-title">
   <button class="shut-it" type="button" aria-label="Close">×</button>
-  <img src="assets/img/scenes/black-queen-small.webp" alt="" width="480" height="270" loading="lazy">
+  <img src="assets/img/scenes/black-queen-small.webp" alt="Aesir and Kha’Taar in the film Khalderis: The Black Queen" width="480" height="270" loading="lazy">
   <h2 id="letter-title">Hear it first</h2>
   <p>New films, news of the books, and the day they ship.</p>
   {signup("window")}
@@ -313,10 +337,10 @@ def feature():
 def theatre():
     """The gallery: one large frame, and small pictures that change what is in it."""
     films = "".join(
-        f'<li><a id="film-{f["id"]}" href="#film-{f["id"]}"><img src="assets/img/scenes/{f["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(f["title"])}</span></a>'
+        f'<li><a id="film-{f["id"]}" href="#film-{f["id"]}"><img src="assets/img/scenes/{f["id"]}-small.webp" alt="{safe(f["alt"])}" width="480" height="270" loading="lazy"><span>{safe(f["title"])}</span></a>'
         f'<template><div>{cue(f)}</div><p>{about_film(f)}</p></template></li>' for f in media["films"])
     scenes = "".join(
-        f'<li><a id="scene-{s["id"]}" href="#scene-{s["id"]}"><img src="assets/img/scenes/{s["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(s["title"])}</span></a>'
+        f'<li><a id="scene-{s["id"]}" href="#scene-{s["id"]}"><img src="assets/img/scenes/{s["id"]}-small.webp" alt="{safe(s["alt"])}" width="480" height="270" loading="lazy"><span>{safe(s["title"])}</span></a>'
         f'<template><div><img src="assets/img/scenes/{s["id"]}.webp" alt="{safe(s["alt"])}"></div><p><b>{safe(s["title"])}</b></p></template></li>' for s in media["scenes"])
     first = media["films"][0]
     return f'''
@@ -334,9 +358,9 @@ def gallery_row():
 
 
 def character_roster():
-    items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt=""><span>{safe(c["name"].split()[0])}</span></a></li>'
+    items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
-    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt=""><span>Sealed</span></div></li>' for n in (1, 2, 3)]
+    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (1, 2, 3)]
     return "".join(items)
 
 
@@ -344,7 +368,7 @@ def house_list():
     out = []
     for h in houses:
         members = [c for c in characters if c["house"] == h["id"]]
-        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]}"><img src="assets/img/figures/{c["id"]}.webp" alt="" height="1080" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c in members)
+        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]}"><img src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" height="1080" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c in members)
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section class="house" id="{h["id"]}" style="--light:{h["light"]}">
@@ -443,7 +467,7 @@ def glossary_list():
 
 
 def seal_row():
-    return "".join(f'<a href="houses.html#{h["id"]}"><img src="assets/img/seal-{h["id"]}.webp" alt="" width="520" height="520" loading="lazy"><span>{safe(h["name"][6:])}</span></a>' for h in houses)
+    return "".join(f'<a href="houses.html#{h["id"]}"><img src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["beast"].lower())}" width="520" height="520" loading="lazy"><span>{safe(h["name"][6:])}</span></a>' for h in houses)
 
 
 def shots():
@@ -453,13 +477,13 @@ def shots():
 
 def weapons():
     return "".join(
-        f'<article style="--light:{w["light"]}" id="{w["id"]}"><p class="huge" aria-hidden="true">{safe(w["name"])}</p>'
+        f'<article style="--light:{w["light"]}" id="{w["id"]}"><i class="wheel" aria-hidden="true"></i>'
         f'<img src="assets/img/tech/{w["id"]}.webp" alt="{safe(w["alt"])}" width="{w["size"][0]}" height="{w["size"][1]}" loading="lazy">'
         f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in arsenal["weapons"])
 
 
 def stones():
-    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in arsenal["stones"])
+    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="{safe(s["alt"])}" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in arsenal["stones"])
 
 
 def onward(name):
@@ -504,9 +528,63 @@ def page_body(name):
     return body + onward(name)
 
 
+def path_of(name):
+    """The part of the address after the domain: "/" for home, "/world/houses" for the houses."""
+    return "/" + PATHS.get(name, name)
+
+
 def page_address(name):
-    """The full address of one page. The home page is the bare address, with no index.html."""
-    return f"{ADDRESS}/" if name == "index" else f"{ADDRESS}/{name}.html"
+    """The full address of one page, with no index.html and no .html."""
+    return ADDRESS + path_of(name)
+
+
+def trail(name):
+    """Tells search engines which page this one sits under, so a result can read "World > Houses"."""
+    parts = path_of(name).strip("/").split("/")
+    parent = next((page for page in MENU if path_of(page[0]) == "/" + parts[0]), None)
+    here = next((page for page in MENU if page[0] == name), None)
+    if len(parts) < 2 or not parent or not here:
+        return ""
+    steps = [("Shadows of Ascension", "index"), (parent[1], parent[0]), (here[1], name)]
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": label, "item": page_address(page)} for n, (label, page) in enumerate(steps, 1)]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
+
+
+def finish(page):
+    """The last step for every page: short links become full addresses.
+
+    Links and files start with "/", which means "from the top of the site". Without it, a page
+    inside /world would look for its pictures in /world/assets and find nothing.
+    The style sheets and scripts also get a stamp made from their contents (?v=...). Browsers keep
+    them for a year, and a changed file has a new stamp, so visitors never see an old one.
+    """
+    page = re.sub(r'(href=")([a-z0-9-]+)\.html(?=["#?])', lambda m: m[1] + path_of(m[2]), page)
+
+    def stamp(m):
+        file = m[1]
+        if file.endswith((".css", ".js")):
+            file += "?v=" + hashlib.sha256((SITE / file).read_bytes()).hexdigest()[:8]
+        return "/" + file
+    return re.sub(r'(?<=[="\'(])(assets/[^"\')\s]+)', stamp, page)
+
+
+def check_links(finished):
+    """Stop if a link leads to a page, or a spot on a page, that doesn't exist."""
+    ids = {path_of(name): set(re.findall(r'\b(?:id|data-land)="([^"]+)"', page)) for name, page in finished.items()}
+    for name, page in finished.items():
+        for path, spot in re.findall(r'href="(/[^"#?]*|)(?:#([^"]*))?"', page):
+            if path.startswith("/assets/"):
+                if not (SITE / path[1:]).exists():
+                    raise SystemExit(f"The {name} page asks for {path}, and there is no such file.")
+            elif (path or path_of(name)) not in ids or (spot and spot not in ids[path or path_of(name)]):
+                raise SystemExit(f"The {name} page links to {path}{'#' + spot if spot else ''}, and there is nothing there.")
+        for file in re.findall(r'(?:src|data-film|data-small)="/(assets/[^"?]+)', page):
+            if not (SITE / file).exists():
+                raise SystemExit(f"The {name} page asks for {file}, and there is no such file.")
+        for picture in re.findall(r"<img\b[^>]*>", page):
+            if not re.search(r'\balt="[^"]', picture):
+                raise SystemExit(f"A picture on the {name} page has no alt text: {picture[:120]}")
 
 
 def full_page(name, title, description, body):
@@ -517,7 +595,7 @@ def full_page(name, title, description, body):
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
              "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
              "legal_links": "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in LEGAL),
-             "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
+             "trail": trail(name), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -526,9 +604,15 @@ def full_page(name, title, description, body):
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
     finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + LEGAL}
+    finished = {name: finish(page) for name, page in finished.items()}
+    check_links(finished)
     for name, page in finished.items():
-        (SITE / f"{name}.html").write_text(page, encoding="utf-8")
-        print("built", f"site/{name}.html")
+        # /world/houses is saved as world/houses/index.html. Every web server shows a folder's index.html
+        # without naming it, and that is what keeps the address clean.
+        file = SITE / PATHS.get(name, name) / "index.html"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(page, encoding="utf-8")
+        print("built", file.relative_to(HERE))
     # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
     rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name in finished)
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")

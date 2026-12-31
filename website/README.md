@@ -9,10 +9,31 @@
 
 The Arsenal page is written in `content/arsenal.json`: the five things a visitor can send at the force field ("shots"), the weapons and the stones. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
 
+## The theme music
+
+The song is `site/assets/audio/theme.mp3`, a 62-second loop cut from "Iron and Incantation". The last two seconds are blended into the first two, so nobody hears where it starts over. The code is the block "The theme music" in `site/assets/site.js`.
+
+- **Why it may stay silent at first:** phones and most browsers block sound until the visitor touches the page. The first press (usually "Break the seal") starts it.
+- **Volume:** `VOLUME`, from 0 to 1. **Turn it off for everyone:** delete that block.
+- It goes quiet by itself when a film or a reading plays, and when the visitor leaves the tab.
+
 ## See it on your computer
 Run `python -m http.server 8000 -d site`, then open http://localhost:8000 in your browser.
-Opening the files by double-click works too, but the gold on the home page stays still.
-Browsers block a page opened straight from disk from loading some files.
+Opening the files by double-click doesn't work: the pages ask for their pictures "from the top of the site", and a file on its own has no top.
+
+## Page addresses
+
+| Address | What is there |
+|---|---|
+| `/` | Home |
+| `/world`, then `/world/lands`, `/world/houses`, `/world/arsenal`, `/world/lore` | The map, and everything about the world under it |
+| `/characters`, `/gallery`, `/books` | People, films, books |
+| `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
+
+- **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.
+- **Why no .html shows:** each page is saved as an `index.html` in its own folder, and web servers show a folder's `index.html` without naming it. `cleanUrls` in `vercel.json` also forwards anyone who types the long form.
+- **Old addresses keep working** through `redirects` in `vercel.json` at the top of the repository. If you ever move a page, add its old address there.
+- The build stops with a message if a link leads nowhere, a file is missing, or a picture has no alt text.
 
 ## Put it on Vercel
 Vercel watches this repository and publishes the `main` branch by itself. Connect it once:
@@ -30,7 +51,7 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
 - `content/places.json` holds every country, with its kingdom or ruler in `"power"` and its cities inside `"places"`. It feeds the map labels, the list beside the map and the Lands and cities page together, so you change a word once.
 - `content/outlines.json` holds the shape that lights up: a list of points, across then down, counted in pixels of `map.webp` (1462 x 2200). `M` starts a shape, `L` draws a line to the next point and `Z` closes it. If the map picture is ever redrawn, these need tracing again.
 - A country with no outline (Fame) still gets its words, but no light on the map.
-- Every `"id"` is a link. `places.html#uwell` opens the page at Uwell.
+- Every `"id"` is a link. `places.html#uwell` in a link opens the lands page at Uwell.
 
 ## Add a film or a scene
 1. Put two pictures in `site/assets/img/scenes/`: `my-film.webp` (1280 x 720 or larger) and `my-film-small.webp` (480 x 270).

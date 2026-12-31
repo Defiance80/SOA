@@ -13,9 +13,9 @@
     {"id": "pistols", "name": "Laser pistols", "light": "#ff3b30", "size": [1500, 1180], "tag": "Carried in pairs", "alt": "Two short laser pistols with leather-wrapped grips, red light in their barrels and blue crystals above the triggers", "text": "Short, quick and kept two to a set. The same red light as the rifle, close enough to see who is holding it."}
   ],
   "stones": [
-    {"id": "orma", "name": "Orma", "light": "#3aa0ff", "text": "A glowing mineral that runs lamps, engines and weapons. In its natural form it heats homes and powers pacers. Drunk by the desperate, it is a drug."},
-    {"id": "red", "name": "Red Orma", "light": "#ff3b30", "text": "Far rarer than the blue. It is feared, and forbidden everywhere."},
-    {"id": "amber", "name": "Amber cores", "light": "#f3a93a", "text": "Set in the great boring engines of Karkadann, where they find raw Orma in the rock and cut it out."},
-    {"id": "speaking", "name": "Speaking stones", "light": "#c9d6f2", "text": "Smoked black crystal with a thread of pale light asleep inside. Speak into one and its twin answers in the same breath, however far away. Nobody knows how they work."}
+    {"id": "orma", "alt": "A cluster of glowing blue Orma crystals", "name": "Orma", "light": "#3aa0ff", "text": "A glowing mineral that runs lamps, engines and weapons. In its natural form it heats homes and powers pacers. Drunk by the desperate, it is a drug."},
+    {"id": "red", "alt": "A cluster of glowing red Orma crystals", "name": "Red Orma", "light": "#ff3b30", "text": "Far rarer than the blue. It is feared, and forbidden everywhere."},
+    {"id": "amber", "alt": "Tall amber crystals with a warm glow", "name": "Amber cores", "light": "#f3a93a", "text": "Set in the great boring engines of Karkadann, where they find raw Orma in the rock and cut it out."},
+    {"id": "speaking", "alt": "Smoked black crystals with a thread of pale light inside", "name": "Speaking stones", "light": "#c9d6f2", "text": "Smoked black crystal with a thread of pale light asleep inside. Speak into one and its twin answers in the same breath, however far away. Nobody knows how they work."}
   ]
 }

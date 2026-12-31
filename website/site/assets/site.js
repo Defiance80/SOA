@@ -3,6 +3,7 @@
 document.documentElement.classList.add('js');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const ROOT = new URL('.', document.currentScript.src).href;      // the assets folder, wherever the site lives
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Menu button on phones ---------- */
@@ -233,8 +234,11 @@ if ($('.hero')) {
     pair.style.setProperty('--mx', (e.clientX / innerWidth - .5) * -26 + 'px');      // the brothers shift a little
     pair.style.setProperty('--my', (e.clientY / innerHeight - .5) * -12 + 'px');     // with the mouse, like layers of a stage
   });
+  // The picture shows at once. The film comes after the page has loaded, in a smaller size on phones.
+  const fetchFilm = () => { film.src = innerWidth < 901 ? film.dataset.small : film.dataset.film; if (!halted && !document.body.classList.contains('past-hero')) play(); };
   let halted = calm;                                  // visitors who asked for less motion get the still picture
-  if (calm) film.pause();
+  if (calm) film.preload = 'none';
+  if (document.readyState === 'complete') fetchFilm(); else addEventListener('load', fetchFilm);
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
   b.addEventListener('click', () => { halted = !film.paused; halted ? film.pause() : play(); });
   new IntersectionObserver(([e]) => {
@@ -292,6 +296,78 @@ const remember = (key, value) => { try { localStorage.setItem(key, value); } cat
   $$('.signup').forEach(f => f.addEventListener('submit', () => { remember('letter', 'joined'); if (letter && letter.open) letter.close(); }));
 }
 
+/* ---------- The theme music ----------
+   The song loops for as long as the visitor stays, and the logo on the home page
+   glows with its drums. Browsers refuse to make sound until the visitor touches
+   the page, so the song asks at once and, if refused, starts on the first press.
+   The four bars in the header turn it off, and that choice is remembered. */
+if (window.AudioContext) {
+  const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5, VOLUME = .32;
+  let want = recall('music') !== 'off', film = false, ctx, level, ear, song, began = 0, loading, sleep;
+  if (navigator.connection && navigator.connection.saveData && recall('music') !== 'on') want = false;
+  b.hidden = false;
+  const heard = () => !!song && ctx.state === 'running' && want && !film;
+  const label = () => { b.setAttribute('aria-pressed', heard()); b.title = heard() ? 'Turn the music off' : 'Turn the music on'; };
+  const load = async () => {
+    const bytes = await (await fetch(ROOT + 'audio/theme.mp3')).arrayBuffer(), sound = await ctx.decodeAudioData(bytes);
+    song = ctx.createBufferSource(); song.buffer = sound;
+    song.loop = true; song.loopStart = .1; song.loopEnd = .1 + LOOP;       // the file runs a little past the loop at both ends, so no gap is heard
+    let at = 0; try { at = +sessionStorage.songAt || 0; } catch {}          // carry on from the page before
+    song.connect(level); song.start(0, .1 + at % LOOP); began = ctx.currentTime - at % LOOP;
+  };
+  const update = () => {
+    clearTimeout(sleep);
+    if (want && !film && !document.hidden) {
+      if (!ctx) {
+        ctx = new AudioContext(); level = ctx.createGain(); ear = ctx.createAnalyser(); level.gain.value = 0;
+        ear.fftSize = 1024; ear.smoothingTimeConstant = .5; level.connect(ear); ear.connect(ctx.destination);
+        ctx.onstatechange = () => { label(); pulse(); };
+      }
+      ctx.resume().catch(() => {});
+      loading = loading || load().then(() => { label(); pulse(); }, () => { b.hidden = true; });
+      level.gain.setTargetAtTime(VOLUME, ctx.currentTime, .5);
+    } else if (ctx) {
+      level.gain.setTargetAtTime(0, ctx.currentTime, .12);
+      sleep = setTimeout(() => ctx.suspend(), 700);
+    }
+    label();
+  };
+  b.addEventListener('click', () => {
+    if (heard()) want = false; else { want = true; film = false; }
+    remember('music', want ? 'on' : 'off'); update();
+  });
+  const first = e => { if (want && !heard() && !e.target.closest('.sound,.cue,[data-watch],video,audio')) update(); };
+  for (const n of ['click', 'touchend', 'keydown']) document.addEventListener(n, first, { passive: true });
+
+  // A film or a reading always wins. The music comes back when it stops.
+  const loud = () => $$('video,audio').some(m => !m.paused && !m.muted) || !!$('.player iframe');
+  const giveWay = () => { const now = loud(); if (now !== film) { film = now; update(); } };
+  for (const n of ['play', 'pause', 'ended', 'volumechange']) document.addEventListener(n, giveWay, true);
+  $$('.player').forEach(p => new MutationObserver(giveWay).observe(p, { childList: true }));
+  document.addEventListener('visibilitychange', update);
+  addEventListener('pagehide', () => { if (song) try { sessionStorage.songAt = (ctx.currentTime - began) % LOOP; } catch {} });
+
+  // The logo listens to the low notes only: that is where the drums are.
+  let beating = false, usual = 0, glow = 0;
+  const pulse = () => {
+    if (!logo || calm || beating || !heard()) return;
+    beating = true; const bins = new Uint8Array(ear.frequencyBinCount);
+    const step = () => {
+      ear.getByteFrequencyData(bins);
+      const drum = (bins[1] + bins[2] + bins[3]) / 3;
+      usual += (drum - usual) * .03;                                        // how loud the drums have been lately
+      const hit = Math.min(1, Math.max(0, (drum - usual - 4) / 22));        // so only a sudden hit counts, not a loud stretch
+      glow += (hit - glow) * (hit > glow ? .4 : .06);                      // quick to light, slow to fade, so it never flickers
+      if (heard() || glow > .01) requestAnimationFrame(step); else { beating = false; glow = 0; }
+      logo.style.setProperty('--beat', glow.toFixed(3));
+    };
+    step();
+  };
+  // The page itself comes first: the song is fetched once everything else has arrived.
+  const begin = () => { if (want) update(); };
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+}
+
 /* ---------- Films ----------
    A film is a picture until someone presses it. Then the picture is swapped for
    the real player, with sound. Vimeo is only contacted at that moment. */
@@ -340,7 +416,7 @@ if ($('.orbit')) (async () => {
   const screen = $('.orbit'), canvas = $('canvas', screen), disc = $('.disc', screen);
   let lost = false;
   const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
-  const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const picture = async name => createImageBitmap(await (await fetch(ROOT + 'img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   // The chart's pictures are heavy, so they wait until the visitor is nearly there.
   await new Promise(near => { const w = new IntersectionObserver(([e]) => { if (e.isIntersecting) { w.disconnect(); near(); } }, { rootMargin: '900px' }); w.observe(screen); });
   let relief, stone, gl;
@@ -457,7 +533,7 @@ if ($('.orbit')) (async () => {
 if ($('.range')) {
   const box = $('.range'), c = $('canvas', box), g = c.getContext('2d'), W = c.width, H = c.height;
   const X = 850, Y = 262, R = 205, START = 60;          // the middle of the field, its size, and where shots begin
-  const guard = new Image(); guard.src = 'assets/img/tech/guard.webp';
+  const guard = new Image(); guard.src = ROOT + 'img/tech/guard.webp';
   const kind = {
     bullet: { color: '#ffd08a', time: .55 }, steel: { color: '#cfd8dc', time: .8 },
     laser: { color: '#ff3b30', time: .12 }, plasma: { color: '#4aaeff', time: .6 }, arrow: { color: '#57f0b4', time: .7 }

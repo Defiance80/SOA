@@ -25,12 +25,13 @@
 <meta name="theme-color" content="#050b09">
 <link rel="icon" href="assets/img/seal-dakshad.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+{{trail}}<link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="on-{{name}}">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="home" href="index.html"><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></a>
+  <a class="home" href="index.html"><img src="assets/img/logo-small.webp" alt="Shadows of Ascension, home page" width="320" height="103"></a>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Theme music" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">{{links}}</nav>
 </header>
@@ -39,7 +40,7 @@
 </main>
 <footer>
   {{newsletter_footer}}
-  <img src="assets/img/logo.webp" alt="" width="845" height="272" loading="lazy">
+  <img src="assets/img/logo-small.webp" alt="Shadows of Ascension logo in gold letters" width="320" height="103" loading="lazy">
   <nav aria-label="Footer">{{links}}</nav>
   <nav class="fine" aria-label="Legal">{{legal_links}}<button type="button" class="link" data-cookies>Cookie choices</button></nav>
   <p>© 2026 Cory Austin. All rights reserved. A work of fiction.</p>
