@@ -169,7 +169,7 @@ if ($('.hero')) {
   const label = () => { b.textContent = film.paused ? 'Play the film' : 'Pause the film'; };
   const play = () => film.play().catch(() => {});      // some phones refuse until the visitor taps
   let halted = calm;                                  // visitors who asked for less motion get the still picture
-  if (calm) { film.removeAttribute('autoplay'); film.pause(); }
+  if (calm) film.pause();
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
   b.addEventListener('click', () => { halted = !film.paused; halted ? film.pause() : play(); });
   new IntersectionObserver(([e]) => {

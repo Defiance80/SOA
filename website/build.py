@@ -81,13 +81,15 @@ def check_content():
         for key in "xywh":
             if type(place[key]) not in (int, float):
                 raise SystemExit(f'The "{key}" of {place["name"]} must be a number without quotes.')
+    if not media["films"] and not media["scenes"]:
+        raise SystemExit("media.json needs at least one film or scene for the home page.")
     known = {c["id"] for c in characters}
     for name in PARTY:
         if name not in known:
             raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
     pages = {f"{page[0]}.html" for page in MENU}
     for item in questions:
-        if item["link"] not in pages:
+        if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
     terms = {entry["term"] for part in glossary for entry in part["entries"]}
     for group in factions:
