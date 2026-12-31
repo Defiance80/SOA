@@ -74,6 +74,7 @@ function order(lines, site) {
   const note = { ship_by: shop.ship_by, books: lines.map(l => `${l.count} x ${l.book.name}`).join(', ') };
   return {
     mode: 'payment',
+    payment_method_types: ['card'],                    // cards, Apple Pay and Google Pay: they succeed or fail on the spot
     line_items: lines.map(({ book, count }) => ({
       quantity: count,
       price_data: {
@@ -124,7 +125,7 @@ module.exports = async (req, res) => {
     const session = await stripe('/v1/checkout/sessions', order(lines, site));
     return say(200, { url: session.url });
   } catch (error) {
-    console.error('checkout:', error.message);         // shows in Vercel's logs, never to the visitor
+    console.error('checkout:', error.message.replace(/\b(sk|rk)_\w+\S*/g, '[key]'));         // shows in Vercel's logs, never to the visitor
     if (error.status === 404) return say(404, { error: 'No such order.' });
     return say(502, { error: 'The payment page did not open. Nothing was charged. Please try again in a minute.' });
   }

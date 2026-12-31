@@ -56,6 +56,7 @@ Run `build.py` after any change.
 - Production: a key that starts with `rk_live_`. The public site ignores test keys, and takes orders only when `open` is `true`.
 
 A restricted key (`rk_`) with only "Checkout Sessions: Write" is enough, and does the least harm if it ever leaks.
+Before opening, add a rate limit for `/api/checkout` in Vercel under Firewall, so a bot can't flood it.
 Vercel reads a new or changed key on the next deployment, not right away.
 
 Test the till with `node --test api-tests/checkout.test.js` from the top of the repository.

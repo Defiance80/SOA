@@ -114,6 +114,11 @@ def check_content():
         date.fromisoformat(shop["ship_by"])
     except (TypeError, ValueError):
         raise SystemExit('"ship_by" in shop.json must look like "2027-03-31": year, month, day.')
+    ids = [book["id"] for book in shop["books"]]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("Two books in shop.json share an id, so the cart could not tell them apart.")
+    if not shop["countries"] or not all(re.fullmatch(r"[A-Z]{2}", code) for code in shop["countries"]):
+        raise SystemExit('"countries" in shop.json needs at least one two-letter country code, such as "US".')
     prices = [(book["name"], book["price_cents"], 1) for book in shop["books"]] + [("shipping", shop["shipping_cents"], 0)]
     for name, cents, least in prices:
         if cents is not None and (type(cents) is not int or cents < least):

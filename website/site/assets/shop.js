@@ -20,6 +20,7 @@
     purse.hidden = !n; purse.textContent = `Cart (${n})`;
   };
   count();
+  addEventListener('storage', () => { cart = read(); count(); });     // changed in another tab
 
   const ask = async (address, options) => {
     const answer = await fetch(address, { signal: AbortSignal.timeout(20000), ...options });
@@ -37,6 +38,7 @@
       const button = one('button', offer), id = offer.dataset.book, most = +offer.dataset.most, said = one('[role=status]', offer);
       offer.hidden = false;
       button.addEventListener('click', () => {
+        cart = read();                                 // another tab may have changed it
         const had = cart[id] || 0;
         cart[id] = Math.min(most, had + 1); keep();
         said.innerHTML = '<a href="cart.html">See your cart</a>';
@@ -68,6 +70,7 @@
     };
     rows.forEach(row => row.addEventListener('click', e => {
       const b = e.target.closest('button'), id = row.dataset.book; if (!b) return;
+      cart = read(); if (!cart[id]) return draw();
       cart[id] = b.dataset.step ? cart[id] + +b.dataset.step : 0;
       if (!cart[id]) delete cart[id];
       wrong.textContent = ''; keep(); draw();
@@ -85,7 +88,7 @@
     });
     const ready = () => { pay.disabled = false; pay.textContent = 'Go to payment'; };
     addEventListener('pageshow', e => { if (e.persisted) { cart = read(); count(); ready(); draw(); } });   // back from Stripe
-    addEventListener('storage', () => { cart = read(); count(); if (state) draw(); });                      // changed in another tab
+    addEventListener('storage', () => { if (state) draw(); });
     shop().then(s => {
       state = s; one('.trial').hidden = s !== 'test';
       const sold = rows.map(r => r.dataset.book);

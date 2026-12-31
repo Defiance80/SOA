@@ -2,8 +2,8 @@
    Run from the top of the repository:  node --test api-tests/checkout.test.js */
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http');
 const shop = require('../website/content/shop.json');
-Object.assign(shop, { open: true, shipping_cents: 500, contact_email: 'shop@example.com', sales_tax: false, ship_by: '2027-03-31', most_per_book: 10 });
-shop.books[0].price_cents = 1000; shop.books[1].price_cents = null;      // made-up numbers. Book Two has no price
+Object.assign(shop, { open: true, shipping_cents: 500, contact_email: 'shop@example.com', sales_tax: false, ship_by: '2027-02-14', most_per_book: 10 });
+shop.books[0].price_cents = 1234; shop.books[1].price_cents = null;      // made-up numbers. Book Two has no price
 
 let asked, reply;
 const fakeStripe = http.createServer((q, r) => {
@@ -23,7 +23,7 @@ test.before(async () => {
 });
 test.after(() => { fakeStripe.close(); till.close(); });
 test.beforeEach(() => {
-  asked = null; reply = { data: { url: 'https://checkout.stripe.com/x' } }; shop.open = true; shop.sales_tax = false;
+  asked = null; reply = { data: { url: 'https://checkout.stripe.com/' + Math.random() } }; shop.open = true; shop.sales_tax = false;
   process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.VERCEL_ENV = 'preview';
 });
 const state = async () => (await (await fetch(base + '/api/checkout')).json()).shop;
@@ -46,14 +46,14 @@ test('closed while a detail is missing', async () => {
 });
 test('the price comes from shop.json and the order carries the promise', async () => {
   const answer = await buy({ 'book-1': 2 });
-  assert.deepEqual(await answer.json(), { url: 'https://checkout.stripe.com/x' });
+  assert.deepEqual(await answer.json(), reply.data);
   const f = asked.form;
   assert.equal(asked.url, '/v1/checkout/sessions'); assert.equal(asked.key, 'Bearer sk_test_x');
-  assert.equal(f['line_items[0][price_data][unit_amount]'], '1000'); assert.equal(f['line_items[0][quantity]'], '2');
+  assert.equal(f['line_items[0][price_data][unit_amount]'], '1234'); assert.equal(f['line_items[0][quantity]'], '2');
   assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '500');
   assert.equal(f['shipping_address_collection[allowed_countries][0]'], 'US');
-  assert.match(f['custom_text[submit][message]'], /ship by March 31, 2027.*shop@example\.com/);
-  assert.equal(f['payment_intent_data[metadata][ship_by]'], '2027-03-31');
+  assert.match(f['custom_text[submit][message]'], /ship by February 14, 2027.*shop@example\.com/);
+  assert.equal(f['payment_intent_data[metadata][ship_by]'], '2027-02-14');
   assert.equal(f.success_url, base + '/thanks.html?order={CHECKOUT_SESSION_ID}');
   assert.equal(f['automatic_tax[enabled]'], undefined);
 });
@@ -80,6 +80,7 @@ test('an order can be checked, and nothing personal comes back', async () => {
   for (const [session, want] of [[{ status: 'complete', payment_status: 'paid' }, 'paid'], [{ status: 'complete', payment_status: 'unpaid' }, 'waiting'], [{ status: 'open', payment_status: 'unpaid' }, 'unpaid']]) {
     reply = { data: { ...session, customer_details: { email: 'reader@example.com' } } };
     assert.deepEqual(await check('cs_test_abc'), [200, { status: want }]);
+    assert.deepEqual([asked.method, asked.url, asked.key], ['GET', '/v1/checkout/sessions/cs_test_abc', 'Bearer sk_test_x']);
   }
   asked = null; assert.equal((await check('../customers'))[0], 404); assert.equal(asked, null);
 });
