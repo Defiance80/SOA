@@ -1,6 +1,7 @@
 [
   {
     "id": "dakshad",
+    "light": "#c98a3c",
     "name": "House Dakshad",
     "beast": "The hawk",
     "seat": "Utilta",
@@ -13,6 +14,7 @@
   },
   {
     "id": "sulph",
+    "light": "#a86f4a",
     "name": "House Sulph",
     "beast": "The bear",
     "seat": "Utilta",
@@ -25,6 +27,7 @@
   },
   {
     "id": "rolt",
+    "light": "#d8324a",
     "name": "House Rolt",
     "beast": "The lion",
     "seat": "Solspire",
@@ -37,6 +40,7 @@
   },
   {
     "id": "aisech",
+    "light": "#3fc38b",
     "name": "House Aisech",
     "beast": "The cobra",
     "seat": "Shadewalk, City Two of Uwell",
@@ -49,6 +53,7 @@
   },
   {
     "id": "altheron",
+    "light": "#8f97a8",
     "name": "House Altheron",
     "beast": "The dragon",
     "seat": "Unrecorded",

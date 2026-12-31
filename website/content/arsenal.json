@@ -1,0 +1,21 @@
+{
+  "shots": [
+    {"id": "bullet", "name": "A bullet", "end": "Stopped", "text": "It is metal, it is fast, and no one is holding it. The field turns it to scrap. That is why you will not see one on Eloquence."},
+    {"id": "steel", "name": "Plain steel", "end": "Stopped", "text": "A field of force stops metal. A sword with nothing in it but an edge stops with the rest."},
+    {"id": "laser", "name": "Laser", "end": "Through", "text": "A thread of red light, thin as wire and perfectly straight. There is no metal in it to stop."},
+    {"id": "plasma", "name": "Plasma", "end": "Through", "text": "Burning blue, thrown from a cell of Orma. The field was built for metal, and this is not metal."},
+    {"id": "arrow", "name": "A gifted arrow", "end": "Through", "text": "Someone held it first. A gifted hand can leave its power in an arrow or a blade, and the field cannot tell where the metal ends and the person begins."}
+  ],
+  "weapons": [
+    {"id": "laser", "name": "Laser rifle", "light": "#ff3b30", "size": [1500, 308], "tag": "Damascus issue", "alt": "A long dark rifle with a red line of light along its barrel, a scope, and a blue crystal set in brass", "text": "A thread of red light reaches out, touches a breastplate, and the rider folds. Then the thread moves to the next. Damascus sends its soldiers out with these."},
+    {"id": "plasma", "name": "Plasma rifle", "light": "#3aa0ff", "size": [1500, 382], "tag": "Ship’s locker", "alt": "A heavy brass and iron rifle with a glass cell of raw blue crystal crackling at the breech", "text": "Long and heavy, with a cell glowing blue at the breech. It fires a line of blue that throws an armored man off his feet."},
+    {"id": "palace", "name": "Solspire watch rifle", "light": "#f3c65a", "size": [1500, 270], "tag": "Utilta, palace guard", "alt": "An elegant long rifle with a copper-ribbed barrel, a glowing pale crystal, and a gold sunburst set in its wooden stock", "text": "The barrel is ribbed in copper coil and ticks at the vents as it cools. It can put a needle of light through a breastplate at three hundred paces and leave the corridor smelling of a lightning strike. Most of Utilta will live and die without seeing one fired."},
+    {"id": "pistols", "name": "Laser pistols", "light": "#ff3b30", "size": [1500, 1180], "tag": "Carried in pairs", "alt": "Two short laser pistols with leather-wrapped grips, red light in their barrels and blue crystals above the triggers", "text": "Short, quick and kept two to a set. The same red light as the rifle, close enough to see who is holding it."}
+  ],
+  "stones": [
+    {"id": "orma", "alt": "A cluster of glowing blue Orma crystals", "name": "Orma", "light": "#3aa0ff", "text": "A glowing mineral that runs lamps, engines and weapons. In its natural form it heats homes and powers pacers. Drunk by the desperate, it is a drug."},
+    {"id": "red", "alt": "A cluster of glowing red Orma crystals", "name": "Red Orma", "light": "#ff3b30", "text": "Far rarer than the blue. It is feared, and forbidden everywhere."},
+    {"id": "amber", "alt": "Tall amber crystals with a warm glow", "name": "Amber cores", "light": "#f3a93a", "text": "Set in the great boring engines of Karkadann, where they find raw Orma in the rock and cut it out."},
+    {"id": "speaking", "alt": "Smoked black crystals with a thread of pale light inside", "name": "Speaking stones", "light": "#c9d6f2", "text": "Smoked black crystal with a thread of pale light asleep inside. Speak into one and its twin answers in the same breath, however far away. Nobody knows how they work."}
+  ]
+}

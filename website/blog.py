@@ -6,9 +6,10 @@ TO ADD A POST
    The title is added for you as the page's only h1, so never write an h1 here.
    Link names and places to their own pages, link at least one other post, and close
    with a call to action: <aside class="step"><p>One line.</p><a class="plaque" href="books.html">See Book One</a></aside>
-2. Put the top picture in site/assets/img/blog/ twice: my-picture.webp (1700 wide)
+2. Put the top picture in site/assets/img/blog/ three times: my-picture.webp (1700 wide),
+   my-picture-small.webp (900 wide, for phones and the list of posts, so pages open fast)
    and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
-3. Add the post to content/posts.json. Its "id" becomes the page's address.
+3. Add the post to content/posts.json. Its "id" becomes the address: /blog/my-post.
 4. Run build.py.
 
 Each post has its own title, description and picture description (the "alt" text),
@@ -43,7 +44,7 @@ def check(taken):
             raise SystemExit(f'posts.json: the date of "{post["id"]}" should look like 2026-12-31.')
         words = HERE / "pages" / "posts" / f'{post["id"]}.html'
         pictures = HERE / "site" / "assets" / "img" / "blog"
-        for file in (words, pictures / f'{post["image"]}.webp', pictures / f'{post["image"]}-share.jpg'):
+        for file in (words, pictures / f'{post["image"]}.webp', pictures / f'{post["image"]}-small.webp', pictures / f'{post["image"]}-share.jpg'):
             if not file.exists():
                 raise SystemExit(f'The post "{post["id"]}" needs the file {file.relative_to(HERE)}, which is not there.')
         if not re.match(r'\s*<div class="bluf">(?:(?!<h[23]).)*?</div>\s*<h2>', words.read_text(encoding="utf-8"), re.S):
@@ -56,10 +57,11 @@ def check(taken):
 def clear_old(site):
     """Remove the finished page of any post that has been renamed or taken out of posts.json."""
     current = {post["id"] for post in posts}
-    for file in site.glob("*.html"):
-        if file.stem not in current and '<article class="post">' in file.read_text(encoding="utf-8"):
+    for file in site.glob("blog/*/index.html"):
+        if file.parent.name not in current:
             file.unlink()
-            print("removed", f"site/{file.name}")
+            file.parent.rmdir()
+            print("removed", f"site/blog/{file.parent.name}")
 
 
 def day(post):
@@ -70,7 +72,7 @@ def day(post):
 def cards(chosen, level):
     return "".join(f'''
 <article class="post-card">
-  <a href="{p["id"]}.html"><img src="assets/img/blog/{p["image"]}.webp" alt="{safe(p["alt"])}" style="object-position:{p["position"]}" loading="lazy">
+  <a href="{p["id"]}.html"><img src="assets/img/blog/{p["image"]}-small.webp" alt="{safe(p["alt"])}" style="object-position:{p["position"]}" loading="lazy">
   <{level}>{safe(p["title"])}</{level}></a>
   <p>{safe(p["teaser"])}</p>
 </article>''' for p in chosen)
@@ -91,7 +93,7 @@ def body(post):
     start, rest = words.split("</div>", 1)  # the short answer stays first, then the contents
     others = [p for p in posts if p is not post][:3]
     return f'''<article class="post">
-<header class="banner"><img src="assets/img/blog/{post["image"]}.webp" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
+<header class="banner"><img src="assets/img/blog/{post["image"]}.webp" srcset="assets/img/blog/{post["image"]}-small.webp 900w, /assets/img/blog/{post["image"]}.webp 1700w" sizes="(max-width:900px) 60vw, 100vw" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
 <div class="words">
 {start}</div>
 <nav class="contents" aria-label="On this page"><ul>{contents}</ul></nav>
@@ -100,7 +102,7 @@ def body(post):
 <section class="more"><h2>Keep reading</h2><div class="posts">{cards(others, "h3")}</div></section>'''
 
 
-def dress(page, address, post=None):
+def dress(page, address, post=None, page_address=None):
     """Add the blog's stylesheet, and for a post its own share picture and a summary for search engines."""
     def swap(page, old, new):
         if old not in page:
@@ -115,11 +117,15 @@ def dress(page, address, post=None):
     picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
     page = swap(page, f"{address}/assets/img/share.jpg", picture)
     page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
-    page = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m[1] + safe(post["alt"]), page)
-    link = f'{address}/{post["id"]}.html'
+    page = re.sub(r'(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*', lambda m: m[1] + safe(post["alt"]), page)
+    link = page_address(post["id"])
     facts = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"], "description": post["description"],
              "image": picture, "datePublished": post["date"], "url": link, "mainEntityOfPage": link,
              "author": {"@type": "Person", "name": "Cory Austin"},
              "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
-    text = json.dumps(facts, ensure_ascii=False).replace("<", "\\u003c")
+    # the trail tells search engines the post sits under the blog
+    steps = [("Shadows of Ascension", page_address("index")), ("Blog", page_address("blog")), (post["title"], link)]
+    trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": name, "item": item} for n, (name, item) in enumerate(steps, 1)]}
+    text = json.dumps([facts, trail], ensure_ascii=False).replace("<", "\\u003c")
     return swap(page, "</head>", f'<script type="application/ld+json">{text}</script>\n</head>')
