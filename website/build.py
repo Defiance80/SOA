@@ -286,7 +286,10 @@ def for_sale():
 
 
 check_content()
-blog.check({page[0] for page in MENU + MORE + LEGAL})
+blog.check({page[0] for page in MENU + MORE + LEGAL + ORDER_PAGES + [LOST]})
+homes = [PATHS.get(name, name) for name in [page[0] for page in MENU + MORE + LEGAL + ORDER_PAGES + [LOST]] + [post["id"] for post in blog.posts]]
+if len(homes) != len(set(homes)):
+    raise SystemExit(f"Two pages share the address {next(h for h in homes if homes.count(h) > 1)!r}, so one would replace the other. Check posts.json and PATHS.")
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -425,6 +428,14 @@ def watch(film):
         return f'<div class="player framed"><video controls playsinline src="assets/film/{film["id"]}.mp4" poster="assets/img/scenes/{film["id"]}.webp"></video></div>'
     link = f'https://player.vimeo.com/video/{film["vimeo"]}{"&" if "?" in film["vimeo"] else "?"}dnt=1&title=0&byline=0&portrait=0&color=d9b25e'
     return f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+
+
+def film_on(name):
+    """The film that belongs to a page, whatever order content/media.json lists them in."""
+    for film in media["films"]:
+        if film["page"] == name:
+            return film
+    raise SystemExit(f'media.json: no film has "page": "{name}", but that page needs one.')
 
 
 def about_film(film):
@@ -806,8 +817,8 @@ BLOCKS = {
     "home_state": home_state(),
     "designer": designer(),
     "theatre": theatre(),
-    "watch_khalderis": watch(media["films"][0]),
-    "watch_thought": watch(media["films"][1]),
+    "watch_khalderis": watch(film_on("film-khalderis")),
+    "watch_thought": watch(film_on("film-thought")),
     "cast_genesis": cast("aesir", "raijeen", "mandu", "aelayla", "naska", "askan"),
     "cast_parasites": cast("aesir", "raijeen", "madalene", "khataar", "nidus", "borum"),
     "cast_khalderis": cast("aesir", "khataar"),
@@ -920,8 +931,9 @@ def book(name):
 
 def film_facts(film):
     minutes, seconds = divmod(film["seconds"], 60)
+    where = {"embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}'} if film.get("vimeo") else {"contentUrl": f'{ADDRESS}/assets/film/{film["id"]}.mp4'}
     return {"@type": "VideoObject", "name": film["title"], "description": film["text"], "thumbnailUrl": f'{ADDRESS}/assets/img/scenes/{film["id"]}.webp',
-            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", "embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}', "url": page_address(film["page"]), "creator": CORY}
+            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", **where, "url": page_address(film["page"]), "creator": CORY}
 
 
 def facts(name, title, description):

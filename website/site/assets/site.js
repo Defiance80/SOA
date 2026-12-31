@@ -351,6 +351,7 @@ if (window.AudioContext) {
 
   // A film or a reading always wins. The music comes back when it stops.
   const loud = () => $$('video,audio').some(m => !m.paused && !m.muted) || !!$('.player iframe');
+  film = loud();                                                          // a film's own page has the player there from the start
   const giveWay = () => { const now = loud(); if (now !== film) { film = now; update(); } };
   for (const n of ['play', 'pause', 'ended', 'volumechange']) document.addEventListener(n, giveWay, true);
   $$('.player').forEach(p => new MutationObserver(giveWay).observe(p, { childList: true }));
