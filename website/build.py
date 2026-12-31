@@ -105,6 +105,9 @@ def check_content():
             raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape like M10 10L20 10L20 20Z.')
     if not media["films"] and not media["scenes"]:
         raise SystemExit("media.json needs at least one film or scene for the home page.")
+    for person in characters:
+        if not person.get("alt", "").strip():
+            raise SystemExit(f'{person["name"]} in characters.json needs an "alt": a few words saying what the portrait shows, for people who cannot see it.')
     known = {c["id"] for c in characters}
     for name in PARTY:
         if name not in known:
