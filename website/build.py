@@ -23,20 +23,20 @@ SITE = HERE / "site"
 
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
-    ("index", "", "Shadows of Ascension",
-     "The world of Eloquence, from the dark science-fantasy novels by Cory Austin."),
-    ("world", "The known world", "The known world of Eloquence",
-     "Explore the map of Eloquence: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
-    ("places", "Lands and cities", "Lands and cities of Eloquence",
+    ("index", "", "Shadows of Ascension | A dark fantasy book series by Cory Austin",
+     "Two brothers found asleep in a sealed tomb, and an empire built on a lie. Enter Eloquence, the world of the dark fantasy book series by Cory Austin."),
+    ("world", "The known world", "Map of Eloquence | Shadows of Ascension",
+     "Explore the map of a dark fantasy world: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
+    ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
      "Every country on the map of Eloquence, with its kingdoms, its cities and what is said of them."),
-    ("characters", "Characters", "Characters of Shadows of Ascension",
-     "Meet Aesir, Raijeen and the people around them."),
-    ("houses", "Houses and factions", "Houses and factions of Eloquence",
+    ("characters", "Characters", "Characters | Shadows of Ascension, a dark fantasy book series",
+     "Meet Aesir, Raijeen and the people around them in the dark fantasy books by Cory Austin."),
+    ("houses", "Houses and factions", "Houses and factions | Shadows of Ascension",
      "The hawk, the bear, the lion, the cobra and the dragon, and the powers that move between them."),
-    ("lore", "Lore", "Lore of Eloquence",
+    ("lore", "Lore", "Lore of Eloquence | Shadows of Ascension",
      "A short history of Eloquence and a glossary of its peoples, places and powers."),
-    ("books", "The books", "The books of Shadows of Ascension",
-     "Genesis of Two Sons and Parasites & Prophecies, by Cory Austin."),
+    ("books", "The books", "Dark fantasy books by Cory Austin | Shadows of Ascension",
+     "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
 ]
 
 
