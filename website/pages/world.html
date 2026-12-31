@@ -1,0 +1,11 @@
+<div class="atlas">
+  <div class="map" tabindex="0" role="group" aria-label="Map of Eloquence. Drag to move, scroll or use the buttons to zoom.">
+    <div class="sheet"><img src="assets/img/map.webp" alt="The known world of Eloquence" width="1462" height="2200" draggable="false">{{map_spots}}</div>
+    <div class="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="all">Whole map</button></div>
+  </div>
+  <div class="gazetteer">
+    <h1>The known world of Eloquence</h1>
+    <p class="intro">Choose a name here or on the map.</p>
+    {{place_list}}
+  </div>
+</div>

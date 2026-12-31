@@ -1,0 +1,170 @@
+[
+  {
+    "id": "aesir",
+    "name": "Aesir Dakshad",
+    "line": "The elder brother",
+    "house": "dakshad",
+    "carries": "Two matched short swords of Accronium",
+    "home": "Utilta",
+    "bio": [
+      "Found asleep in a ruin no map held, and raised as the elder son of a Lord General. He was about ten then, and nobody could tell him what came before.",
+      "Aesir trusts nothing he hasn’t taken apart with his own hands. He would argue with a theorem, pick a lock or start a fight to learn how it works, and the pits of the Ninth know him as Aesir the Red."
+    ],
+    "quote": "You don’t turn a lock on nothing.",
+    "quote_by": ""
+  },
+  {
+    "id": "raijeen",
+    "name": "Raijeen Dakshad",
+    "line": "The younger brother",
+    "house": "dakshad",
+    "carries": "A longsword, and a ledger",
+    "home": "Utilta",
+    "bio": [
+      "Three years younger than Aesir and found beside him. Where his brother reaches for the lock, Raijeen reaches for the shelf, and he remembers all of it.",
+      "He is courteous, exact and very hard to surprise. In a sealed city, books were his only window, and he has read enough of them to know how much is missing."
+    ],
+    "quote": "A city keeps its peace two ways, brother. It keeps the outside out, and it keeps the bottom down.",
+    "quote_by": ""
+  },
+  {
+    "id": "mandu",
+    "name": "Mandu Dakshad",
+    "line": "Lord General of Utilta",
+    "house": "dakshad",
+    "carries": "A soldier’s sword",
+    "home": "Utilta",
+    "bio": [
+      "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
+      "What he found there he told to the Emperor alone."
+    ],
+    "quote": "The book was written for empty tombs.",
+    "quote_by": ""
+  },
+  {
+    "id": "aelayla",
+    "name": "Aelayla Dakshad",
+    "line": "Scholar of the Lyceum",
+    "house": "dakshad",
+    "carries": "Books the Chancery would burn",
+    "home": "Born in Fame",
+    "bio": [
+      "An Eliant, carried across the frozen lakes at three years old. She teaches philosophy and quantum biology to a city that fears what she is.",
+      "Her library holds the histories Utilta would rather forget. Her sons learned to read the world there, and to ask who wrote it down."
+    ],
+    "quote": "Winners do not merely win the war. They win the telling.",
+    "quote_by": ""
+  },
+  {
+    "id": "naska",
+    "name": "Naska Sulph",
+    "line": "Archer, and the loud twin",
+    "house": "sulph",
+    "carries": "A longbow",
+    "home": "Utilta",
+    "bio": [
+      "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
+      "She fights with a bow, stands her ground, and seldom lets a foolish sentence finish."
+    ],
+    "quote": "Nobody knows the rule, so everybody performs for it. Cheapest whip ever made.",
+    "quote_by": ""
+  },
+  {
+    "id": "askan",
+    "name": "Askan Sulph",
+    "line": "The elder twin",
+    "house": "sulph",
+    "carries": "A glaive, and a ledger",
+    "home": "Utilta",
+    "bio": [
+      "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
+      "He is Raijeen’s closest friend, and the only person who tells him when he has misread a room."
+    ],
+    "quote": "Wanting doesn’t sit on a map, and you only trust maps.",
+    "quote_by": ""
+  },
+  {
+    "id": "bandar",
+    "name": "Bandar Sulph",
+    "line": "General",
+    "house": "sulph",
+    "carries": "A glaive",
+    "home": "Utilta",
+    "bio": [
+      "Father of the twins, and Mandu’s oldest comrade in arms. The two of them have fought side by side for most of their lives.",
+      "Soldiers obey him before the echo of his voice has died. He was raised on his grandmother’s rhyme about gods who only lay down to rest."
+    ],
+    "quote": "They say a man dies twice. Once when his breath leaves him, and again when his story is no longer spoken.",
+    "quote_by": ""
+  },
+  {
+    "id": "madalene",
+    "name": "Madalene Rolt",
+    "line": "The Emperor’s daughter",
+    "house": "rolt",
+    "carries": "A longsword",
+    "home": "Solspire",
+    "bio": [
+      "Raised in the palace and taught to handle a blade there. She has the sharpest tongue in Solspire and very little patience for its manners.",
+      "People who take her for an ornament make that mistake once."
+    ],
+    "quote": "Your house filed its own crest off its armor. I’d want a better oath than that for a loaf of bread.",
+    "quote_by": ""
+  },
+  {
+    "id": "nidus",
+    "name": "Nidus Aisech",
+    "line": "Ruler of Uwell",
+    "house": "aisech",
+    "carries": "The rule of an underground nation",
+    "home": "Shadewalk",
+    "bio": [
+      "Madam Nidus holds a country the surface believes is dead. Her throne is black basalt wound with silver serpents, and she fills the hall before she speaks.",
+      "House Aisech has carried Uwell’s rule for generations. She knows what that has cost, and who is still owed."
+    ],
+    "quote": "Two careless men can know too little and still say something useful.",
+    "quote_by": ""
+  },
+  {
+    "id": "khataar",
+    "name": "Kha’Taar Aisech",
+    "line": "Daughter of Uwell",
+    "house": "aisech",
+    "carries": "A bow, daggers and frost",
+    "home": "Shadewalk",
+    "bio": [
+      "Nidus’s only child, and the one she sends when a matter can’t go wrong. Kha’Taar grew up under miles of rock, in cities that count every breath of air.",
+      "She gives trust slowly. Frost answers when she calls it."
+    ],
+    "quote": "The air walks a long road to reach us, and when it changes roads, you stand still and let it pass.",
+    "quote_by": ""
+  },
+  {
+    "id": "borum",
+    "name": "Borum Tavik",
+    "line": "Master Guardsman of Uwell",
+    "house": "",
+    "carries": "A heavy blade, and Uwell’s biotech",
+    "home": "Uwell",
+    "bio": [
+      "Six foot eight, and the center of every room he drinks in. His men love him and he has seen to it.",
+      "The laughter is a performance, and it can stop in an instant."
+    ],
+    "quote": "Drinks on me, boys!",
+    "quote_by": ""
+  },
+  {
+    "id": "veskar",
+    "name": "Veskar Altheron",
+    "line": "Minister of spies",
+    "house": "altheron",
+    "carries": "Other people’s secrets",
+    "home": "Unknown",
+    "bio": [
+      "A plain man with a forgettable face, and he prefers it that way. The people who run Utilta’s underworld check who is listening before they say his name.",
+      "He is patient and exact, and he has been looking for something for a long time."
+    ],
+    "quote": "Veskar’s punishments traveled inside the men who survived them.",
+    "quote_by": "Genesis of Two Sons"
+  }
+]

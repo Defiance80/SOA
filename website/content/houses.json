@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dakshad",
+    "name": "House Dakshad",
+    "beast": "The hawk",
+    "seat": "Utilta",
+    "text": [
+      "A soldier’s house. The hawk with half-opened wings sits on its boxes, its blades and its letters.",
+      "Its fortune came home from the War of the Black Queen, along with a debt that every heir has been told to remember."
+    ],
+    "words": "Carry the courage. Remember the debt.",
+    "by": "Mandu, to his son"
+  },
+  {
+    "id": "sulph",
+    "name": "House Sulph",
+    "beast": "The bear",
+    "seat": "Utilta",
+    "text": [
+      "Generals and quartermasters, and the oldest friends House Dakshad has. The twins Naska and Askan are its youngest.",
+      "A long-dead Sulph painted the bear on a beam above the family stables, and had plainly never met one."
+    ],
+    "words": "There’s nothing left in those creatures that knows how to surrender.",
+    "by": "General Bandar Sulph"
+  },
+  {
+    "id": "rolt",
+    "name": "House Rolt",
+    "beast": "The lion",
+    "seat": "Solspire",
+    "text": [
+      "The house on the throne of Quandrum. Emperor Fenice Rolt seals his letters with a small, clean lion.",
+      "His daughter Madalene wears the same lion, and is a good deal louder about it."
+    ],
+    "words": "The road you shake off in a bath. This is something else. Something rode home with you.",
+    "by": "Emperor Fenice Rolt"
+  },
+  {
+    "id": "aisech",
+    "name": "House Aisech",
+    "beast": "The cobra",
+    "seat": "Shadewalk, City Two of Uwell",
+    "text": [
+      "Rulers of the nation beneath the earth. A cobra rises over their throne with its hood spread above the seat.",
+      "They keep Uwell’s cities numbered for strangers and named for themselves."
+    ],
+    "words": "Come closer. Let me see you.",
+    "by": "Madam Nidus"
+  },
+  {
+    "id": "altheron",
+    "name": "House Altheron",
+    "beast": "The dragon",
+    "seat": "Unrecorded",
+    "text": [
+      "The dragon is worn almost smooth on the one ring that still carries it.",
+      "Its best-known son is Veskar, minister of spies. The people who do business with him check who is listening before they use his name."
+    ],
+    "words": "",
+    "by": ""
+  }
+]
