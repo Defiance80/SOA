@@ -414,16 +414,7 @@
     "image": "",
     "alt": "",
     "source": "author",
-    "places": [
-      {
-        "id": "vansor",
-        "name": "Vansor",
-        "tag": "Capital",
-        "text": "A sprawling port of merchants, smugglers and travelers, and not always three different people.",
-        "image": "",
-        "alt": ""
-      }
-    ]
+    "places": []
   },
   {
     "id": "perus",
@@ -436,14 +427,6 @@
     "alt": "",
     "source": "author",
     "places": [
-      {
-        "id": "glyndor",
-        "name": "Glyndor",
-        "tag": "Capital",
-        "text": "A hidden city cut into the mountains and lit by glowing crystal. The country’s wealth is kept here.",
-        "image": "",
-        "alt": ""
-      },
       {
         "id": "cadris",
         "name": "Cadris",
@@ -504,14 +487,6 @@
     "alt": "",
     "source": "author",
     "places": [
-      {
-        "id": "nyctara",
-        "name": "Nyctara",
-        "tag": "Capital",
-        "text": "A sprawling mining city of high spires, lit only by the lamps its people make.",
-        "image": "",
-        "alt": ""
-      },
       {
         "id": "val-serra",
         "name": "Val Serra",
@@ -583,16 +558,7 @@
     "image": "",
     "alt": "",
     "source": "book",
-    "places": [
-      {
-        "id": "silvaea",
-        "name": "Silvaea",
-        "tag": "Capital",
-        "text": "Golden fields and winding rivers, and a festival for every harvest.",
-        "image": "",
-        "alt": ""
-      }
-    ]
+    "places": []
   },
   {
     "id": "torten",
@@ -625,16 +591,7 @@
     "image": "",
     "alt": "",
     "source": "author",
-    "places": [
-      {
-        "id": "verdemire",
-        "name": "Verdemire",
-        "tag": "Capital",
-        "text": "A capital built in the treetops of an ancient forest.",
-        "image": "",
-        "alt": ""
-      }
-    ]
+    "places": []
   },
   {
     "id": "amun",
@@ -646,15 +603,6 @@
     "image": "",
     "alt": "",
     "source": "author",
-    "places": [
-      {
-        "id": "shakurai",
-        "name": "Shakurai",
-        "tag": "Capital",
-        "text": "Carved into sandstone cliffs and lit by plants that glow in the dark. Amun’s faithful come here to pray.",
-        "image": "",
-        "alt": ""
-      }
-    ]
+    "places": []
   }
 ]
