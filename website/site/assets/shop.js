@@ -1,0 +1,113 @@
+/* The cart. It remembers what a visitor picked in their own browser (localStorage),
+   and hands the list to /api/checkout when they go to pay.
+   Prices shown here are only for display. api/checkout.js looks up the real ones. */
+{
+  const one = (s, el = document) => el.querySelector(s), all = (s, el = document) => [...el.querySelectorAll(s)];
+  const SHELF = 'soa-cart';
+  const read = () => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(SHELF)) || {};
+      return Object.fromEntries(Object.entries(kept).filter(([, n]) => Number.isInteger(n) && n > 0));
+    } catch { return {}; }
+  };
+  let cart = read();
+  const keep = () => { try { localStorage.setItem(SHELF, JSON.stringify(cart)); } catch {} count(); };
+  const money = cents => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+  const purse = one('.purse');
+  const count = () => {
+    const n = Object.values(cart).reduce((a, b) => a + b, 0);
+    purse.hidden = !n; purse.textContent = `Cart (${n})`;
+  };
+  count();
+
+  const ask = async (address, options) => {
+    const answer = await fetch(address, { signal: AbortSignal.timeout(20000), ...options });
+    const data = await answer.json();
+    if (!answer.ok) throw Object.assign(new Error(data.error), { told: true });
+    return data;
+  };
+  const shop = () => ask('api/checkout').then(d => d.shop, () => 'closed');
+
+  /* ---------- Books page: the pre-order buttons stay hidden until the shop is open ---------- */
+  const offers = all('.offer');
+  if (offers.length) shop().then(state => {
+    if (state === 'closed') return;
+    offers.forEach(offer => {
+      const button = one('button', offer), id = offer.dataset.book, most = +offer.dataset.most, said = one('[role=status]', offer);
+      offer.hidden = false;
+      button.addEventListener('click', () => {
+        const had = cart[id] || 0;
+        cart[id] = Math.min(most, had + 1); keep();
+        said.innerHTML = '<a href="cart.html">See your cart</a>';
+        said.prepend(had === most ? `The most per order is ${most}. ` : cart[id] === 1 ? 'Added. ' : `You have ${cart[id]}. `);
+      });
+    });
+  });
+
+  /* ---------- Cart page ---------- */
+  const basket = one('.basket');
+  if (basket) {
+    const notice = one('.notice'), rows = all('li', basket), pay = one('[type=submit]', basket), wrong = one('.wrong', basket);
+    const shipping = +basket.querySelector('[data-sum=shipping]').dataset.cents || 0;
+    let state;
+    const draw = () => {
+      let sum = 0;
+      rows.forEach(row => {
+        const n = cart[row.dataset.book] || 0, price = +row.dataset.cents;
+        row.hidden = !n; sum += n * price;
+        one('output', row).textContent = n; one('.line-cost', row).textContent = money(n * price);
+        one('[data-step="1"]', row).disabled = n >= +row.dataset.most; one('[data-step="-1"]', row).disabled = n <= 1;
+      });
+      one('[data-sum=books]').textContent = money(sum);
+      one('[data-sum=shipping]').textContent = shipping ? money(shipping) : 'Free';
+      one('[data-sum=total]').textContent = money(sum + shipping);
+      basket.hidden = state === 'closed' || !sum; notice.hidden = !basket.hidden;
+      one('.till .answers').hidden = state === 'closed';
+      notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="books.html">See the books</a>';
+    };
+    rows.forEach(row => row.addEventListener('click', e => {
+      const b = e.target.closest('button'), id = row.dataset.book; if (!b) return;
+      cart[id] = b.dataset.step ? cart[id] + +b.dataset.step : 0;
+      if (!cart[id]) delete cart[id];
+      wrong.textContent = ''; keep(); draw();
+      if (row.hidden) { notice.tabIndex = -1; (basket.hidden ? notice : pay).focus(); }
+    }));
+    basket.addEventListener('submit', async e => {
+      e.preventDefault(); wrong.textContent = ''; pay.disabled = true; pay.textContent = 'Opening payment…';
+      try {
+        const { url } = await ask('api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart }) });
+        location.href = url;
+      } catch (error) {
+        wrong.textContent = error.told ? error.message : 'The payment page did not open. Nothing was charged. Check your connection and try again.';
+        ready();
+      }
+    });
+    const ready = () => { pay.disabled = false; pay.textContent = 'Go to payment'; };
+    addEventListener('pageshow', e => { if (e.persisted) { cart = read(); count(); ready(); draw(); } });   // back from Stripe
+    addEventListener('storage', () => { cart = read(); count(); if (state) draw(); });                      // changed in another tab
+    shop().then(s => {
+      state = s; one('.trial').hidden = s !== 'test';
+      const sold = rows.map(r => r.dataset.book);
+      if (s !== 'closed') { for (const id in cart) if (!sold.includes(id)) delete cart[id]; keep(); }
+      draw();
+    });
+  }
+
+  /* ---------- After paying ---------- */
+  if (one('.thanks')) (async () => {
+    const id = new URLSearchParams(location.search).get('order'), head = one('.thanks h1'), text = one('.thanks [role=status]');
+    const say = (h, t) => { head.textContent = h; text.textContent = t; };
+    if (!id) return say('No order here', 'This page opens after you place a pre-order.');
+    try {
+      const { status } = await ask('api/checkout?order=' + encodeURIComponent(id));
+      if (status === 'unpaid') return say('This order isn’t paid yet', 'Your card was not charged. Your cart is still there if you want to try again.');
+      cart = {}; keep(); one('.trial').hidden = !id.startsWith('cs_test_');
+      say(status === 'paid' ? 'Your order is placed' : 'Your order is in', status === 'paid'
+        ? `Thank you. Your books ship by ${one('.thanks').dataset.shipBy || 'the date shown at checkout'}.`
+        : 'Your bank is still confirming the payment. You don’t need to do anything else.');
+    } catch {
+      say('We couldn’t check your order', 'Please don’t order again yet. Refresh this page in a minute, or look for the charge in your bank app.');
+    }
+  })();
+}

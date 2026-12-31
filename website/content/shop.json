@@ -1,0 +1,13 @@
+{
+  "open": false,
+  "ship_by": "2027-03-31",
+  "contact_email": null,
+  "shipping_cents": null,
+  "countries": ["US"],
+  "sales_tax": false,
+  "most_per_book": 10,
+  "books": [
+    {"id": "book-1", "name": "Genesis of Two Sons", "format": "Book One, hardcover", "price_cents": null},
+    {"id": "book-2", "name": "Parasites & Prophecies", "format": "Book Two, hardcover", "price_cents": null}
+  ]
+}

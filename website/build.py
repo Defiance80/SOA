@@ -14,6 +14,7 @@ It uses only what comes with Python, so there is nothing to install.
 import html
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -43,6 +44,12 @@ MENU = [
      "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
 ]
 
+# Pages people only reach while ordering: built like the rest, but kept out of the menu and the sitemap.
+ORDER_PAGES = [
+    ("cart", "", "Your cart | Shadows of Ascension", "Pre-order the Shadows of Ascension books."),
+    ("thanks", "", "Your order | Shadows of Ascension", "Your Shadows of Ascension pre-order."),
+]
+
 
 def load(name):
     """Read one content file and turn it into Python lists and dictionaries."""
@@ -66,6 +73,7 @@ glossary = load("glossary")
 factions = load("factions")
 questions = load("questions")
 media = load("media")
+shop = load("shop")             # prices and the ship date. api/checkout.js reads the same file
 
 # The six people offered on the home page, in this order. Any id from characters.json works.
 PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
@@ -102,11 +110,28 @@ def check_content():
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
+    try:
+        date.fromisoformat(shop["ship_by"])
+    except (TypeError, ValueError):
+        raise SystemExit('"ship_by" in shop.json must look like "2027-03-31": year, month, day.')
+    prices = [(book["name"], book["price_cents"], 1) for book in shop["books"]] + [("shipping", shop["shipping_cents"], 0)]
+    for name, cents, least in prices:
+        if cents is not None and (type(cents) is not int or cents < least):
+            raise SystemExit(f'The price of {name} in shop.json must be whole cents with no quotes or dot: $20.00 is 2000.')
+    if type(shop["most_per_book"]) is not int or shop["most_per_book"] < 1:
+        raise SystemExit('"most_per_book" in shop.json must be a whole number, 1 or more.')
+    if shop["open"] and (shop["shipping_cents"] is None or not shop["contact_email"] or not for_sale()):
+        raise SystemExit('shop.json says "open": true, but a book price, "shipping_cents" or "contact_email" is still empty.')
     terms = {entry["term"] for part in glossary for entry in part["entries"]}
     for group in factions:
         for name in group["items"]:
             if name not in terms:
                 raise SystemExit(f'factions.json lists "{name}", but glossary.json has no entry with exactly that name.')
+
+
+def for_sale():
+    """Books with a price. One that has no price yet stays on the page without a button."""
+    return [book for book in shop["books"] if book["price_cents"]]
 
 
 check_content()
@@ -309,6 +334,43 @@ def seal_row():
     return "".join(f'<a href="houses.html#{h["id"]}"><img src="assets/img/seal-{h["id"]}.webp" alt="" width="520" height="520" loading="lazy"><span>{safe(h["name"][6:])}</span></a>' for h in houses)
 
 
+def money(cents):
+    return f"${cents / 100:,.2f}"
+
+
+def long_date(day):
+    day = date.fromisoformat(day)
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def offer(book_id):
+    """The price and button on the books page. shop.js shows it once api/checkout says the shop is open."""
+    book = next((b for b in for_sale() if b["id"] == book_id), None)
+    if not book:
+        return ""
+    return (f'<div class="offer" data-book="{book["id"]}" data-most="{shop["most_per_book"]}" hidden><p class="cost">{money(book["price_cents"])}</p>'
+            f'<p>Hardcover pre-order. Ships by {long_date(shop["ship_by"])}.</p>'
+            f'<div class="row"><button class="plaque" type="button" aria-label="Pre-order {safe(book["name"])}">Pre-order</button><span role="status"></span></div></div>')
+
+
+def cart_rows():
+    return "".join(f'''
+<li data-book="{b["id"]}" data-cents="{b["price_cents"]}" data-most="{shop["most_per_book"]}" hidden>
+  <img src="assets/img/{b["id"]}.webp" alt="" width="760" height="1147">
+  <div><h2>{safe(b["name"])}</h2><p>{safe(b["format"])}</p></div><span class="line-cost"></span>
+  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer {safe(b["name"])}">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more {safe(b["name"])}">+</button><button class="drop" type="button" aria-label="Remove {safe(b["name"])}">Remove</button></div>
+</li>''' for b in for_sale())
+
+
+def cancel_line():
+    mail = safe(shop["contact_email"] or "")
+    return f'Write to <a href="mailto:{mail}">{mail}</a> with the name on your order.' if mail else ""
+
+
+def ship_where():
+    return "To addresses in the United States." if shop["countries"] == ["US"] else "To these countries: " + ", ".join(shop["countries"]) + "."
+
+
 # Every {{word}} in a page file is swapped for the HTML made above.
 BLOCKS = {
     "party": party(),
@@ -324,6 +386,15 @@ BLOCKS = {
     "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
+    "offer_1": offer("book-1"),
+    "offer_2": offer("book-2"),
+    "cart_rows": cart_rows(),
+    "shipping_cents": str(shop["shipping_cents"] or 0),
+    "ship_by": long_date(shop["ship_by"]),
+    "tax_note": " before tax" if shop["sales_tax"] else "",
+    "cancel_line": cancel_line(),
+    "ship_where": ship_where(),
+    "books_call": "Pre-order the books" if shop["open"] else "See the books",
 }
 
 
@@ -352,11 +423,11 @@ def full_page(name, title, description, body):
 
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + ORDER_PAGES}
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")
     # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
-    rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name in finished)
+    rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name, *_ in MENU)
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}/sitemap.xml\n", encoding="utf-8")

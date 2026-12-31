@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your cart | Shadows of Ascension</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pre-order the Shadows of Ascension books.">
+<meta property="og:title" content="Your cart | Shadows of Ascension">
+<meta property="og:description" content="Pre-order the Shadows of Ascension books.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shadows of Ascension">
+<meta property="og:url" content="https://soa-lilac.vercel.app/cart.html">
+<meta property="og:image" content="https://soa-lilac.vercel.app/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shadows of Ascension, in gold letters over a moonlit ruined city">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://soa-lilac.vercel.app/cart.html">
+<meta name="theme-color" content="#050b09">
+<link rel="icon" href="assets/img/seal-dakshad.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/shop.css">
+</head>
+<body class="on-cart">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="home" href="index.html"><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></a>
+  <a class="purse" href="cart.html" hidden>Cart</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="books.html">The books</a></nav>
+</header>
+<main id="main">
+<section class="till">
+  <div class="title"><h1>Your cart</h1></div>
+  <p class="trial" hidden>This is a practice copy of the shop. No real cards, no real orders.</p>
+  <p class="notice" role="status">Opening the cart…</p>
+  <noscript><p>The cart needs JavaScript, which is turned off in this browser.</p></noscript>
+  <form class="basket framed" hidden>
+    <ul></ul>
+    <dl><div><dt>Books</dt><dd data-sum="books"></dd></div><div><dt>Shipping</dt><dd data-sum="shipping" data-cents="0"></dd></div><div class="total"><dt>Total</dt><dd data-sum="total"></dd></div></dl>
+    <p>Your card is charged today. Books ship by <b>March 31, 2027</b>.</p>
+    <button class="plaque" type="submit">Go to payment</button>
+    <p class="wrong" role="alert"></p>
+    <p class="fine">You’ll pay on a secure page run by Stripe. This site never sees your card number.</p>
+  </form>
+  <div class="answers" hidden>
+    <h2>Before you pre-order</h2>
+    <details><summary>When will my books arrive?</summary><div><p>They ship by March 31, 2027. If that date changes, you’ll get an email with the new date and the choice to wait or cancel for a full refund.</p></div></details>
+    <details><summary>When am I charged?</summary><div><p>When you place the pre-order. The total, with shipping, is shown before you pay.</p></div></details>
+    <details><summary>Can I cancel?</summary><div><p>Yes, for a full refund, any time before your books ship. </p></div></details>
+    <details><summary>Where do you ship?</summary><div><p>To addresses in the United States.</p></div></details>
+  </div>
+</section>
+
+</main>
+<footer>
+  <img src="assets/img/logo.webp" alt="" width="845" height="272" loading="lazy">
+  <nav aria-label="Footer"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="books.html">The books</a></nav>
+  <p>Shadows of Ascension, its world and its characters © 2026 Cory Austin. All rights reserved.</p>
+  <p>Four of the house seals are struck from drawings at <a href="https://game-icons.net">game-icons.net</a>, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/shop.js"></script>
+</body>
+</html>

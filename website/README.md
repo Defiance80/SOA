@@ -1,6 +1,7 @@
 # Shadows of Ascension website
 
 - `content/` holds the characters, houses, factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
+- `content/shop.json` holds the prices, the ship date and the switch that opens the shop.
 - `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
@@ -36,6 +37,28 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
 
 A scene needs only the two pictures, and goes in the `"scenes"` list with `"alt"` (a description for people who can't see it) in place of `"text"`.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
+
+## The pre-order shop
+How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
+
+Everything you would change is in `content/shop.json`:
+- `price_cents`: whole cents, so $20.00 is `2000`. A book with `null` shows no button.
+- `shipping_cents`: one flat amount per order. `0` means free.
+- `ship_by`: the date you promise, as year-month-day.
+- `contact_email`: the public address for cancellations.
+- `sales_tax`: `true` makes Stripe add tax. Register with the state and set up Stripe Tax first.
+- `open`: `true` opens the shop on the public site. Set it to `false` to stop orders.
+
+Run `build.py` after any change.
+
+**The secret key never goes in this repository.** It goes in Vercel, under Settings, Environment Variables, named `STRIPE_SECRET_KEY`:
+- Preview: a key that starts with `rk_test_` or `sk_test_`. Preview copies of the site then take pretend cards only.
+- Production: a key that starts with `rk_live_`. The public site ignores test keys, and takes orders only when `open` is `true`.
+
+A restricted key (`rk_`) with only "Checkout Sessions: Write" is enough, and does the least harm if it ever leaks.
+Vercel reads a new or changed key on the next deployment, not right away.
+
+Test the till with `node --test api-tests/checkout.test.js` from the top of the repository.
 
 ## Move to a new domain
 1. Connect the domain in Vercel and wait until it opens the site.
