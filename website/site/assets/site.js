@@ -51,7 +51,7 @@ if ($('.stage')) {
   };
   const fromAddress = () => show(location.hash.slice(1));
   if (!fromAddress()) show(people[0].id);
-  addEventListener('hashchange', fromAddress);
+  addEventListener('hashchange', () => { if (fromAddress()) $('.stage').scrollIntoView(); });
   links.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const id = a.getAttribute('href').slice(1);

@@ -27,21 +27,32 @@ ADDRESS = "https://soa-lilac.vercel.app"
 
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
-    ("index", "", "Shadows of Ascension | A dark fantasy book series by Cory Austin",
-     "Two brothers found asleep in a sealed tomb, and an empire built on a lie. Enter Eloquence, the world of the dark fantasy books by Cory Austin."),
-    ("world", "The known world", "Map of Eloquence | Shadows of Ascension",
-     "Explore the map of a dark fantasy world: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
+    ("index", "", "Shadows of Ascension | Dark fantasy books by Cory Austin",
+     "Two brothers wake in a sealed tomb, in an empire built on a lie. Enter Eloquence, the Black fantasy world of Cory Austin’s dark fantasy book series."),
+    ("world", "The known world", "Fantasy map of Eloquence | Shadows of Ascension",
+     "Explore an interactive fantasy map. Light up the kingdoms and empires of Eloquence, from walled Utilta to the buried cities of Uwell and the sealed south."),
     ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
-     "Every country on the map of Eloquence, with its kingdoms, its cities and what is said of them."),
-    ("characters", "Characters", "Characters | Shadows of Ascension, a dark fantasy book series",
-     "Meet Aesir, Raijeen and the people around them in the dark fantasy books by Cory Austin."),
-    ("houses", "Houses and factions", "Houses and factions | Shadows of Ascension",
-     "The hawk, the bear, the lion, the cobra and the dragon, and the powers that move between them."),
-    ("lore", "Lore", "Lore of Eloquence | Shadows of Ascension",
-     "A short history of Eloquence and a glossary of its peoples, places and powers."),
-    ("books", "The books", "Dark fantasy books by Cory Austin | Shadows of Ascension",
-     "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
+     "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
+    ("characters", "Characters", "Black fantasy and anime-style characters | Shadows of Ascension",
+     "Meet twelve Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+    ("houses", "Houses and factions", "Noble houses and factions | Shadows of Ascension",
+     "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
+    ("lore", "Lore", "Lore, history and glossary of Eloquence | Shadows of Ascension",
+     "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
+     "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
+
+# The picture each page shows when someone shares its link, and a description of that picture.
+# The file is site/assets/img/share-NAME.jpg, 1200 by 630. A page that isn't listed here uses share.jpg.
+SHARE = {
+    "world": "Part of the hand-drawn map of Eloquence, with the Shadows of Ascension title in gold",
+    "places": "Waterfalls and a rail line on storm-lit sea cliffs, with the Shadows of Ascension title in gold",
+    "characters": "Four Black characters from Shadows of Ascension, Naska, Aesir, Raijeen and Kha’Taar, drawn in a dark anime style",
+    "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
+    "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
+    "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
+}
 
 
 def load(name):
@@ -130,7 +141,7 @@ def character_stage():
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1">
-  <div class="portrait"><img src="assets/img/people/{c["id"]}.webp" alt="Portrait of {safe(c["name"])}"></div>
+  <div class="portrait"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}"></div>
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
@@ -151,7 +162,7 @@ def party():
         f'<span>{safe(c["name"].split()[0])}</span></button>' for c in chosen)
     panels = "".join(f'''
 <article class="who" role="tabpanel" id="who-{c["id"]}" aria-labelledby="tab-{c["id"]}">
-  <img class="figure" src="assets/img/people/{c["id"]}.webp" alt="Portrait of {safe(c["name"])}">
+  <img class="figure" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}">
   <div class="framed">
     {seal_of(house_by_id.get(c["house"]))}
     <h3>{safe(c["name"])}</h3>
@@ -209,7 +220,7 @@ def house_list():
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section class="house" id="{h["id"]}">
-  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal: {safe(h["beast"].lower())}" width="520" height="520">
+  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["beast"].lower())}" width="520" height="520">
   <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}</div>
   <div class="kin">{words}<div class="members">{links}</div></div>
 </section>''')
@@ -341,7 +352,8 @@ def full_page(name, title, description, body):
         f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
-    parts = {"title": safe(title), "description": safe(description), "address": ADDRESS, "url": page_address(name), "links": links, "body": body, "name": name}
+    parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
+             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout

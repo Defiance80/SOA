@@ -43,6 +43,12 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 
 In that order: until the domain works, every shared link and search listing would point at an empty address.
 
+## What search engines and shared links read
+
+- **Title and description** of each page: the `MENU` list near the top of `build.py`. Google shows about 60 characters of a title and 155 of a description, so the important words go first.
+- **Share picture** (what appears when someone pastes a link into a chat): `site/assets/img/share-PAGE.jpg`, with its description in the `SHARE` list in `build.py`.
+- **Picture descriptions**, called alt text: `"alt"` in `characters.json`, `media.json` and `places.json`. People who can't see the picture hear these words, and search engines read them, so describe what is really there. Small repeated portraits beside a name are left empty on purpose, or a screen reader would say the name twice.
+
 ## Change the colors
 They are the first lines of `site/assets/site.css`, each with a name.
 

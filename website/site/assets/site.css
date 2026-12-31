@@ -233,6 +233,7 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .ledger h3{border-bottom:1px solid var(--gold);padding-bottom:.25em}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
 .three dl div{margin-bottom:16px}
+.cast p{max-width:62ch}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:36px}
 .cap::first-letter{font:400 4.1em/.74 Fell,serif;float:left;padding:.09em .09em 0 0;color:var(--gold)}
 
 /* lore */
@@ -290,7 +291,7 @@ footer p{margin:0 0 .4em;max-width:none;color:#bccabb}
   .roster{position:sticky;bottom:0;z-index:3;padding:10px 10px 6px}.roster img{height:66px}.roster li{flex:0 0 64px}.roster a,.roster li>div{font-size:14px}
   .banner{min-height:78svh}.on-lore .banner>img,[data-page=lore] .banner>img{--x:27%}
   .house{grid-template-columns:110px 1fr;align-items:start}.kin{grid-column:1/-1}
-  .three,.author,.volume,.volume.two,.glossary{grid-template-columns:1fr}.volume.two>img{order:0}.volume>img{max-width:290px}
+  .three,.pair,.author,.volume,.volume.two,.glossary{grid-template-columns:1fr}.volume.two>img{order:0}.volume>img{max-width:290px}
   .ages{grid-template-columns:1fr}.ages div{background:none;border-left:2px solid var(--gold);padding:0 0 24px 26px}.ages div::before{left:-13px;top:3px}
   .plates{grid-template-columns:1fr}.plates img{height:90vw}
   .find{position:static}
