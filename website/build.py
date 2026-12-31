@@ -198,15 +198,15 @@ def question_list():
 
 
 def cue(film):
-    """A film's picture with a Watch button on it.
+    """A film's picture with a small play mark on it.
 
     It is a plain link to the film. site.js catches the press and puts the player
     in its place, so nothing loads from Vimeo until someone asks for the film.
     """
     address = f'https://vimeo.com/{film["vimeo"].split("?")[0]}' if film.get("vimeo") else f'assets/film/{film["id"]}.mp4'
     player = f'https://player.vimeo.com/video/{film["vimeo"]}' if film.get("vimeo") else address
-    return (f'<a class="cue" href="{address}" data-player="{player}" data-title="{safe(film["title"])}">'
-            f'<img src="assets/img/scenes/{film["id"]}.webp" alt="{safe(film["alt"])}" width="1280" height="720"><span class="plaque">Watch the film</span></a>')
+    return (f'<a class="cue" href="{address}" data-player="{player}" data-title="{safe(film["title"])}" aria-label="Watch {safe(film["title"])}">'
+            f'<img src="assets/img/scenes/{film["id"]}.webp" alt="{safe(film["alt"])}" width="1280" height="720"><i class="play" aria-hidden="true"></i></a>')
 
 
 def about_film(film):
