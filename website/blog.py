@@ -3,6 +3,9 @@
 TO ADD A POST
 1. Write the words in pages/posts/my-post.html, using plain HTML: h2, h3, p, ul.
    Start with the short answer inside <div class="bluf"> ... </div>, then the first h2.
+   The title is added for you as the page's only h1, so never write an h1 here.
+   Link names and places to their own pages, link at least one other post, and close
+   with a call to action: <aside class="step"><p>One line.</p><a class="plaque" href="books.html">See Book One</a></aside>
 2. Put the top picture in site/assets/img/blog/ twice: my-picture.webp (1700 wide)
    and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
 3. Add the post to content/posts.json. Its "id" becomes the page's address.

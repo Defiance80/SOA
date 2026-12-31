@@ -43,7 +43,7 @@ MENU = [
      "A short history of Eloquence and a glossary of its peoples, places and powers."),
     ("books", "The books", "Dark fantasy books by Cory Austin | Shadows of Ascension",
      "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
-    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension Blog",
+    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
      "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
