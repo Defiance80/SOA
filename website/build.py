@@ -17,6 +17,7 @@ import json
 import re
 from pathlib import Path
 
+import blog
 import listen    # the listening page has its own file, listen.py
 
 HERE = Path(__file__).parent
@@ -26,35 +27,34 @@ SITE = HERE / "site"
 
 # The site's own address. Search engines and shared links need it written out in full.
 # Change it here when the site moves to a new domain, then run this file again.
-ADDRESS = "https://soa-lilac.vercel.app"
+ADDRESS = "https://shadowsascended.com"
 
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
     ("index", "", "Shadows of Ascension | Dark fantasy books by Cory Austin",
      "Two brothers wake in a sealed tomb, in an empire built on a lie. Enter Eloquence, the Black fantasy world of Cory Austin’s dark fantasy book series."),
-    ("world", "The known world", "Fantasy map of Eloquence | Shadows of Ascension",
+    ("world", "Map", "Fantasy map of Eloquence | Shadows of Ascension",
      "Explore an interactive fantasy map. Light up the kingdoms and empires of Eloquence, from walled Utilta to the buried cities of Uwell and the sealed south."),
-    ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
+    ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
     ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
-     "Meet twelve Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
-    ("houses", "Houses and factions", "Noble houses and factions | Shadows of Ascension",
+     "Meet fourteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+    ("houses", "Houses", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
-    ("arsenal", "Arsenal", "Sci-fi fantasy weapons and pacers | Shadows of Ascension",
-     "Laser rifles, plasma rifles, hovering war-pacers and glowing stone. See the science fiction edge of a dark fantasy world, and why nobody there fires bullets."),
+    ("weapons", "Weapons", "Sci-fi fantasy weapons, laser swords | Shadows of Ascension",
+     "Laser swords, plasma rifles and the blades Black fantasy heroes carry. See the weapons of Eloquence, and why nobody in this dark fantasy world fires bullets."),
+    ("vehicles", "Vehicles", "Sci-fi fantasy airships and hover vehicles | Shadows of Ascension",
+     "Hovering pacers, Terrocs, airships and huge Skyships. See how people travel, trade and go to war in the dark fantasy world of Shadows of Ascension."),
     ("lore", "Lore", "Lore, history and glossary | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("guide", "Guide", "World guide, index and glossary | Shadows of Ascension",
+     "Look up anyone or anything in Shadows of Ascension: a searchable index of the characters, lands, peoples, faiths, wars and machines of this dark fantasy world."),
     ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
-    ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
+    ("books", "Books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
-]
-
-# Pages with a link in the footer but none in the menu at the top, which has no room for more.
-# The menu marks the page they sit under instead, so /books/listen marks The books.
-BESIDE = [
-    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
-     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
+    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
+     "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
 # Where each page lives on the site. In pages and content files, keep writing links the short way,
@@ -63,10 +63,11 @@ BESIDE = [
 # or, if you must, add the old one to "redirects" in the vercel.json at the top of the repository.
 PATHS = {
     "index": "",
-    "places": "world/lands", "houses": "world/houses", "arsenal": "world/arsenal", "lore": "world/lore",
+    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "guide": "world/guide",
     "listen": "books/listen", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
+PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
 
 # The call to action at the end of each page: a line, then two links (page, words on the button).
 NEXT = {
@@ -74,14 +75,25 @@ NEXT = {
     "places": ("Every land here has someone who wants it.", ("houses", "See the houses"), ("books", "See the books")),
     "characters": ("Now watch them bleed.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
     "houses": ("Twelve votes. One empty throne.", ("characters", "Choose who to follow"), ("lore", "Read the history")),
-    "arsenal": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
-    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("arsenal", "See the weapons")),
+    "weapons": ("A weapon is only as good as its ride.", ("vehicles", "See the vehicles"), ("characters", "Meet the characters")),
+    "vehicles": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("weapons", "See the weapons")),
+    "guide": ("Now you know the names. Go and meet them.", ("books", "Start with Book One"), ("characters", "Meet the characters")),
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
     "listen": ("That was a handful of pages. The books hold the rest.", ("books", "See the books"), ("gallery", "Watch Episode 1")),
+    "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
+    "blog": ("Ready to go in?", ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
-# These pages are linked from the footer and stay out of the menu at the top.
+# These pages are linked from the footer and from other pages. They stay out of the menu at the top.
+# The menu marks the page they sit under instead, so /books/listen marks Books.
+MORE = [
+    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
+     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
+    ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
+     "Meet Cory Austin, music artist, magazine publisher and author of the Shadows of Ascension books, who began his Black fantasy world at eleven years old."),
+]
 LEGAL = [
     ("terms", "Terms and conditions", "Terms and conditions | Shadows of Ascension",
      "The rules for using the Shadows of Ascension website, home of Cory Austin’s dark fantasy books: sharing, pre-orders, the newsletter and who owns what."),
@@ -101,7 +113,8 @@ SHARE = {
     "characters": "Four Black characters from Shadows of Ascension, Naska, Aesir, Raijeen and Kha’Taar, drawn in a dark anime style",
     "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
-    "arsenal": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Pacers and weapons",
+    "vehicles": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Nothing here needs a road",
+    "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
     "listen": "A gold play dial beside Naska, a Black woman with long braids, and the words Hear the books",
@@ -131,7 +144,10 @@ factions = load("factions")
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
-arsenal = load("arsenal")
+answers = load("answers")      # the questions and answers near the foot of each page
+armory = load("weapons")
+start = load("start")          # the story in five short steps, on the home page
+fleet = load("vehicles")
 
 # The six people offered on the home page, in this order. Any id from characters.json works.
 PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
@@ -145,6 +161,7 @@ BACKDROPS = {
     "places/uwell": "The buried cities of Uwell",
     "scenes/lesson": "Aelayla’s library by candlelight",
     "scenes/wren": "A four-masted airship over a cold grey sea",
+    "scenes/roads": "Golden threads of light branching across a city",
     "scenes/khalderis": "The dead city of Khalderis",
 }
 
@@ -191,7 +208,10 @@ def check_content():
     for name in PARTY:
         if name not in known:
             raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
-    pages = {f"{page[0]}.html" for page in MENU + LEGAL}
+    pages = {f"{page[0]}.html" for page in MENU + MORE + LEGAL}
+    for name in answers:
+        if f"{name}.html" not in pages:
+            raise SystemExit(f'answers.json has questions for "{name}", which is not a page of this site.')
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
@@ -203,6 +223,7 @@ def check_content():
 
 
 check_content()
+blog.check({page[0] for page in MENU + MORE + LEGAL})
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -371,7 +392,7 @@ def gallery_row():
 def character_roster():
     items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
-    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (1, 2, 3)]
+    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (3,)]
     return "".join(items)
 
 
@@ -406,7 +427,9 @@ def tidy(term):
 
 
 def cities(land):
-    return ", ".join(town["name"] for town in land["places"])
+    """The names under a country, capital first, without the landmarks."""
+    towns = [town for town in land["places"] if town.get("tag") != "Landmark"]
+    return ", ".join(town["name"] for town in sorted(towns, key=lambda town: town.get("tag") != "Capital"))
 
 
 def map_lands():
@@ -443,10 +466,22 @@ def map_piece(land):
             f'<span>Find it on the map</span></a>')
 
 
+def badge(town):
+    """The small word beside a city's name, such as Capital or Landmark."""
+    return f' <small>{safe(town["tag"])}</small>' if town.get("tag") else ""
+
+
 def land_picture(item, size):
     if not item["image"]:
         return ""
     return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
+
+
+# What a visitor is told about a country, by its "source" in places.json: "book", "map" or "author".
+NOTES = {
+    "map": '<p class="note">The books have not gone here yet. This much is written on the map.</p>',
+    "author": '<p class="note">The books have not gone here yet.</p>',
+}
 
 
 def land_list():
@@ -455,8 +490,8 @@ def land_list():
     for p in places:
         piece = map_piece(p) if p["id"] in outlines else ""
         power = f'<p class="line">{safe(p["power"])}</p>' if p["power"] else ""
-        note = '<p class="note">The books have not gone here yet. This much is written on the map.</p>' if p["source"] == "map" else ""
-        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
+        note = NOTES.get(p["source"], "")
+        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
         out.append(f'''
 <section class="land" id="{p["id"]}">
   <div class="chart">{piece}</div>
@@ -469,12 +504,54 @@ def land_links():
     return "".join(f'<a href="#{p["id"]}">{safe(p["name"])}</a>' for p in places)
 
 
-def glossary_list():
-    out = []
+def story_steps():
+    """Home page: what the whole story is about, in five short steps."""
+    return "".join(f'<li><h3>{safe(s["head"])}</h3><p>{safe(s["text"])}</p><a class="go" href="{s["link"]}">{safe(s["label"])}</a></li>' for s in start)
+
+
+def guide_entries():
+    """Everything the site knows, as (kind, name, one short text, link).
+
+    Nothing is typed twice. The people come from characters.json, the lands from places.json and so on,
+    so a change in any of those files shows up here the next time the site is built.
+    """
+    rows = [("People", c["name"], c["line"] + ". " + c["bio"][0], f'characters.html#{c["id"]}') for c in characters]
+    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses]
+    for land in places:
+        rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + t["text"], f'places.html#{t["id"]}') for t in land["places"]]
+    rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
+    rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
+    # A word that already has its own place on the site is listed once, with the link.
+    taken = {plain(name) for _, name, _, _ in rows}
     for part in glossary:
-        rows = "".join(f'<div class="entry"><dt>{safe(e["term"])}</dt><dd>{safe(e["text"])}</dd></div>' for e in part["entries"])
-        out.append(f'<section class="part"><h3>{safe(part["heading"])}</h3><dl>{rows}</dl></section>')
-    return "".join(out)
+        rows += [(KINDS[part["heading"]], tidy(e["term"]), e["text"], "") for e in part["entries"] if plain(tidy(e["term"])) not in taken]
+    return sorted(rows, key=lambda row: plain(row[1]))
+
+
+# The glossary's headings, in one word each, for the buttons on the guide.
+KINDS = {"The World and Its Sky": "Sky and time", "Lands and Cities": "Places", "Peoples, Faiths and Old Stories": "Peoples and faiths",
+         "The Empire’s Machinery": "Powers that be", "Powers, Metals and Devices": "Stones and devices"}
+
+
+def plain(name):
+    """A name for sorting: small letters, no leading "The" or "House"."""
+    return re.sub(r"^(the|house) ", "", name.lower())
+
+
+def guide():
+    rows, parts = guide_entries(), {}
+    for row in rows:
+        parts.setdefault(plain(row[1])[0].upper(), []).append(row)
+    letters = "".join(f'<a href="#letter-{letter.lower()}">{letter}</a>' for letter in parts)
+    kinds = "".join(f'<button type="button" data-kind="{safe(kind)}" aria-pressed="false">{safe(kind)}</button>' for kind in ["People", "Houses", "Places", *[k for k in KINDS.values() if k != "Places"], "Weapons", "Vehicles"])
+    body = ""
+    for letter, group in parts.items():
+        entries = "".join(
+            f'<div class="entry" data-kind="{safe(kind)}"><dt>{f"""<a href="{link}">{safe(name)}</a>""" if link else safe(name)} <small>{safe(kind)}</small></dt><dd>{safe(text)}</dd></div>' for kind, name, text, link in group)
+        body += f'<section class="part" id="letter-{letter.lower()}"><h2>{letter}</h2><dl>{entries}</dl></section>'
+    return (f'<div class="find"><label for="find">Search {len(rows)} entries</label><input id="find" type="search" placeholder="Orma, Volshe, Naska" autocomplete="off">'
+            f'<div class="kinds" role="group" aria-label="Show only">{kinds}</div><p id="found" role="status"></p><nav class="letters" aria-label="Jump to a letter">{letters}</nav></div><div class="book">{body}</div>')
 
 
 def seal_row():
@@ -483,18 +560,60 @@ def seal_row():
 
 def shots():
     """The five things a visitor can send at the force field. site.js draws what happens."""
-    return "".join(f'<button type="button" data-shot="{s["id"]}" data-end="{s["end"].lower()}"><b>{safe(s["name"])}</b><i>{safe(s["end"])}</i><span>{safe(s["text"])}</span></button>' for s in arsenal["shots"])
+    return "".join(f'<button type="button" data-shot="{s["id"]}" data-end="{s["end"].lower()}"><b>{safe(s["name"])}</b><i>{safe(s["end"])}</i><span>{safe(s["text"])}</span></button>' for s in armory["shots"])
 
 
-def weapons():
+def tech_picture(item):
+    """The cutout of a weapon or a vehicle. Nothing at all until the picture exists."""
+    if not item["image"]:
+        return ""
+    return f'<img src="assets/img/tech/{item["image"]}.webp" alt="{safe(item["alt"])}" width="{item["size"][0]}" height="{item["size"][1]}" loading="lazy">'
+
+
+def rack(items):
+    """Weapons shown large, one to a row."""
     return "".join(
-        f'<article style="--light:{w["light"]}" id="{w["id"]}"><i class="wheel" aria-hidden="true"></i>'
-        f'<img src="assets/img/tech/{w["id"]}.webp" alt="{safe(w["alt"])}" width="{w["size"][0]}" height="{w["size"][1]}" loading="lazy">'
-        f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in arsenal["weapons"])
+        f'<article style="--light:{w["light"]}" id="{w["id"]}"><i class="wheel" aria-hidden="true"></i>{tech_picture(w)}'
+        f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in items)
+
+
+def card(item, more=""):
+    """A weapon or a vehicle shown small, several to a row."""
+    return (f'<li style="--light:{item["light"]}" id="{item["id"]}"><div class="pic"><i class="wheel" aria-hidden="true"></i>{tech_picture(item)}</div>'
+            f'<p class="tag">{safe(item["tag"])}</p><h3>{safe(item["name"])}</h3><p>{safe(item["text"])}</p>{more}</li>')
+
+
+def own_weapons():
+    return "".join(card(w, f'<p><a class="go" href="characters.html#{w["who"]}">Meet {safe(w["tag"])}</a></p>') for w in armory["own"])
+
+
+def fleet_list():
+    """Every family of vehicle, each with its own heading to link to."""
+    return "".join(
+        f'<section class="fleet" id="{f["id"]}"><div class="title"><p class="label">{safe(f["line"])}</p><h2>{safe(f["name"])}</h2><p>{safe(f["text"])}</p></div>'
+        f'<ul class="cards">{"".join(card(v) for v in f["items"])}</ul></section>' for f in fleet)
+
+
+def flight():
+    """The large painted scenes at the top of the Vehicles page, one vehicle to a scene, from the road up.
+
+    In vehicles.json "up" says how high each one flies, from 0 (the road) to 100, and "height" says it in words.
+    "line" is the one sentence shown, and "scene" describes the painting, which is site/assets/img/sky/ID.webp.
+    """
+    every = sorted((v for f in fleet for v in f["items"]), key=lambda v: v["up"])
+    scenes = "".join(
+        f'<li id="fly-{v["id"]}" data-up="{v["up"]}" style="--light:{v["light"]}"><img class="air" src="assets/img/sky/{v["id"]}.webp" alt="{safe(v["scene"])}" width="1600" height="900" loading="lazy">'
+        f'<div class="craft">{tech_picture(v)}</div>'
+        f'<div class="says"><p class="tag">{safe(v["height"])}</p><h3>{safe(v["name"])}</h3><p>{safe(v["line"])}</p><a class="go" href="#{v["id"]}">Read about it</a></div></li>' for v in every)
+    row = "".join(f'<a href="#fly-{v["id"]}">{tech_picture(v)}<span>{safe(v["name"])}</span></a>' for v in every)
+    return (f'<div class="flight"><ol class="scenes" tabindex="0" aria-label="Vehicles, from the road to the edge of the sky">{scenes}</ol>'
+            f'<div class="gauge" aria-hidden="true"><i></i><b>Sky</b><b>Road</b></div>'
+            f'<button class="turn back" type="button" aria-label="Lower" hidden></button><button class="turn on" type="button" aria-label="Higher" hidden></button></div>'
+            f'<nav class="hangar" aria-label="Choose a vehicle">{row}</nav>')
 
 
 def stones():
-    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="{safe(s["alt"])}" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in arsenal["stones"])
+    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="{safe(s["alt"])}" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in armory["stones"])
 
 
 def onward(name):
@@ -504,6 +623,23 @@ def onward(name):
     line, first, second = NEXT[name]
     return (f'<section class="onward"><p>{safe(line)}</p><nav aria-label="Where to go next"><a class="plaque lit" href="{first[0]}.html">{safe(first[1])}</a>'
             f'<a class="plaque" href="{second[0]}.html">{safe(second[1])}</a></nav></section>')
+
+
+def with_links(text):
+    """answers.json is plain text, and a link in it is written [like this](books.html)."""
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', safe(text))
+
+
+def without_links(text):
+    return re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)
+
+
+def page_answers(name):
+    """The questions people ask about a page. A page that isn't in answers.json gets none."""
+    if name not in answers:
+        return ""
+    rows = "".join(f'<details><summary><h3>{safe(a["q"])}</h3></summary><div><p>{with_links(a["a"])}</p></div></details>' for a in answers[name])
+    return f'<section class="asks" id="questions"><div class="title"><h2>Good questions</h2></div><div class="answers">{rows}</div></section>'
 
 
 # Every {{word}} in a page file is swapped for the HTML made above.
@@ -524,11 +660,17 @@ BLOCKS = {
     "land_index": land_index(),
     "land_links": land_links(),
     "land_list": land_list(),
-    "glossary_list": glossary_list(),
+    "guide": guide(),
+    "story_steps": story_steps(),
     "seal_row": seal_row(),
     "shots": shots(),
-    "weapons": weapons(),
+    "own_weapons": own_weapons(),
+    "blades": rack(armory["blades"]),
+    "guns": rack(armory["guns"]),
+    "fleet": fleet_list(),
+    "flight": flight(),
     "stones": stones(),
+    "post_list": blog.post_list(),
     "listen_stage": listen.listen_stage(),
     "listen_list": listen.listen_list(),
 }
@@ -538,7 +680,7 @@ def page_body(name):
     body = (PAGES / f"{name}.html").read_text(encoding="utf-8")
     for word, block in BLOCKS.items():
         body = body.replace("{{" + word + "}}", block)
-    return body + onward(name)
+    return body + page_answers(name) + onward(name)
 
 
 def path_of(name):
@@ -551,16 +693,84 @@ def page_address(name):
     return ADDRESS + path_of(name)
 
 
-def trail(name):
-    """Tells search engines which page this one sits under, so a result can read "World > Houses"."""
-    parts = path_of(name).strip("/").split("/")
-    parent = next((page for page in MENU if path_of(page[0]) == "/" + parts[0]), None)
-    here = next((page for page in MENU + BESIDE if page[0] == name), None)
-    if len(parts) < 2 or not parent or not here:
+def steps_to(name):
+    """The pages between home and this one, as (label, page). Home itself has none.
+
+    /world/houses gives Home, The world, Houses. The last step is the page you are on.
+    """
+    post = next((post for post in blog.posts if post["id"] == name), None)
+    if post:
+        return blog.trail(post)
+    here = next((page for page in MENU + MORE + LEGAL if page[0] == name), None)
+    if not here or name == "index":
+        return []
+    first = path_of(name).strip("/").split("/")[0]
+    parent = next((page[0] for page in MENU if path_of(page[0]) == "/" + first and page[0] != name), None)
+    steps = [("Home", "index")]
+    if parent:
+        steps.append((TRAIL_NAMES.get(parent, parent.capitalize()), parent))
+    return steps + [(TRAIL_NAMES.get(name, here[1]), name)]
+
+
+# The menu says "Map" to save room. In a trail, the same page reads better as the world it shows.
+TRAIL_NAMES = {"world": "The world"}
+
+
+def crumbs(steps):
+    """Breadcrumbs: the small trail near the top of a page that shows where you are, and the way back up."""
+    if not steps:
         return ""
-    steps = [("Shadows of Ascension", "index"), (parent[1], parent[0]), (here[1], name)]
-    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": label, "item": page_address(page)} for n, (label, page) in enumerate(steps, 1)]}
+    links = "".join(f'<li><a href="{page}.html">{safe(label)}</a></li>' for label, page in steps[:-1])
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}<li aria-current="page">{safe(steps[-1][0])}</li></ol></nav>\n'
+
+
+CORY = {"@type": "Person", "@id": ADDRESS + "/author#cory-austin", "name": "Cory Austin", "url": ADDRESS + "/author"}
+SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
+KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
+                "vehicles": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
+
+
+def book(place, title, picture):
+    return {"@type": "Book", "name": title, "position": place, "genre": "Dark fantasy", "inLanguage": "en", "author": CORY,
+            "image": f"{ADDRESS}/assets/img/{picture}.webp", "url": ADDRESS + "/books", "isPartOf": {"@id": SERIES["@id"]}}
+
+
+def film_facts(film):
+    minutes, seconds = divmod(film["seconds"], 60)
+    return {"@type": "VideoObject", "name": film["title"], "description": film["text"], "thumbnailUrl": f'{ADDRESS}/assets/img/scenes/{film["id"]}.webp',
+            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", "embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}', "creator": CORY}
+
+
+def facts(name, title, description):
+    """Schema: the page described a second time, in a fixed form that search engines and AI assistants read.
+
+    Visitors never see it. It must only ever say what the page itself says.
+    """
+    link = page_address(name)
+    site = {"@type": "WebSite", "@id": ADDRESS + "/#site", "name": "Shadows of Ascension", "url": ADDRESS + "/", "inLanguage": "en", "publisher": CORY}
+    page = {"@type": KIND_OF_PAGE.get(name, "WebPage"), "@id": link, "url": link, "name": title, "description": description,
+            "isPartOf": {"@id": site["@id"]}, "about": SERIES, "author": CORY, "inLanguage": "en"}
+    graph = [site, page]
+    steps = steps_to(name)
+    if steps:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": label, "item": page_address(target)} for n, (label, target) in enumerate(steps, 1)]})
+    asked = [(q["question"], q["answer"]) for q in questions] if name == "index" else [(a["q"], without_links(a["a"])) for a in answers.get(name, [])]
+    if asked:
+        graph.append({"@type": "FAQPage", "@id": link + "#questions", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in asked]})
+    if name == "books":
+        graph.append({**SERIES, "hasPart": [book(1, "Genesis of Two Sons", "book-1"), book(2, "Parasites & Prophecies", "book-2")]})
+    if name == "author":
+        about = {**CORY, "jobTitle": "Author", "description": description, "knowsAbout": ["Dark fantasy", "Marketing", "Music", "Magazine publishing", "Media development"]}
+        page["mainEntity"] = {"@id": CORY["@id"]}
+        graph.append(about)
+    if name in ("index", "gallery"):
+        graph += [film_facts(film) for film in (media["films"][:1] if name == "index" else media["films"]) if film.get("vimeo")]
+    if name == "characters":
+        page["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": c["name"], "url": f'{link}#{c["id"]}'} for n, c in enumerate(characters, 1)]}
+    data = {"@context": "https://schema.org", "@graph": graph}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
 
 
@@ -601,17 +811,20 @@ def check_links(finished):
 
 
 def full_page(name, title, description, body):
-    def menu(pages):
-        def mark(file):
-            if file == name:
-                return " aria-current=page"
-            return " aria-current=true" if pages is MENU and path_of(name).startswith(path_of(file) + "/") and name in {page[0] for page in BESIDE} else ""
-        return "".join(f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>' for file, label, *_ in pages if label)
+    def mark(file):
+        if file == name:
+            return " aria-current=page"
+        beneath = name in {page[0] for page in MORE} and path_of(name).startswith(path_of(file) + "/")
+        return " aria-current=true" if beneath else ""
+    links = "".join(
+        f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>'
+        for file, label, *_ in MENU if label)
+    foot = lambda pages: "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in pages)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
-             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": menu(MENU), "footer_links": menu(MENU + BESIDE), "body": body, "name": name,
-             "legal_links": "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in LEGAL),
-             "trail": trail(name), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
+             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
+             "legal_links": foot(LEGAL), "more_links": foot(MORE + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
+             "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -619,9 +832,14 @@ def full_page(name, title, description, body):
 
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + BESIDE + LEGAL}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + MORE + LEGAL}
+    finished["blog"] = blog.dress(finished["blog"], ADDRESS)
+    for post in blog.posts:
+        page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
+        finished[post["id"]] = blog.dress(page, ADDRESS, post, page_address)
     finished = {name: finish(page) for name, page in finished.items()}
     check_links(finished)
+    blog.clear_old(SITE)
     for name, page in finished.items():
         # /world/houses is saved as world/houses/index.html. Every web server shows a folder's index.html
         # without naming it, and that is what keeps the address clean.

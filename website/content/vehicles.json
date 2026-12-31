@@ -1,0 +1,255 @@
+[
+  {
+    "id": "pacers",
+    "name": "Pacers",
+    "line": "One rider, or a few",
+    "text": "The quickest way across bad ground. A pacer hums at rest, screams at speed, and whines as it settles into the dust.",
+    "items": [
+      {
+        "id": "war-pacer",
+        "name": "War-pacer",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "pacer-side",
+        "size": [
+          1332,
+          409
+        ],
+        "alt": "Side view of a war-pacer: a long armored body over two glowing blue hover discs, with blade-like fins and a leather saddle",
+        "text": "A long armored body over two hover discs, with a saddle on top. Riders who travel together close in until the engines nearly merge.",
+        "up": 3,
+        "height": "Knee height",
+        "line": "Close enough to the ground to taste the sand.",
+        "scene": "The desert road below the white walls of Utilta"
+      },
+      {
+        "id": "gun-pacer",
+        "name": "Heavy pacer",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "gun-pacer",
+        "size": [
+          1100,
+          452
+        ],
+        "alt": "An armored hover bike with two seats and a swiveling gun mounted at the back",
+        "text": "Broader and slower, with armor for two. One steers and the other keeps the enemy busy.",
+        "up": 6,
+        "height": "Knee height",
+        "line": "Built to go where the road stopped being safe.",
+        "scene": "Moonlit ruins with crystal spires"
+      },
+      {
+        "id": "pacer-cart",
+        "name": "Pacer cart",
+        "tag": "Commercial",
+        "light": "#3aa0ff",
+        "image": "pacer-cart",
+        "size": [
+          1100,
+          488
+        ],
+        "alt": "An open hovering cart with a row of wooden seats, hanging lanterns and crates strapped behind",
+        "text": "In Uwell you can hire one with seats for a crowd. The same frame, stripped and strengthened, brings up ore and freight.",
+        "up": 9,
+        "height": "Knee height",
+        "line": "Pick a seat and hold your bag.",
+        "scene": "A crowded underground city in Uwell, lit by green lamps"
+      }
+    ]
+  },
+  {
+    "id": "terrocs",
+    "name": "Terrocs",
+    "line": "Front seat, back seat, and room to spare",
+    "text": "A Terroc carries what a pacer can’t. It hovers on a long low drone, and the driver works it with a pair of brass levers.",
+    "items": [
+      {
+        "id": "war-terroc",
+        "name": "War-Terroc",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "war-terroc",
+        "size": [
+          1100,
+          509
+        ],
+        "alt": "A low black armored hover carrier with a round turret and a glowing blue cannon in its nose",
+        "text": "A plated hull with a turret above and a plasma cannon in its snout. It fires a bar of blue-white light as thick as a man.",
+        "up": 14,
+        "height": "Shoulder height",
+        "line": "You feel the drone of it in your teeth first.",
+        "scene": "A dead city under a full moon"
+      },
+      {
+        "id": "hauler",
+        "name": "Hauler",
+        "tag": "Commercial",
+        "light": "#3aa0ff",
+        "image": "hauler",
+        "size": [
+          1100,
+          412
+        ],
+        "alt": "A hovering ore hauler with a tall rusted cab and a long bed of dark stone and blue crystal",
+        "text": "A high cab in front and a long bed behind, built for ore. Families have been known to hang their washing in one.",
+        "up": 17,
+        "height": "Shoulder height",
+        "line": "The stone that runs the world has to get there somehow.",
+        "scene": "Stone houses and bridges deep under the ground"
+      },
+      {
+        "id": "luxury-terroc",
+        "name": "Luxury Terroc",
+        "tag": "Civilian",
+        "light": "#3aa0ff",
+        "image": "luxury-terroc",
+        "size": [
+          1100,
+          494
+        ],
+        "alt": "A polished black and gold hovering carriage with an open green velvet front seat and a glassed-in back seat",
+        "text": "Two rows of deep seats, polished metal, and a ride smooth enough to pour a drink in. The people who own these rarely drive them.",
+        "up": 20,
+        "height": "Shoulder height",
+        "line": "The lanterns are real. So is the driver.",
+        "scene": "A city glowing on top of its great wall at night"
+      }
+    ]
+  },
+  {
+    "id": "airships",
+    "name": "Airships and propulsion ships",
+    "line": "From the rooftops to the edge of the sky",
+    "text": "Any harbor can hang a hull on skirts, and half of them can lift one as high as a rooftop. A hull that climbs into the high air and stays there is another matter. Only a handful of yards in the world can build one.",
+    "items": [
+      {
+        "id": "skirt-ship",
+        "name": "Propulsion ship",
+        "tag": "Low hover",
+        "light": "#3aa0ff",
+        "image": "skirt-ship",
+        "size": [
+          1100,
+          545
+        ],
+        "alt": "A small wooden harbor ship that floats on a leather air cushion, with two big propellers at the stern",
+        "text": "It rides a cushion of its own air, over water, ice or road. It never climbs far, and it seldom needs to.",
+        "up": 27,
+        "height": "A cushion of air",
+        "line": "Water, ice or road. It does not care which.",
+        "scene": "A frozen sea at dusk"
+      },
+      {
+        "id": "open-warship",
+        "name": "Open air-warship",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "open-warship",
+        "size": [
+          1100,
+          588
+        ],
+        "alt": "A dark flying warship with an open deck, masts, propellers and a bronze hawk for a prow",
+        "text": "Decks open to the wind, masts out to the sides, and the crew tied on in bad weather. You can hear the battle from up here. You are also in it.",
+        "up": 40,
+        "height": "Cliff height",
+        "line": "Tie yourself on. The wind is not on your side.",
+        "scene": "Waterfalls on sea cliffs under a storm"
+      },
+      {
+        "id": "profront-ship",
+        "name": "Profront-era airship",
+        "tag": "From the golden centuries",
+        "light": "#3aa0ff",
+        "image": "profront-ship",
+        "size": [
+          1100,
+          657
+        ],
+        "alt": "A graceful old airship that looks grown from shell and bone, with golden sails like leaves",
+        "text": "Built before the Eliant Wars, when Profront was said to grow its machines instead of forging them. Nobody has made another.",
+        "up": 52,
+        "height": "Over the towers",
+        "line": "Nobody alive knows how it was made.",
+        "scene": "A golden city of domes and crystal at sunrise"
+      },
+      {
+        "id": "closed-warship",
+        "name": "Enclosed air-warship",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "closed-warship",
+        "size": [
+          1100,
+          367
+        ],
+        "alt": "A sealed blue-grey flying warship with gun turrets, swept fins and a gold sun on its side",
+        "text": "Sealed from bow to stern, so it can fight where an open deck would freeze. The finest are built in Rindon.",
+        "up": 63,
+        "height": "Above the storm",
+        "line": "Sealed tight, so it can fight where you can’t breathe.",
+        "scene": "High storm clouds with the light behind them"
+      },
+      {
+        "id": "jet-blimp",
+        "name": "Jet blimp",
+        "tag": "High atmosphere",
+        "light": "#3aa0ff",
+        "image": "jet-blimp",
+        "size": [
+          1100,
+          542
+        ],
+        "alt": "A small bronze blimp carrying a much larger enclosed ship with rows of lit windows and jet engines",
+        "text": "The part that lifts is small and the part that carries is huge. Jets do the rest. It goes up until the sky turns dark, and its passengers never feel the cold.",
+        "up": 97,
+        "height": "The edge of the sky",
+        "line": "Up here the sky goes dark, and you can see the whole world turn.",
+        "scene": "The curve of the planet Eloquence against the stars"
+      }
+    ]
+  },
+  {
+    "id": "skyships",
+    "name": "Skyships",
+    "line": "The giants",
+    "text": "The largest things that fly on Eloquence. When one passes over a city, the streets go dark for a while.",
+    "items": [
+      {
+        "id": "war-skyship",
+        "name": "War Skyship",
+        "tag": "Military",
+        "light": "#ff7a3b",
+        "image": "war-skyship",
+        "size": [
+          1100,
+          414
+        ],
+        "alt": "A flying fortress of black iron with castle towers, cannon and a row of blue engines underneath",
+        "text": "A fortress that comes to you. It carries its own soldiers, its own pacers and its own weather of engine smoke.",
+        "up": 84,
+        "height": "Over the city",
+        "line": "When it covers the moon, you already know.",
+        "scene": "Moonlight breaking through clouds above a walled city"
+      },
+      {
+        "id": "trade-skyship",
+        "name": "Merchant Skyship",
+        "tag": "Commercial",
+        "light": "#3aa0ff",
+        "image": "trade-skyship",
+        "size": [
+          1100,
+          559
+        ],
+        "alt": "A round-bellied flying freighter with cranes, stacked cargo, wide fins and strings of lights",
+        "text": "Slow, fat-bellied and worth a fortune. One of these can carry more in a night than a road can in a season.",
+        "up": 74,
+        "height": "Among the clouds",
+        "line": "A whole market, with engines.",
+        "scene": "Clouds around the highest spires of Utilta"
+      }
+    ]
+  }
+]
