@@ -7,7 +7,7 @@
   "sales_tax": false,
   "most_per_book": 10,
   "books": [
-    {"id": "book-1", "name": "Genesis of Two Sons", "format": "Book One, hardcover", "price_cents": null},
-    {"id": "book-2", "name": "Parasites & Prophecies", "format": "Book Two, hardcover", "price_cents": null}
+    {"id": "book-1", "name": "Genesis of Two Sons", "format": "Book One, hardcover", "price_cents": 4999},
+    {"id": "book-2", "name": "Parasites & Prophecies", "format": "Book Two, hardcover", "price_cents": 4999}
   ]
 }

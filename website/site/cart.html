@@ -37,7 +37,17 @@
   <p class="notice" role="status">Opening the cart…</p>
   <noscript><p>The cart needs JavaScript, which is turned off in this browser.</p></noscript>
   <form class="basket framed" hidden>
-    <ul></ul>
+    <ul>
+<li data-book="book-1" data-cents="4999" data-most="10" hidden>
+  <img src="assets/img/book-1.webp" alt="" width="760" height="1147">
+  <div><h2>Genesis of Two Sons</h2><p>Book One, hardcover</p></div><span class="line-cost"></span>
+  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Genesis of Two Sons">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Genesis of Two Sons">+</button><button class="drop" type="button" aria-label="Remove Genesis of Two Sons">Remove</button></div>
+</li>
+<li data-book="book-2" data-cents="4999" data-most="10" hidden>
+  <img src="assets/img/book-2.webp" alt="" width="760" height="1147">
+  <div><h2>Parasites &amp; Prophecies</h2><p>Book Two, hardcover</p></div><span class="line-cost"></span>
+  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Parasites &amp; Prophecies">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Parasites &amp; Prophecies">+</button><button class="drop" type="button" aria-label="Remove Parasites &amp; Prophecies">Remove</button></div>
+</li></ul>
     <dl><div><dt>Books</dt><dd data-sum="books"></dd></div><div><dt>Shipping</dt><dd data-sum="shipping" data-cents="0"></dd></div><div class="total"><dt>Total</dt><dd data-sum="total"></dd></div></dl>
     <p>Your card is charged today. Books ship by <b>March 31, 2027</b>.</p>
     <button class="plaque" type="submit">Go to payment</button>
