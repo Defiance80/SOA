@@ -39,6 +39,16 @@ The first film in the list is the one framed on the home page. All of them are i
 A scene needs only the two pictures, an `"id"`, a `"title"` and an `"alt"` (a description for people who can't see it), in the `"scenes"` list.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
 
+## Newsletter, contact address and legal pages
+`content/site.json` holds these. Change it, then run `build.py`.
+
+- `contact_email`: shown on the terms, privacy, disclaimer and copyright pages.
+- `newsletter`: `"action"` is the address the signup form sends to. The newsletter company gives it to you inside its HTML form code, after `action=`. `"field"` is the name it uses for the email box, after `name=`. While `action` is empty, visitors see no signup form at all, because an address typed into it would go nowhere.
+- `home_state`: the state whose law the terms follow. Left empty, that paragraph is left out.
+- `designer` and `designer_link`: the credit in the footer.
+
+The legal pages are `pages/terms.html`, `privacy.html`, `disclaimer.html` and `copyright.html`. If the site starts to use a new service, such as visitor statistics, say so in the privacy policy and in the cookie window in `pages/_layout.html`.
+
 ## Move to a new domain
 1. Connect the domain in Vercel and wait until it opens the site.
 2. Change `ADDRESS` near the top of `build.py`, run `build.py`, and commit the result.

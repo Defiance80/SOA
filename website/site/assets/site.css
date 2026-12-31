@@ -336,6 +336,19 @@ footer{padding:60px var(--gutter) 40px;font-size:16px;text-align:center;border-t
 footer img{width:220px;margin:0 auto 18px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-bottom:20px}footer nav a{font:20px/1.2 Fell,serif;padding:10px 0}
 footer p{margin:0 0 .4em;max-width:none;color:#bccabb}
+footer .fine{gap:2px 24px;margin-bottom:12px}footer .fine a,footer .fine button{font:16px/1.2 Alegreya,serif;padding:10px 0}footer .credit{font-size:14px}
+.link{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.join{max-width:560px;margin:0 auto 46px}.join h2,.letter h2{font-size:34px;margin:0 0 4px}.join>p,.letter>p{font-size:19px;margin:0 auto 16px}
+.signup{text-align:left}.signup label{display:block;margin-bottom:6px}.signup div{display:flex;gap:10px;align-items:center}
+.signup input{flex:1;min-width:0;height:50px;padding:0 12px;border:1px solid var(--gold);background:var(--void);color:var(--pale);font-size:18px;border-radius:0}
+.signup .plaque{background:none;cursor:pointer;min-width:0;padding:0 6px;font-size:20px;border-width:14px;border-image-width:14px}.signup p{font-size:15px;margin:8px 0 0;color:#bccabb}
+.cookies{position:fixed;z-index:15;right:16px;bottom:16px;width:min(312px,calc(100vw - 24px));padding:16px 18px;background:#07130ff7;border:1px solid #d9b25e;box-shadow:0 12px 40px #000}
+.cookies[hidden],.shut .cookies,.opening .cookies{display:none}.cookies p{margin:0 0 12px;font-size:16px;line-height:1.4}.cookies b{display:block;font:400 22px/1.2 Fell,serif;color:var(--gold)}
+.cookies div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cookies div button{min-height:44px;padding:4px 8px;font-size:16px;color:#fbeecb;background:#123f31;border:1px solid var(--gold);cursor:pointer}.cookies div button:hover{background:#1c5d49}
+.letter{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0 24px 22px;text-align:center;color:var(--pale);background:#07130f;border:1px solid #d9b25e;box-shadow:0 0 0 6px #07130f,0 0 0 7px #d9b25e66,0 30px 90px #000}
+.letter::backdrop{background:#020705cc}.letter img{display:block;width:calc(100% + 48px);max-width:none;height:auto;margin:0 -24px 14px;aspect-ratio:21/9;object-fit:cover;object-position:50% 25%;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.shut-it{position:absolute;z-index:1;top:8px;right:8px;width:44px;height:44px;font-size:28px;line-height:1;color:#fff;background:#050b09a6;border:0;cursor:pointer}
+.legal{max-width:760px;margin:auto;padding:130px 22px 80px}.legal h2{font-size:28px;margin:1.5em 0 .3em}.legal .dated{text-align:center;color:#bccabb;max-width:none}.legal li{margin-bottom:.35em}.legal .link{font:inherit}
 
 @media(max-width:1180px){.top nav{gap:16px}.top nav a{font-size:18px}.home img{width:124px}}
 @media(max-width:1010px){.top nav{gap:13px}.top nav a{font-size:16px}.home img{width:104px}}
@@ -361,7 +374,7 @@ footer p{margin:0 0 .4em;max-width:none;color:#bccabb}
   .framed{border-width:24px;border-image-width:24px}.framed::before{inset:-12px}
   .vista>img{height:86vw}.vista .framed{margin-top:-70px}
   .seals{grid-template-columns:repeat(6,1fr)}.seals a{grid-column:span 2;font-size:24px}.seals a:nth-child(4){grid-column:2/span 2}
-  .theatre,.feature{padding-left:14px;padding-right:14px}.reels{grid-template-columns:1fr}.reels section:last-child ul,.strip{grid-template-columns:repeat(2,1fr)}.on-gallery .theatre{padding-top:100px}.now i{white-space:normal}
+  .theatre,.feature{padding-left:14px;padding-right:14px}.cookies{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.cookies p{font-size:15px;margin-bottom:10px}.reels{grid-template-columns:1fr}.reels section:last-child ul,.strip{grid-template-columns:repeat(2,1fr)}.on-gallery .theatre{padding-top:100px}.now i{white-space:normal}
   .shelf{grid-template-columns:1fr 1fr}.shelf div{grid-column:1/-1;order:3}
   .land{grid-template-columns:1fr;gap:18px}.piece{position:static}.piece svg{max-height:40svh}.small{width:38%}
   .atlas{display:block;height:auto}.map{height:58svh}.gazetteer{overflow:visible}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}

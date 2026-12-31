@@ -261,6 +261,37 @@ if ($('.party')) {
   show(0);
 }
 
+/* ---------- Cookies and the newsletter window ----------
+   localStorage is the browser's own notebook for this site. It can be switched
+   off, so every read and write is wrapped: the page must work without it. */
+const recall = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+{
+  const bar = $('.cookies'), letter = $('.letter');
+  let chosen = recall('cookies');
+  bar.hidden = !!chosen;
+  $$('[data-choice]').forEach(b => b.addEventListener('click', () => { chosen = b.dataset.choice; remember('cookies', chosen); bar.hidden = true; }));
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { bar.hidden = false; $('button', bar).focus(); } });
+
+  // The newsletter asks once, then stays quiet for 60 days, or for good after a signup.
+  const asked = recall('letter'), rest = 60 * 24 * 3600e3;
+  const legal = /on-(terms|privacy|disclaimer|copyright|cart|thanks)\b/.test(document.body.className);
+  if (letter && !legal && asked !== 'joined' && !(Date.now() - asked < rest)) {
+    const began = Date.now();
+    const busy = () => !chosen || !bar.hidden || document.documentElement.matches('.shut,.opening') || $('.player iframe, .player video, audio') || document.activeElement.matches('input');
+    const look = setInterval(() => {
+      const read = (scrollY + innerHeight) / document.documentElement.scrollHeight;
+      if (Date.now() - began < 25000 || (read < .5 && Date.now() - began < 60000) || busy()) return;
+      clearInterval(look); remember('letter', Date.now()); letter.showModal();
+    }, 1000);
+  }
+  if (letter) {
+    $('.shut-it', letter).addEventListener('click', () => letter.close());
+    letter.addEventListener('click', e => { if (e.target === letter) letter.close(); }); // a press outside the window
+  }
+  $$('.signup').forEach(f => f.addEventListener('submit', () => { remember('letter', 'joined'); if (letter && letter.open) letter.close(); }));
+}
+
 /* ---------- Films ----------
    A film is a picture until someone presses it. Then the picture is swapped for
    the real player, with sound. Vimeo is only contacted at that moment. */
@@ -270,7 +301,7 @@ const play = cue => {
   if (far) {
     box.allow = 'autoplay; fullscreen; picture-in-picture'; box.allowFullscreen = true;
     box.referrerPolicy = 'strict-origin-when-cross-origin'; box.title = title;
-    box.src = player + (player.includes('?') ? '&' : '?') + 'autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d9b25e';
+    box.src = player + (player.includes('?') ? '&' : '?') + 'autoplay=1' + (recall('cookies') === 'all' ? '' : '&dnt=1') + '&title=0&byline=0&portrait=0&color=d9b25e';
   } else { box.controls = box.autoplay = box.playsInline = true; box.src = player; box.setAttribute('aria-label', title); }
   cue.replaceWith(box); box.focus({ preventScroll: true });
 };

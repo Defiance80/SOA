@@ -45,6 +45,18 @@ MENU = [
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
 
+# These pages are linked from the footer and stay out of the menu at the top.
+LEGAL = [
+    ("terms", "Terms and conditions", "Terms and conditions | Shadows of Ascension",
+     "The rules for using the Shadows of Ascension website, home of Cory Austin’s dark fantasy books: sharing, pre-orders, the newsletter and who owns what."),
+    ("privacy", "Privacy policy", "Privacy policy | Shadows of Ascension",
+     "What the Shadows of Ascension website keeps about you, how cookies and films work here, and how to leave the newsletter or have your details deleted."),
+    ("disclaimer", "Disclaimer", "Disclaimer | Shadows of Ascension",
+     "Shadows of Ascension is a work of fiction. What to expect from its books and films, including horror, violence and strong language, and what they are not."),
+    ("copyright", "Copyright", "Copyright and credits | Shadows of Ascension",
+     "Copyright in the Shadows of Ascension books, characters, art, map and films by Cory Austin, how to ask to use them, and credits for the site’s design."),
+]
+
 # The picture each page shows when someone shares its link, and a description of that picture.
 # The file is site/assets/img/share-NAME.jpg, 1200 by 630. A page that isn't listed here uses share.jpg.
 SHARE = {
@@ -78,6 +90,7 @@ places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
 factions = load("factions")
+settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
 
@@ -117,11 +130,17 @@ def check_content():
     for person in characters:
         if not person.get("alt", "").strip():
             raise SystemExit(f'{person["name"]} in characters.json needs an "alt": a few words saying what the portrait shows, for people who cannot see it.')
+    letter = settings["newsletter"]
+    for link in (letter["action"], settings["designer_link"]):
+        if link and not link.startswith("https://"):
+            raise SystemExit(f'"{link}" in site.json must be a full address that starts with https://')
+    if letter["action"] and not settings["contact_email"]:
+        raise SystemExit("site.json needs a contact_email before the newsletter can open.")
     known = {c["id"] for c in characters}
     for name in PARTY:
         if name not in known:
             raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
-    pages = {f"{page[0]}.html" for page in MENU}
+    pages = {f"{page[0]}.html" for page in MENU + LEGAL}
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
@@ -195,6 +214,58 @@ def question_list():
     return "".join(
         f'<details><summary>{safe(q["question"])}</summary><div><p>{safe(q["answer"])}</p>'
         f'<p><a href="{q["link"]}">{safe(q["label"])}</a></p></div></details>' for q in questions)
+
+
+def newsletter_ready():
+    return bool(settings["newsletter"]["action"])
+
+
+def signup(place):
+    """The newsletter form. It sends the address straight to the newsletter company, so the site never stores it.
+
+    It opens in a new tab because the company shows its own confirmation there.
+    """
+    letter = settings["newsletter"]
+    return (f'<form class="signup" action="{safe(letter["action"])}" method="post" target="_blank" rel="noopener">'
+            f'<label for="mail-{place}">Your email address</label>'
+            f'<div><input id="mail-{place}" type="email" name="{safe(letter["field"])}" autocomplete="email" required maxlength="254"><button class="plaque lit" type="submit">Sign me up</button></div>'
+            '<p>Leave any time, from any letter. See the <a href="privacy.html">privacy policy</a>.</p></form>')
+
+
+def newsletter_window():
+    """The popup. Left out completely until site.json says where signups go."""
+    if not newsletter_ready():
+        return ""
+    return f'''<dialog class="letter" aria-labelledby="letter-title">
+  <button class="shut-it" type="button" aria-label="Close">×</button>
+  <img src="assets/img/scenes/black-queen-small.webp" alt="" width="480" height="270" loading="lazy">
+  <h2 id="letter-title">Hear it first</h2>
+  <p>New films, news of the books, and the day they ship.</p>
+  {signup("window")}
+</dialog>'''
+
+
+def newsletter_footer():
+    if not newsletter_ready():
+        return ""
+    return f'<section class="join"><h2>Hear it first</h2><p>New films, news of the books, and the day they ship.</p>{signup("footer")}</section>'
+
+
+def contact():
+    mail = settings["contact_email"]
+    if not mail:
+        return "<h2>Contact</h2><p>A contact address will be listed here before signups or orders open.</p>"
+    return f'<h2>Contact</h2><p>Write to <a href="mailto:{safe(mail)}">{safe(mail)}</a>.</p>'
+
+
+def home_state():
+    state = settings["home_state"]
+    return f"<h2>Which law applies</h2><p>These terms follow the laws of {safe(state)}, in the United States.</p>" if state else ""
+
+
+def designer():
+    name, link = safe(settings["designer"]), settings["designer_link"]
+    return f'<a href="{safe(link)}">{name}</a>' if link else name
 
 
 def cue(film):
@@ -364,6 +435,9 @@ BLOCKS = {
     "party": party(),
     "question_list": question_list(),
     "feature": feature(),
+    "contact": contact(),
+    "home_state": home_state(),
+    "designer": designer(),
     "theatre": theatre(),
     "gallery_row": gallery_row(),
     "character_stage": character_stage(),
@@ -397,7 +471,9 @@ def full_page(name, title, description, body):
         for file, label, *_ in MENU if label)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
-             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name}
+             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
+             "legal_links": "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in LEGAL),
+             "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -405,7 +481,7 @@ def full_page(name, title, description, body):
 
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + LEGAL}
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")
