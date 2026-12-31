@@ -57,6 +57,11 @@ houses = load("houses")
 places = load("places")
 glossary = load("glossary")
 factions = load("factions")
+questions = load("questions")
+media = load("media")
+
+# The six people offered on the home page, in this order. Any id from characters.json works.
+PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
 
 
 def check_content():
@@ -66,16 +71,26 @@ def check_content():
     is written straight into the HTML. So those must be exactly what we expect:
     ids and picture names in small letters, digits and hyphens, positions as numbers.
     """
-    for group in (characters, houses, places):
+    for group in (characters, houses, places, media["films"], media["scenes"]):
         for item in group:
             for key in ("id", "image"):
                 value = item.get(key, "")
                 if not re.fullmatch(r"[a-z0-9-]+", value) and not (key == "image" and value == ""):
-                    raise SystemExit(f'"{value}" cannot be used as the {key} of {item["name"]}: use small letters, digits and hyphens.')
+                    raise SystemExit(f'"{value}" cannot be used as the {key} of {item.get("name") or item["title"]}: use small letters, digits and hyphens.')
     for place in places:
         for key in "xywh":
             if type(place[key]) not in (int, float):
                 raise SystemExit(f'The "{key}" of {place["name"]} must be a number without quotes.')
+    if not media["films"] and not media["scenes"]:
+        raise SystemExit("media.json needs at least one film or scene for the home page.")
+    known = {c["id"] for c in characters}
+    for name in PARTY:
+        if name not in known:
+            raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
+    pages = {f"{page[0]}.html" for page in MENU}
+    for item in questions:
+        if item["link"].split("#")[0] not in pages:
+            raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
     terms = {entry["term"] for part in glossary for entry in part["entries"]}
     for group in factions:
         for name in group["items"]:
@@ -87,28 +102,85 @@ check_content()
 house_by_id = {house["id"]: house for house in houses}
 
 
+def seal_of(house):
+    """The round gold seal that sits on the top edge of a framed panel."""
+    if not house:
+        return ""
+    return (f'<a class="seal" href="houses.html#{house["id"]}"><img src="assets/img/seal-{house["id"]}.webp" '
+            f'alt="{safe(house["name"])}, {safe(house["beast"].lower())}" width="520" height="520"></a>')
+
+
 def character_stage():
     out = []
     for c in characters:
         house = house_by_id.get(c["house"])
-        seal = (f'<a class="seal" href="houses.html#{house["id"]}"><img src="assets/img/seal-{house["id"]}.webp" '
-                f'alt="{safe(house["name"])}, {safe(house["beast"].lower())}" width="520" height="520"></a>') if house else ""
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1">
   <div class="portrait"><img src="assets/img/people/{c["id"]}.webp" alt="Portrait of {safe(c["name"])}"></div>
-  <div class="about">
+  <div class="about framed">
+    {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
     <p class="line">{safe(c["line"])}</p>
     {paragraphs(c["bio"])}
     <blockquote>{quote}{by}</blockquote>
     <dl>{house_row}<div><dt>Home</dt><dd>{safe(c["home"])}</dd></div><div><dt>Carries</dt><dd>{safe(c["carries"])}</dd></div></dl>
   </div>
-  {seal}
 </article>''')
     return "".join(out)
+
+
+def party():
+    """Home page: six portraits to press, and one large figure at a time."""
+    chosen = [next(c for c in characters if c["id"] == name) for name in PARTY]
+    tabs = "".join(
+        f'<button type="button" role="tab" id="tab-{c["id"]}" aria-controls="who-{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="">'
+        f'<span>{safe(c["name"].split()[0])}</span></button>' for c in chosen)
+    panels = "".join(f'''
+<article class="who" role="tabpanel" id="who-{c["id"]}" aria-labelledby="tab-{c["id"]}">
+  <img class="figure" src="assets/img/people/{c["id"]}.webp" alt="Portrait of {safe(c["name"])}">
+  <div class="framed">
+    {seal_of(house_by_id.get(c["house"]))}
+    <h3>{safe(c["name"])}</h3>
+    <p class="line">{safe(c["line"])}</p>
+    <p>{safe(c["bio"][0])}</p>
+    <p><a class="go" href="characters.html#{c["id"]}">More about {safe(c["name"].split()[0])}</a></p>
+  </div>
+</article>''' for c in chosen)
+    return f'<div class="tabs" role="tablist" aria-label="Characters">{tabs}</div>{panels}'
+
+
+def question_list():
+    return "".join(
+        f'<details><summary>{safe(q["question"])}</summary><div><p>{safe(q["answer"])}</p>'
+        f'<p><a href="{q["link"]}">{safe(q["label"])}</a></p></div></details>' for q in questions)
+
+
+def theatre():
+    """Films and pictures. The large ones only load when someone asks for them."""
+    films = "".join(
+        f'<li><button type="button" data-film="{f["id"]}" data-title="{safe(f["title"])}" data-text="{safe(f["text"])}">'
+        f'<img src="assets/img/scenes/{f["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(f["title"])}</span></button></li>'
+        for f in media["films"])
+    scenes = "".join(
+        f'<li><button type="button" data-scene="{s["id"]}" data-title="{safe(s["title"])}" data-alt="{safe(s["alt"])}">'
+        f'<img src="assets/img/scenes/{s["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(s["title"])}</span></button></li>'
+        for s in media["scenes"])
+    # With no films in media.json, the player opens on the first scene and the Films column is left out.
+    if media["films"]:
+        first = media["films"][0]
+        player = f'<video controls preload="none" playsinline poster="assets/img/scenes/{first["id"]}.webp" src="assets/film/{first["id"]}.mp4" aria-label="{safe(first["title"])}"></video><img alt="" hidden>'
+        row = f'<section><h3>Films</h3><ul>{films}</ul></section>'
+    else:
+        first = media["scenes"][0]
+        player = f'<video controls preload="none" playsinline hidden></video><img src="assets/img/scenes/{first["id"]}.webp" alt="{safe(first["alt"])}" loading="lazy">'
+        row = ""
+    return f'''
+<div class="player framed">{player}</div>
+<p class="now" aria-live="polite"><b>{safe(first["title"])}</b><span>{safe(first.get("text", ""))}</span></p>
+<div class="reels">{row}<section>{"<h3>Scenes</h3>" if row else ""}<ul>{scenes}</ul></section></div>'''
 
 
 def character_roster():
@@ -176,6 +248,9 @@ def seal_row():
 
 # Every {{word}} in a page file is swapped for the HTML made above.
 BLOCKS = {
+    "party": party(),
+    "question_list": question_list(),
+    "theatre": theatre(),
     "character_stage": character_stage(),
     "character_roster": character_roster(),
     "house_list": house_list(),

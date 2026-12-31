@@ -1,0 +1,8 @@
+[
+  {"question": "What is Eloquence?", "answer": "The world of the saga, within the Luminous System. It is lit by two suns and one moon. Saer is the greater sun, and Dain, its dim companion, gets none of the hymns.", "link": "world.html", "label": "Open the map"},
+  {"question": "Who are the Eliants?", "answer": "A people born with psionic gifts, feared and persecuted since the Eliant Wars five centuries ago, and still distrusted wherever they live. Their homeland, Profront, is a poisoned waste.", "link": "lore.html", "label": "Read the history"},
+  {"question": "Why are Utilta’s gates closed?", "answer": "The Black Queen made war on Uwell 250 years ago, and the city of Khalderis died of it. Utilta struck her name from the record, kept only the color, and closed its gates.", "link": "lore.html", "label": "Read the history"},
+  {"question": "What is Orma?", "answer": "A glowing mineral that powers lamps, engines and weapons, and is drunk by the desperate as a drug. Red Orma, far rarer, is feared and forbidden everywhere.", "link": "lore.html#glossary", "label": "Open the glossary"},
+  {"question": "Who holds the power in Utilta?", "answer": "Under the Founders’ Compact, twelve houses hold twelve votes over an empty throne. For now House Rolt sits on it. The city’s underworld answers to the Three Kings instead.", "link": "houses.html", "label": "See the houses"},
+  {"question": "Which book comes first?", "answer": "Genesis of Two Sons is Book One. Parasites & Prophecies is Book Two, and its back cover gives away the end of the first, so we keep it folded shut.", "link": "books.html", "label": "See the books"}
+]
