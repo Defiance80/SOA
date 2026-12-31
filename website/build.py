@@ -46,10 +46,15 @@ MENU = [
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
     ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
-    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
-     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
+]
+
+# Pages with a link in the footer but none in the menu at the top, which has no room for more.
+# The menu marks the page they sit under instead, so /books/listen marks The books.
+BESIDE = [
+    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
+     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
 ]
 
 # Where each page lives on the site. In pages and content files, keep writing links the short way,
@@ -550,7 +555,7 @@ def trail(name):
     """Tells search engines which page this one sits under, so a result can read "World > Houses"."""
     parts = path_of(name).strip("/").split("/")
     parent = next((page for page in MENU if path_of(page[0]) == "/" + parts[0]), None)
-    here = next((page for page in MENU if page[0] == name), None)
+    here = next((page for page in MENU + BESIDE if page[0] == name), None)
     if len(parts) < 2 or not parent or not here:
         return ""
     steps = [("Shadows of Ascension", "index"), (parent[1], parent[0]), (here[1], name)]
@@ -596,12 +601,15 @@ def check_links(finished):
 
 
 def full_page(name, title, description, body):
-    links = "".join(
-        f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
-        for file, label, *_ in MENU if label)
+    def menu(pages):
+        def mark(file):
+            if file == name:
+                return " aria-current=page"
+            return " aria-current=true" if pages is MENU and path_of(name).startswith(path_of(file) + "/") and name in {page[0] for page in BESIDE} else ""
+        return "".join(f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>' for file, label, *_ in pages if label)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
-             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
+             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": menu(MENU), "footer_links": menu(MENU + BESIDE), "body": body, "name": name,
              "legal_links": "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in LEGAL),
              "trail": trail(name), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
@@ -611,7 +619,7 @@ def full_page(name, title, description, body):
 
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + LEGAL}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + BESIDE + LEGAL}
     finished = {name: finish(page) for name, page in finished.items()}
     check_links(finished)
     for name, page in finished.items():
