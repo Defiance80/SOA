@@ -261,22 +261,42 @@ if ($('.party')) {
   show(0);
 }
 
-/* ---------- Home: films and scenes ---------- */
-if ($('.theatre')) {
-  const film = $('.player video'), scene = $('.player img'), now = $('.now'), all = $$('.reels button');
-  const mark = b => all.forEach(x => x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
-  all.forEach(b => b.addEventListener('click', () => {
-    const { film: f, scene: s, title, text = '', alt = '' } = b.dataset;
-    mark(b); $('b', now).textContent = title; $('span', now).textContent = text;
-    film.pause(); film.hidden = !f; scene.hidden = !!f;
-    if (f) {
-      film.poster = `assets/img/scenes/${f}.webp`; film.src = `assets/film/${f}.mp4`;
-      film.setAttribute('aria-label', title); film.play().catch(() => {});
-    } else { scene.src = `assets/img/scenes/${s}.webp`; scene.alt = alt; }
-    const top = $('.player').getBoundingClientRect().top;
-    if (top < 60 || top > innerHeight * .6) $('.player').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-  }));
-  mark(all[0]); if (all[0].dataset.scene) { film.hidden = true; scene.hidden = false; }
+/* ---------- Films ----------
+   A film is a picture until someone presses it. Then the picture is swapped for
+   the real player, with sound. Vimeo is only contacted at that moment. */
+const play = cue => {
+  const { player, title } = cue.dataset, far = player.startsWith('https');
+  const box = document.createElement(far ? 'iframe' : 'video');
+  if (far) {
+    box.allow = 'autoplay; fullscreen; picture-in-picture'; box.allowFullscreen = true;
+    box.referrerPolicy = 'strict-origin-when-cross-origin'; box.title = title;
+    box.src = player + (player.includes('?') ? '&' : '?') + 'autoplay=1&dnt=1&title=0&byline=0&portrait=0&color=d9b25e';
+  } else { box.controls = box.autoplay = box.playsInline = true; box.src = player; box.setAttribute('aria-label', title); }
+  cue.replaceWith(box); box.focus({ preventScroll: true });
+};
+document.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // these mean "open it somewhere else"
+  const cue = e.target.closest('.cue'), watch = e.target.closest('[data-watch]');
+  if (cue && cue.dataset.player) { e.preventDefault(); play(cue); }
+  if (watch) {
+    e.preventDefault(); $('#watch .player').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    const waiting = $('#watch .cue'); if (waiting && waiting.dataset.player) play(waiting);
+  }
+});
+
+/* ---------- Gallery: the small pictures change the large frame ---------- */
+if ($('.reels')) {
+  const frame = $('.reels').parentNode.querySelector('.player'), now = $('.now[aria-live]'), all = $$('.reels a[id]');
+  const choose = a => {
+    const [box, words] = a.nextElementSibling.content.cloneNode(true).children;
+    frame.replaceChildren(...box.childNodes); now.replaceChildren(...words.childNodes);
+    all.forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+  };
+  const toFrame = () => { const r = frame.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) frame.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+  const linked = () => { const a = all.find(x => x.hash === location.hash); if (a) { choose(a); toFrame(); } return a; };
+  all.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); choose(a); toFrame(); }));
+  if (!linked()) all[0].setAttribute('aria-current', 'true');
+  addEventListener('hashchange', linked);
 }
 
 /* ---------- Home: the Starborn chart ----------

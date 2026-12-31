@@ -29,12 +29,14 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
 - Every `"id"` is a link. `places.html#uwell` opens the page at Uwell.
 
 ## Add a film or a scene
-1. Put the film in `site/assets/film/` as `my-film.mp4`. Keep it under about 20 MB, or it loads slowly.
-2. Put two pictures in `site/assets/img/scenes/`: `my-film.webp` (1280 x 720 or larger) and `my-film-small.webp` (480 x 270).
-3. Add it to the `"films"` list in `content/media.json`, then run `build.py`:
-   `{"id": "my-film", "title": "The title", "text": "One line about it."}`
+1. Put two pictures in `site/assets/img/scenes/`: `my-film.webp` (1280 x 720 or larger) and `my-film-small.webp` (480 x 270).
+2. Add the film to the `"films"` list in `content/media.json`, then run `build.py`:
+   `{"id": "my-film", "vimeo": "123456", "title": "The title", "label": "Short film", "alt": "What the picture shows", "text": "One line about it.", "note": ""}`
 
-A scene needs only the two pictures, and goes in the `"scenes"` list with `"alt"` (a description for people who can't see it) in place of `"text"`.
+The first film in the list is the one framed on the home page. All of them are in the gallery.
+`"vimeo"` is the number at the end of the film's address, so https://vimeo.com/123456 becomes `123456`. The two films there now also carry `?h=...`, the code Vimeo puts in its own embed link. Streaming from Vimeo keeps the site light: the film only loads when someone presses Watch, at a size that suits their connection. For a small film of your own, leave `"vimeo"` out and put `my-film.mp4` in `site/assets/film/`.
+
+A scene needs only the two pictures, an `"id"`, a `"title"` and an `"alt"` (a description for people who can't see it), in the `"scenes"` list.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
 
 ## Move to a new domain

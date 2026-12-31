@@ -1,5 +1,10 @@
 {
-  "films": [],
+  "films": [
+    {"id": "black-queen", "vimeo": "1258876481?h=b0b16ff20b", "title": "Khalderis: The Black Queen", "label": "Episode 1", "alt": "Aesir, a Black man with long burgundy locs, holds blue light in his palm beside Kha’Taar, a Black woman in gold and green armor",
+      "text": "Aesir and Kha’Taar go down into the city Uwell sealed and never counted. Something there has been waiting.", "note": "Horror, with strong language."},
+    {"id": "thought", "vimeo": "1258841608?h=c1502a7bfb", "title": "Where Thought Becomes Reality", "label": "Short film", "alt": "Raijeen, Madalene and Aesir, all Black, sit at a table on the deck of an airship, looking down at a knife",
+      "text": "High above a cold sea, Madalene tells two brothers what a thought can do to the world. A scene from Parasites & Prophecies.", "note": ""}
+  ],
   "scenes": [
     {"id": "coast", "title": "The coastal line", "alt": "A rail line curving past waterfalls on forested sea cliffs under a storm"},
     {"id": "klemnar-falls", "title": "Klemnar burning", "alt": "A Black woman in a blue cloak carries a sleeping child out of a burning city of crystal towers"},

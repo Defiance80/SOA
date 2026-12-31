@@ -39,6 +39,8 @@ MENU = [
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
     ("lore", "Lore", "Lore, history and glossary of Eloquence | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("gallery", "Gallery", "Gallery: Black anime-style fantasy films | Shadows of Ascension",
+     "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
     ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
@@ -51,6 +53,7 @@ SHARE = {
     "characters": "Four Black characters from Shadows of Ascension, Naska, Aesir, Raijeen and Kha’Taar, drawn in a dark anime style",
     "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
+    "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
 }
 
@@ -103,8 +106,14 @@ def check_content():
     for name, shape in outlines.items():
         if name not in {land["id"] for land in places} or not re.fullmatch(r"M\d+ \d+(L\d+ \d+){2,}Z", shape):
             raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape like M10 10L20 10L20 20Z.')
-    if not media["films"] and not media["scenes"]:
-        raise SystemExit("media.json needs at least one film or scene for the home page.")
+    if not media["films"]:
+        raise SystemExit("media.json needs at least one film. The first one is framed on the home page.")
+    for film in media["films"]:
+        if not re.fullmatch(r"(\d+(\?h=[0-9a-f]+)?)?", film.get("vimeo", "")):
+            raise SystemExit(f'"{film["vimeo"]}" is not a Vimeo number. For https://vimeo.com/123456 write 123456.')
+    for item in media["films"] + media["scenes"]:
+        if not item.get("alt", "").strip():
+            raise SystemExit(f'{item["title"]} in media.json needs an "alt": a few words saying what the picture shows, for people who cannot see it.')
     for person in characters:
         if not person.get("alt", "").strip():
             raise SystemExit(f'{person["name"]} in characters.json needs an "alt": a few words saying what the portrait shows, for people who cannot see it.')
@@ -188,29 +197,53 @@ def question_list():
         f'<p><a href="{q["link"]}">{safe(q["label"])}</a></p></div></details>' for q in questions)
 
 
-def theatre():
-    """Films and pictures. The large ones only load when someone asks for them."""
-    films = "".join(
-        f'<li><button type="button" data-film="{f["id"]}" data-title="{safe(f["title"])}" data-text="{safe(f["text"])}">'
-        f'<img src="assets/img/scenes/{f["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(f["title"])}</span></button></li>'
-        for f in media["films"])
-    scenes = "".join(
-        f'<li><button type="button" data-scene="{s["id"]}" data-title="{safe(s["title"])}" data-alt="{safe(s["alt"])}">'
-        f'<img src="assets/img/scenes/{s["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(s["title"])}</span></button></li>'
-        for s in media["scenes"])
-    # With no films in media.json, the player opens on the first scene and the Films column is left out.
-    if media["films"]:
-        first = media["films"][0]
-        player = f'<video controls preload="none" playsinline poster="assets/img/scenes/{first["id"]}.webp" src="assets/film/{first["id"]}.mp4" aria-label="{safe(first["title"])}"></video><img alt="" hidden>'
-        row = f'<section><h3>Films</h3><ul>{films}</ul></section>'
-    else:
-        first = media["scenes"][0]
-        player = f'<video controls preload="none" playsinline hidden></video><img src="assets/img/scenes/{first["id"]}.webp" alt="{safe(first["alt"])}" loading="lazy">'
-        row = ""
+def cue(film):
+    """A film's picture with a Watch button on it.
+
+    It is a plain link to the film. site.js catches the press and puts the player
+    in its place, so nothing loads from Vimeo until someone asks for the film.
+    """
+    address = f'https://vimeo.com/{film["vimeo"].split("?")[0]}' if film.get("vimeo") else f'assets/film/{film["id"]}.mp4'
+    player = f'https://player.vimeo.com/video/{film["vimeo"]}' if film.get("vimeo") else address
+    return (f'<a class="cue" href="{address}" data-player="{player}" data-title="{safe(film["title"])}">'
+            f'<img src="assets/img/scenes/{film["id"]}.webp" alt="{safe(film["alt"])}" width="1280" height="720"><span class="plaque">Watch the film</span></a>')
+
+
+def about_film(film):
+    note = f' <i>{safe(film["note"])}</i>' if film.get("note") else ""
+    return f'<b>{safe(film["title"])}</b><span>{safe(film["text"])}{note}</span>'
+
+
+def feature():
+    """The first film in media.json, framed near the top of the home page."""
+    film = media["films"][0]
     return f'''
-<div class="player framed">{player}</div>
-<p class="now" aria-live="polite"><b>{safe(first["title"])}</b><span>{safe(first.get("text", ""))}</span></p>
-<div class="reels">{row}<section>{"<h3>Scenes</h3>" if row else ""}<ul>{scenes}</ul></section></div>'''
+<div class="title"><p class="label">{safe(film["label"])}</p><h2>{safe(film["title"])}</h2></div>
+<div class="player framed">{cue(film)}</div>
+<p class="now"><span>{safe(film["text"])} <i>{safe(film.get("note", ""))}</i></span></p>'''
+
+
+def theatre():
+    """The gallery: one large frame, and small pictures that change what is in it."""
+    films = "".join(
+        f'<li><a id="film-{f["id"]}" href="#film-{f["id"]}"><img src="assets/img/scenes/{f["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(f["title"])}</span></a>'
+        f'<template><div>{cue(f)}</div><p>{about_film(f)}</p></template></li>' for f in media["films"])
+    scenes = "".join(
+        f'<li><a id="scene-{s["id"]}" href="#scene-{s["id"]}"><img src="assets/img/scenes/{s["id"]}-small.webp" alt="" width="480" height="270" loading="lazy"><span>{safe(s["title"])}</span></a>'
+        f'<template><div><img src="assets/img/scenes/{s["id"]}.webp" alt="{safe(s["alt"])}"></div><p><b>{safe(s["title"])}</b></p></template></li>' for s in media["scenes"])
+    first = media["films"][0]
+    return f'''
+<div class="player framed">{cue(first)}</div>
+<p class="now" aria-live="polite">{about_film(first)}</p>
+<div class="reels"><section><h2>Films</h2><ul>{films}</ul></section><section><h2>Scenes</h2><ul>{scenes}</ul></section></div>'''
+
+
+def gallery_row():
+    """A few small pictures on the home page that lead into the gallery."""
+    chosen = [("film", f) for f in media["films"][1:]] + [("scene", s) for s in media["scenes"]]
+    return "".join(
+        f'<li><a href="gallery.html#{kind}-{item["id"]}"><img src="assets/img/scenes/{item["id"]}.webp" alt="{safe(item["alt"])}" width="1280" height="720" loading="lazy"><span>{safe(item["title"])}</span></a></li>'
+        for kind, item in chosen[:4])
 
 
 def character_roster():
@@ -330,7 +363,9 @@ def seal_row():
 BLOCKS = {
     "party": party(),
     "question_list": question_list(),
+    "feature": feature(),
     "theatre": theatre(),
+    "gallery_row": gallery_row(),
     "character_stage": character_stage(),
     "character_roster": character_roster(),
     "house_list": house_list(),
