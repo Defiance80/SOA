@@ -7,7 +7,7 @@
 
 ## Pacers, weapons, stones and the force field
 
-The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one hangs in the picture of the sky, from 0 (the road) to 100. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
 
 ## The theme music
 

@@ -48,7 +48,7 @@
     },
     {
       "id": "own-raijeen",
-      "name": "The longsword",
+      "name": "Violet Reckoning",
       "tag": "Raijeen",
       "light": "#9a86ff",
       "image": "own-raijeen",
@@ -57,12 +57,12 @@
         249
       ],
       "alt": "A straight longsword with a silver guard, a violet grip and violet light along its edge",
-      "text": "One blade, held in reserve by a man who has usually counted the room first. Violet light follows its edge when he stops counting.",
+      "text": "A longsword, held in reserve by a man who has usually counted the room first. When he stops counting, violet light follows its edge, and the bill comes due.",
       "who": "raijeen"
     },
     {
       "id": "own-naska",
-      "name": "The longbow",
+      "name": "Last Word",
       "tag": "Naska",
       "light": "#b767ea",
       "image": "own-naska",
@@ -71,12 +71,12 @@
         265
       ],
       "alt": "A dark wooden longbow bound with purple thread, above an arrow with a glowing violet tip",
-      "text": "She holds each arrow before she looses it, and that is the whole secret. What leaves her string is no longer only wood and iron.",
+      "text": "A longbow, and she has never let anyone else have it. She holds each arrow before she looses it, and that is the whole secret. What leaves her string is no longer only wood and iron.",
       "who": "naska"
     },
     {
       "id": "own-madalene",
-      "name": "The burning longsword",
+      "name": "Lion’s Temper",
       "tag": "Madalene",
       "light": "#ef4456",
       "image": "own-madalene",
@@ -85,12 +85,12 @@
         271
       ],
       "alt": "A longsword with a gold lion guard, its blade red-hot and wrapped in fire",
-      "text": "White fire crawls up the steel when she calls it, and plate goes cherry red where she lays it down.",
+      "text": "A longsword with her house’s lion on the guard. White fire crawls up the steel when she calls it, and plate goes cherry red where she lays it down.",
       "who": "madalene"
     },
     {
       "id": "own-askan",
-      "name": "The glaive",
+      "name": "Quarter Hour",
       "tag": "Askan",
       "light": "#d39250",
       "image": "own-askan",
@@ -99,12 +99,12 @@
         79
       ],
       "alt": "A long glaive with a curved steel blade and a wooden shaft banded in bronze",
-      "text": "Taller than he is. He uses it the way he uses everything, with patience, and with the argument already won.",
+      "text": "A glaive taller than he is, named for how much older he is than his twin. He brings it up often. He uses it with patience, and with the argument already won.",
       "who": "askan"
     },
     {
       "id": "own-khataar",
-      "name": "Frost and daggers",
+      "name": "Still Water",
       "tag": "Kha’Taar",
       "light": "#4fd6b4",
       "image": "own-khataar",
@@ -113,12 +113,12 @@
         678
       ],
       "alt": "Two crossed curved daggers with cobra hilts, their blades covered in teal frost",
-      "text": "A bow for distance, and two daggers for everyone who thought distance was the danger. The frost comes from her, not from the steel.",
+      "text": "Two curved daggers, for everyone who thought distance was the danger. Her bow, Long Winter, takes care of the distance. The frost on both comes from her, not from the steel.",
       "who": "khataar"
     },
     {
       "id": "own-aelayla",
-      "name": "The copper-shod staff",
+      "name": "The Telling",
       "tag": "Aelayla",
       "light": "#6f8df0",
       "image": "own-aelayla",
@@ -127,7 +127,7 @@
         88
       ],
       "alt": "A tall carved wooden staff banded with copper at both ends",
-      "text": "It passes for a scholar’s walking stick until its heel comes down on the stone.",
+      "text": "A copper-shod staff. Winners win the telling, she taught her sons, so she kept one of her own. It passes for a scholar’s walking stick until its heel comes down on the stone.",
       "who": "aelayla"
     }
   ],

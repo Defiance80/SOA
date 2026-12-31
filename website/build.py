@@ -581,12 +581,22 @@ def fleet_list():
         f'<ul class="cards">{"".join(card(v) for v in f["items"])}</ul></section>' for f in fleet)
 
 
-def heights():
-    """The picture of the sky. In vehicles.json "up" says how high each one hangs,
-    from 0 (the road) to 100, "across" how far from the left edge, and "wide" how large it is drawn."""
-    every = sorted((v for f in fleet for v in f["items"]), key=lambda v: -v["up"])
-    return "".join(
-        f'<li style="--up:{v["up"]};--x:{v["across"]};--wide:{v["wide"]}"><a href="#{v["id"]}">{tech_picture(v)}<span>{safe(v["name"])}</span></a></li>' for v in every)
+def flight():
+    """The large painted scenes at the top of the Vehicles page, one vehicle to a scene, from the road up.
+
+    In vehicles.json "up" says how high each one flies, from 0 (the road) to 100, and "height" says it in words.
+    "line" is the one sentence shown, and "scene" describes the painting, which is site/assets/img/sky/ID.webp.
+    """
+    every = sorted((v for f in fleet for v in f["items"]), key=lambda v: v["up"])
+    scenes = "".join(
+        f'<li id="fly-{v["id"]}" data-up="{v["up"]}" style="--light:{v["light"]}"><img class="air" src="assets/img/sky/{v["id"]}.webp" alt="{safe(v["scene"])}" width="1600" height="900" loading="lazy">'
+        f'<div class="craft">{tech_picture(v)}</div>'
+        f'<div class="says"><p class="tag">{safe(v["height"])}</p><h3>{safe(v["name"])}</h3><p>{safe(v["line"])}</p><a class="go" href="#{v["id"]}">Read about it</a></div></li>' for v in every)
+    row = "".join(f'<a href="#fly-{v["id"]}">{tech_picture(v)}<span>{safe(v["name"])}</span></a>' for v in every)
+    return (f'<div class="flight"><ol class="scenes" tabindex="0" aria-label="Vehicles, from the road to the edge of the sky">{scenes}</ol>'
+            f'<div class="gauge" aria-hidden="true"><i></i><b>Sky</b><b>Road</b></div>'
+            f'<button class="turn back" type="button" aria-label="Lower" hidden></button><button class="turn on" type="button" aria-label="Higher" hidden></button></div>'
+            f'<nav class="hangar" aria-label="Choose a vehicle">{row}</nav>')
 
 
 def stones():
@@ -645,7 +655,7 @@ BLOCKS = {
     "blades": rack(armory["blades"]),
     "guns": rack(armory["guns"]),
     "fleet": fleet_list(),
-    "heights": heights(),
+    "flight": flight(),
     "stones": stones(),
 }
 

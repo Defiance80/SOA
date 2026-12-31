@@ -24,7 +24,7 @@
     "light": "#9a86ff",
     "backdrop": "places/utilta",
     "house": "dakshad",
-    "carries": "A longsword, and a ledger",
+    "carries": "Violet Reckoning, a longsword, and a ledger",
     "home": "Utilta",
     "bio": [
       "Three years younger than Aesir and found beside him. Where his brother reaches for the lock, Raijeen reaches for the shelf, and he remembers all of it.",
@@ -41,7 +41,7 @@
     "light": "#a9bcc2",
     "backdrop": "places/nirarch",
     "house": "dakshad",
-    "carries": "A soldier’s sword",
+    "carries": "Remembered Debt, a soldier’s sword",
     "home": "Utilta",
     "bio": [
       "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
@@ -58,7 +58,7 @@
     "light": "#6f8df0",
     "backdrop": "scenes/lesson",
     "house": "dakshad",
-    "carries": "Books the Chancery would burn",
+    "carries": "The Telling, a copper-shod staff, and books the Chancery would burn",
     "home": "Born in Fame",
     "bio": [
       "An Eliant, carried across the frozen lakes at three years old. She teaches philosophy and quantum biology to a city that fears what she is.",
@@ -75,7 +75,7 @@
     "light": "#b767ea",
     "backdrop": "places/lower-city",
     "house": "sulph",
-    "carries": "A longbow",
+    "carries": "Last Word, a longbow",
     "home": "Utilta",
     "bio": [
       "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
@@ -92,7 +92,7 @@
     "light": "#d39250",
     "backdrop": "places/utilta",
     "house": "sulph",
-    "carries": "A glaive, and a ledger",
+    "carries": "Quarter Hour, a glaive, and a ledger",
     "home": "Utilta",
     "bio": [
       "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
@@ -109,7 +109,7 @@
     "light": "#d9b25e",
     "backdrop": "scenes/wren",
     "house": "sulph",
-    "carries": "A glaive",
+    "carries": "Grandmother’s Rhyme, a glaive",
     "home": "Utilta",
     "bio": [
       "Father of the twins, and Mandu’s oldest comrade in arms. The two of them have fought side by side for most of their lives.",
@@ -126,7 +126,7 @@
     "light": "#ef4456",
     "backdrop": "places/utilta",
     "house": "rolt",
-    "carries": "A longsword",
+    "carries": "Lion’s Temper, a longsword",
     "home": "Solspire",
     "bio": [
       "Raised in the palace and taught to handle a blade there. She has the sharpest tongue in Solspire and very little patience for its manners.",
@@ -160,7 +160,7 @@
     "light": "#4fd6b4",
     "backdrop": "places/uwell",
     "house": "aisech",
-    "carries": "A bow, daggers and frost",
+    "carries": "Long Winter, her bow; Still Water, two daggers; and frost",
     "home": "Shadewalk",
     "bio": [
       "Nidus’s only child, and the one she sends when a matter can’t go wrong. Kha’Taar grew up under miles of rock, in cities that count every breath of air.",
@@ -177,7 +177,7 @@
     "light": "#6cc3e6",
     "backdrop": "places/uwell",
     "house": "",
-    "carries": "A heavy blade, and Uwell’s biotech",
+    "carries": "Last Round, a heavy blade, and Uwell’s biotech",
     "home": "Uwell",
     "bio": [
       "Master Guardsman to Madam Nidus, and the man she trusts to keep Uwell safe. He is six foot eight, and the center of every room he drinks in.",
@@ -211,7 +211,7 @@
     "light": "#c3cfdd",
     "backdrop": "scenes/roads",
     "house": "",
-    "carries": "One long sword",
+    "carries": "Unwritten, one long sword",
     "home": "Unrecorded",
     "bio": [
       "The Chancery keeps a file on everybody. It has nothing on him. He speaks quietly, he is never in a hurry, and he looks at a street the way a farmer looks at a field.",
@@ -228,7 +228,7 @@
     "light": "#8fc6ff",
     "backdrop": "places/nirarch",
     "house": "",
-    "carries": "Two swords, and perfect manners",
+    "carries": "Please and Thank You, two swords, and perfect manners",
     "home": "Unrecorded",
     "bio": [
       "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",

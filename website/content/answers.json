@@ -23,7 +23,7 @@
   "weapons": [
     {"q": "Why are there swords in a world with lasers?", "a": "Two reasons. Eloquence has limited resources, so nothing that works gets thrown away. And in a gifted hand, a blade can pass through a field that stops every bullet."},
     {"q": "What can get through a field of force?", "a": "Laser and plasma, because there is no metal in them to stop. So can a blade or an arrow that a gifted person has touched. You can [try each one yourself](#field)."},
-    {"q": "What does each character fight with?", "a": "Aesir has two short swords, Raijeen a longsword, Naska a longbow and Askan a glaive. Madalene’s longsword burns. [See all seven](#own)."}
+    {"q": "What does each character fight with?", "a": "Something with a name. Aesir’s two short swords are Radiance Edge, Raijeen’s longsword is Violet Reckoning, and Naska’s longbow is Last Word. [See all seven](#own)."}
   ],
   "vehicles": [
     {"q": "What is a pacer?", "a": "The hovering bike of Eloquence, and the quickest way across bad ground. Armies ride armored ones, and in Uwell you can hire one [with seats for a crowd](#pacers)."},
