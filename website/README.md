@@ -1,6 +1,6 @@
 # Shadows of Ascension website
 
-- `content/` holds the characters, houses, factions, places, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
+- `content/` holds the characters, houses, factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
 - `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
@@ -21,6 +21,12 @@ Don't delete it: without it, Vercel publishes every file in the repository.
 
 After that, every change merged into `main` updates the live site.
 Run `build.py` before you commit, because Vercel publishes `site/` exactly as it is saved here.
+
+## Change the map or the lands
+- `content/places.json` holds every country, with its kingdom or ruler in `"power"` and its cities inside `"places"`. It feeds the map labels, the list beside the map and the Lands and cities page together, so you change a word once.
+- `content/outlines.json` holds the shape that lights up: a list of points, across then down, counted in pixels of `map.webp` (1462 x 2200). `M` starts a shape, `L` draws a line to the next point and `Z` closes it. If the map picture is ever redrawn, these need tracing again.
+- A country with no outline (Fame) still gets its words, but no light on the map.
+- Every `"id"` is a link. `places.html#uwell` opens the page at Uwell.
 
 ## Add a film or a scene
 1. Put the film in `site/assets/film/` as `my-film.mp4`. Keep it under about 20 MB, or it loads slowly.
