@@ -43,7 +43,7 @@ def check(taken):
         for file in (words, pictures / f'{post["image"]}.webp', pictures / f'{post["image"]}-share.jpg'):
             if not file.exists():
                 raise SystemExit(f'The post "{post["id"]}" needs the file {file.relative_to(HERE)}, which is not there.')
-        if not re.match(r'\s*<div class="bluf">.*?</div>\s*<h2>', words.read_text(encoding="utf-8"), re.S):
+        if not re.match(r'\s*<div class="bluf">(?:(?!<h[23]).)*?</div>\s*<h2>', words.read_text(encoding="utf-8"), re.S):
             raise SystemExit(f'{words.relative_to(HERE)} should start with the short answer in <div class="bluf"> ... </div>, then an h2.')
         if post["id"] in taken:
             raise SystemExit(f'posts.json: there is already a page called "{post["id"]}".')
