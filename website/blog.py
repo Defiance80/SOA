@@ -1,0 +1,100 @@
+"""The blog. build.py uses this file, so there is no need to run it by itself.
+
+TO ADD A POST
+1. Write the words in pages/posts/my-post.html, using plain HTML: h2, h3, p, ul.
+2. Put the top picture in site/assets/img/blog/ twice: my-picture.webp (1700 wide)
+   and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
+3. Add the post to content/posts.json. Its "id" becomes the page's address.
+4. Run build.py.
+
+Each post has its own title, description and picture description (the "alt" text),
+because search engines read those before they read anything else.
+"""
+import html
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).parent
+posts = json.loads((HERE / "content" / "posts.json").read_text(encoding="utf-8"))
+posts.sort(key=lambda post: post["date"], reverse=True)   # newest first
+
+
+def safe(text):
+    return html.escape(text, quote=True)
+
+
+def check(taken):
+    """Stop with a plain message if a post would break its page or replace another one."""
+    for post in posts:
+        for key in ("id", "image"):
+            if not re.fullmatch(r"[a-z0-9-]+", post[key]):
+                raise SystemExit(f'posts.json: "{post[key]}" cannot be used as the {key}. Use small letters, digits and hyphens.')
+        if not re.fullmatch(r"\d+% \d+%", post["position"]):
+            raise SystemExit(f'posts.json: the position of "{post["id"]}" should look like 50% 30%.')
+        if post["id"] in taken:
+            raise SystemExit(f'posts.json: there is already a page called "{post["id"]}".')
+        taken = taken | {post["id"]}
+
+
+def day(post):
+    when = date.fromisoformat(post["date"])
+    return f'<time datetime="{when}">{when:%B} {when.day}, {when.year}</time>'
+
+
+def cards(chosen, level):
+    return "".join(f'''
+<article class="post-card">
+  <a href="{p["id"]}.html"><img src="assets/img/blog/{p["image"]}.webp" alt="{safe(p["alt"])}" style="object-position:{p["position"]}" loading="lazy">
+  <{level}>{safe(p["title"])}</{level}></a>
+  <p>{safe(p["teaser"])}</p>
+</article>''' for p in chosen)
+
+
+def post_list():
+    return cards(posts, "h2")
+
+
+def body(post):
+    """The whole middle of a post: picture and title, contents, words, then the other posts."""
+    words = (HERE / "pages" / "posts" / f'{post["id"]}.html').read_text(encoding="utf-8")
+    heads = re.findall(r"<h2>(.*?)</h2>", words)
+    ids = [re.sub(r"[^a-z0-9]+", "-", re.sub(r"<.*?>|&\w+;|’", "", head).lower()).strip("-") for head in heads]
+    for head, name in zip(heads, ids):      # a name on each heading, so a link can lead straight to it
+        words = words.replace(f"<h2>{head}</h2>", f'<h2 id="{name}">{head}</h2>', 1)
+    contents = "".join(f'<li><a href="#{name}">{head}</a></li>' for head, name in zip(heads, ids))
+    start, rest = words.split("</div>", 1)  # the short answer stays first, then the contents
+    others = [p for p in posts if p is not post][:3]
+    return f'''<article class="post">
+<header class="banner"><img src="assets/img/blog/{post["image"]}.webp" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
+<div class="words">
+{start}</div>
+<nav class="contents" aria-label="On this page"><ul>{contents}</ul></nav>
+{rest}</div>
+</article>
+<section class="more"><h2>Keep reading</h2><div class="posts">{cards(others, "h3")}</div></section>'''
+
+
+def dress(page, address, post=None):
+    """Add the blog's stylesheet, and for a post its own share picture and a summary for search engines."""
+    def swap(page, old, new):
+        if old not in page:
+            raise SystemExit(f"_layout.html has changed: blog.py looked for {old} and did not find it.")
+        return page.replace(old, new)
+
+    sheet = '<link rel="stylesheet" href="assets/site.css">'
+    page = swap(page, sheet, sheet + '\n<link rel="stylesheet" href="assets/blog.css">')
+    if not post:
+        return page
+    picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
+    page = swap(page, f"{address}/assets/img/share.jpg", picture)
+    page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
+    page = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m[1] + safe(post["alt"]), page)
+    link = f'{address}/{post["id"]}.html'
+    facts = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"], "description": post["description"],
+             "image": picture, "datePublished": post["date"], "url": link, "mainEntityOfPage": link,
+             "author": {"@type": "Person", "name": "Cory Austin"},
+             "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
+    text = json.dumps(facts, ensure_ascii=False).replace("<", "\\u003c")
+    return swap(page, "</head>", f'<script type="application/ld+json">{text}</script>\n</head>')

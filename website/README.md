@@ -43,6 +43,9 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 
 In that order: until the domain works, every shared link and search listing would point at an empty address.
 
+## Add a blog post
+The steps are at the top of `blog.py`. The words of each post are plain HTML in `pages/posts/`, and its title, search description and picture are in `content/posts.json`.
+
 ## Change the colors
 They are the first lines of `site/assets/site.css`, each with a name.
 

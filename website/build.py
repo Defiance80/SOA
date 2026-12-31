@@ -16,6 +16,8 @@ import json
 import re
 from pathlib import Path
 
+import blog
+
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
 PAGES = HERE / "pages"
@@ -41,6 +43,8 @@ MENU = [
      "A short history of Eloquence and a glossary of its peoples, places and powers."),
     ("books", "The books", "Dark fantasy books by Cory Austin | Shadows of Ascension",
      "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
+    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension Blog",
+     "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
 
@@ -110,6 +114,7 @@ def check_content():
 
 
 check_content()
+blog.check({page[0] for page in MENU})
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -324,6 +329,7 @@ BLOCKS = {
     "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
+    "post_list": blog.post_list(),
 }
 
 
@@ -353,6 +359,10 @@ def full_page(name, title, description, body):
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
     finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU}
+    finished["blog"] = blog.dress(finished["blog"], ADDRESS)
+    for post in blog.posts:
+        page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
+        finished[post["id"]] = blog.dress(page, ADDRESS, post)
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")

@@ -265,6 +265,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margi
 footer p{margin:0 0 .4em;max-width:none;color:#bccabb}
 
 @media(max-width:1180px){.top nav{gap:16px}.top nav a{font-size:18px}.home img{width:124px}}
+@media(max-width:1020px){.top nav{gap:11px}.top nav a{font-size:16px}}
 @media(max-width:900px){
   .js .burger{display:block;background:#050b09b3;border:1px solid var(--gold);color:var(--gold);height:46px;padding:0 16px;font-family:Fell,serif;font-size:20px}
   .js .top nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--void);padding:6px var(--gutter) 16px;border-bottom:1px solid var(--gold)}
