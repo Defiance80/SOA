@@ -228,7 +228,7 @@ if (document.documentElement.classList.contains('shut')) {
   gate.addEventListener('click', open);
   for (const n of ['wheel', 'touchmove']) gate.addEventListener(n, open, { passive: true });
   addEventListener('keydown', e => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) open(); });
-  setTimeout(open, 9000);                             // it opens by itself, so nobody gets stuck outside
+  setTimeout(open, 2000);                             // it opens by itself after 2 seconds: Google advises against covering a page for long
 }
 
 /* ---------- Home: the opening film ---------- */
