@@ -195,13 +195,20 @@ if ($('.map')) {
 
 /* ---------- Glossary search ---------- */
 if ($('#find')) {
-  const box = $('#find'), entries = $$('.entry');
-  box.addEventListener('input', () => {
+  const box = $('#find'), entries = $$('.entry'), kinds = $$('.kinds button'), words = entries.map(e => e.textContent.toLowerCase());
+  let kind = '';
+  const sift = () => {
     const q = box.value.trim().toLowerCase(); let n = 0;
-    entries.forEach(e => { const hit = e.textContent.toLowerCase().includes(q); e.hidden = !hit; n += hit; });
+    entries.forEach((e, i) => { const hit = words[i].includes(q) && (!kind || e.dataset.kind === kind); e.hidden = !hit; n += hit; });
     $$('.part').forEach(p => p.hidden = !$('.entry:not([hidden])', p));
-    $('#found').textContent = !q ? '' : n === 1 ? '1 entry' : n ? `${n} entries` : 'Nothing by that name. The Chancery may have been here first.';
-  });
+    $$('.letters a').forEach(a => a.classList.toggle('empty', $(a.hash).hidden));
+    $('#found').textContent = !q && !kind ? '' : n === 1 ? '1 entry' : n ? `${n} entries` : 'Nothing by that name. The Chancery may have been here first.';
+  };
+  box.addEventListener('input', sift);
+  kinds.forEach(b => b.addEventListener('click', () => {       // press a kind to see only that, press it again to see all
+    kind = kind === b.dataset.kind ? '' : b.dataset.kind;
+    kinds.forEach(o => o.setAttribute('aria-pressed', o.dataset.kind === kind)); sift();
+  }));
 }
 
 /* ---------- Home: the sealed door ---------- */
@@ -597,4 +604,24 @@ if ($('.range')) {
   guard.onload = paint;
   new IntersectionObserver(([e]) => { const first = e.isIntersecting && !seen; seen = e.isIntersecting; if (first) fire(shot); }, { threshold: .35 }).observe(c);
   fire('bullet');
+}
+
+// vehicles: the arrows, the small pictures and the height gauge all follow the row of painted scenes
+const scenes = $('.scenes');
+if (scenes) {
+  const each = [...scenes.children], links = $$('.hangar a'), gauge = $('.gauge i'), turns = $$('.turn'), row = $('.hangar');
+  let here = 0;
+  const go = n => scenes.scrollTo({ left: each[Math.max(0, Math.min(each.length - 1, n))].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+  const mark = n => {
+    here = n; gauge.style.setProperty('--up', each[n].dataset.up);
+    links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    row.scrollTo({ left: links[n].offsetLeft - row.offsetLeft - (row.clientWidth - links[n].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+    turns[0].disabled = n === 0; turns[1].disabled = n === each.length - 1;
+    for (const i of [n - 1, n + 1]) if (each[i]) $$('img', each[i]).forEach(p => p.loading = 'eager');   // have the neighbors ready
+  };
+  turns.forEach((b, i) => { b.hidden = false; b.addEventListener('click', () => go(here + (i ? 1 : -1))); });
+  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); go(i); }));
+  scenes.addEventListener('keydown', e => { if (e.target === scenes && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); go(here + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  const watch = new IntersectionObserver(seen => seen.forEach(s => { if (s.isIntersecting) mark(each.indexOf(s.target)); }), { root: scenes, threshold: .6 });
+  each.forEach(s => watch.observe(s));
 }

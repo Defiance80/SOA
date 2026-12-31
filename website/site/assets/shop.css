@@ -41,3 +41,4 @@ button.plaque:disabled{opacity:.55;cursor:default}
 .till .answers h2{font-size:36px;text-align:center}
 @media(max-width:900px){.purse:not([hidden])~.sound{margin-left:0}}
 @media(max-width:520px){.basket li{grid-template-columns:64px 1fr auto;gap:6px 14px}.basket h2{font-size:23px}}
+.offers+p{margin-top:1.6em}
