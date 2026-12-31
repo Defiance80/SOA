@@ -309,7 +309,8 @@ const remember = (key, value) => { try { localStorage.setItem(key, value); } cat
    the page, so the song asks at once and, if refused, starts on the first press.
    The four bars in the header turn it off, and that choice is remembered. */
 if (window.AudioContext) {
-  const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5, VOLUME = .32;
+  const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5;
+  const VOLUME = matchMedia('(hover: none) and (pointer: coarse)').matches ? .75 : .32;   // a phone's small speaker loses the deep notes, so it needs more
   let want = recall('music') !== 'off', film = false, ctx, level, ear, song, began = 0, loading, sleep;
   if (navigator.connection && navigator.connection.saveData && recall('music') !== 'on') want = false;
   b.hidden = false;
@@ -326,6 +327,8 @@ if (window.AudioContext) {
     clearTimeout(sleep);
     if (want && !film && !document.hidden) {
       if (!ctx) {
+        // An iPhone on silent mutes a page's own sound but not a film's. This asks it to treat the song like a film.
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
         ctx = new AudioContext(); level = ctx.createGain(); ear = ctx.createAnalyser(); level.gain.value = 0;
         ear.fftSize = 1024; ear.smoothingTimeConstant = .5; level.connect(ear); ear.connect(ctx.destination);
         ctx.onstatechange = () => { label(); pulse(); };
