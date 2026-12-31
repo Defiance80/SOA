@@ -3,5 +3,9 @@
   "home_state": "",
   "designer": "Blue Wolf Solutions",
   "designer_link": "",
-  "newsletter": {"action": "", "field": "email_address"}
+  "newsletter": {
+    "action": "",
+    "field": "email_address"
+  },
+  "profiles": []
 }

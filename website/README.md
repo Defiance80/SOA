@@ -33,7 +33,10 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/` | Home |
 | `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/lore` | The map, and everything about the world under it |
 | `/characters`, `/gallery`, `/books` | People, films, books |
+| `/books/genesis-of-two-sons`, `/books/parasites-and-prophecies` | One page for each book |
 | `/books/listen` | Scenes from the books, read aloud |
+| `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality` | One page for each film, with the player on it |
+| `/black-anime`, then `/girls`, `/characters`, `/men`, `/powers` under it | The culture pages |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
 - **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.
@@ -114,7 +117,13 @@ The legal pages are `pages/terms.html`, `privacy.html`, `disclaimer.html` and `c
 In that order: until the domain works, every shared link and search listing would point at an empty address.
 
 ## Add a blog post
-The steps are at the top of `blog.py`. The words of each post are plain HTML in `pages/posts/`, and its title, search description and picture are in `content/posts.json`. A post lives at `/blog/` followed by its id. The two pages about Black anime work the same way, but are marked `"top": true`, so they live at `/black-anime` and `/black-anime-girls`.
+The steps are at the top of `blog.py`. The words of each post are plain HTML in `pages/posts/`, and its title, search description and picture are in `content/posts.json`. A post lives at `/blog/` followed by its id. The pages about Black anime work the same way, but have their own addresses: `"top": true` puts one at `/black-anime`, and `"path": "black-anime/girls"` files another beneath it.
+
+## Add a film
+Add it to `content/media.json`, then give it a page of its own: copy `pages/film-thought.html`, add the page to `MORE` and `PATHS` in `build.py`, add a line for its player next to `watch_thought` in `BLOCKS`, and put the page's name in the film's `"page"`. Google only lists a film when it has its own page and the player is there without a press.
+
+## Your profiles elsewhere
+Put the full addresses of your own author pages (Goodreads, Amazon, social accounts) in `"profiles"` in `content/site.json`. Visitors don't see the list. It tells search engines and AI assistants that those pages and this site belong to the same Cory Austin.
 
 ## What search engines and shared links read
 

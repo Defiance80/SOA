@@ -11,7 +11,8 @@ TO ADD A POST
    and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
 3. Add the post to content/posts.json. Its "id" becomes the address: /blog/my-post.
    "crumb" is its short name in the trail at the top of the page (Home / Blog / My post).
-   Add "top": true to give a page its own address without /blog, like /black-anime.
+   Add "top": true to give a page its own address without /blog, like /black-anime, and a link in the footer.
+   Add "path" to file it under another page: "black-anime/girls" puts it at /black-anime/girls, below /black-anime.
    A section called "Quick answers", with each question as an h3, is also sent to search engines as questions and answers.
 4. Run build.py.
 
@@ -30,8 +31,21 @@ posts.sort(key=lambda post: post["date"], reverse=True)   # newest first
 
 
 def path(post):
-    """Where the page lives: /blog/my-post, or /my-post for a page marked "top"."""
-    return post["id"] if post.get("top") else f'blog/{post["id"]}'
+    """Where the page lives: its own "path" if it has one, /my-post for a page marked "top", or else /blog/my-post."""
+    return post.get("path") or (post["id"] if post.get("top") else f'blog/{post["id"]}')
+
+
+def hub_of(post):
+    """The page this one is filed under: /black-anime for /black-anime/girls. None for a hub or a plain blog post."""
+    folder = path(post).rpartition("/")[0]
+    return next((p for p in posts if path(p) == folder), None)
+
+
+def family(post):
+    """The pages offered at the end of a post. A hub shows every page beneath it, and those pages show each other."""
+    beneath = [p for p in posts if hub_of(p) is post]
+    beside = [p for p in posts if p is not post and hub_of(p) and hub_of(p) is hub_of(post)]
+    return beneath or beside or [p for p in posts if p is not post][:3]
 
 
 def safe(text):
@@ -50,6 +64,10 @@ def check(taken):
             date.fromisoformat(post["date"])
         except ValueError:
             raise SystemExit(f'posts.json: the date of "{post["id"]}" should look like 2026-12-31.')
+        if not re.fullmatch(r"[a-z0-9-]+(/[a-z0-9-]+)?", path(post)) or [path(p) for p in posts].count(path(post)) > 1:
+            raise SystemExit(f'posts.json: the path of "{post["id"]}" should look like black-anime/girls, and belong to one page only.')
+        if "/" in path(post) and not path(post).startswith("blog/") and not hub_of(post):
+            raise SystemExit(f'posts.json: "{path(post)}" is filed under a page that does not exist.')
         words = HERE / "pages" / "posts" / f'{post["id"]}.html'
         pictures = HERE / "site" / "assets" / "img" / "blog"
         for file in (words, pictures / f'{post["image"]}.webp', pictures / f'{post["image"]}-small.webp', pictures / f'{post["image"]}-share.jpg'):
@@ -65,7 +83,7 @@ def check(taken):
 def clear_old(site):
     """Remove the finished page of any post that has been renamed or taken out of posts.json."""
     current = {path(post) for post in posts}
-    for file in (*site.glob("blog/*/index.html"), *site.glob("*/index.html")):
+    for file in (*site.glob("*/*/index.html"), *site.glob("*/index.html")):
         if file.parent.relative_to(site).as_posix() not in current and '<article class="post">' in file.read_text(encoding="utf-8"):
             file.unlink()
             file.parent.rmdir()
@@ -92,7 +110,8 @@ def post_list():
 
 def trail(post):
     """The pages above this one, then the page itself: name and page id."""
-    above = [] if post.get("top") else [("Blog", "blog")]
+    hub = hub_of(post)
+    above = [(hub["crumb"], hub["id"])] if hub else [("Blog", "blog")] if path(post).startswith("blog/") else []
     return [("Home", "index"), *above, (post["crumb"], post["id"])]
 
 
@@ -113,7 +132,6 @@ def body(post):
         words = words.replace(f"<h2>{head}</h2>", f'<h2 id="{name}">{head}</h2>', 1)
     contents = "".join(f'<li><a href="#{name}">{head}</a></li>' for head, name in zip(heads, ids))
     start, rest = words.split("</div>", 1)  # the short answer stays first, then the contents
-    others = [p for p in posts if p is not post][:3]
     return f'''<article class="post">
 <header class="banner"><img src="assets/img/blog/{post["image"]}.webp" srcset="assets/img/blog/{post["image"]}-small.webp 900w, /assets/img/blog/{post["image"]}.webp 1700w" sizes="(max-width:900px) 60vw, 100vw" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
 <div class="words">
@@ -121,7 +139,7 @@ def body(post):
 <nav class="contents" aria-label="On this page"><ul>{contents}</ul></nav>
 {rest}</div>
 </article>
-<section class="more"><h2>Keep reading</h2><div class="posts">{cards(others, "h3")}</div></section>'''
+<section class="more"><h2>Keep reading</h2><div class="posts">{cards(family(post), "h3")}</div></section>'''
 
 
 def dress(page, address, post=None, page_address=None):
@@ -135,15 +153,15 @@ def dress(page, address, post=None, page_address=None):
     page = swap(page, sheet, sheet + '\n<link rel="stylesheet" href="assets/blog.css">')
     if not post:
         return page
-    if not post.get("top"):
+    if path(post).startswith("blog/"):
         page = swap(page, '<a href="blog.html">', '<a href="blog.html" aria-current="true">')   # a post belongs to the Blog part of the menu
     picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
     page = swap(page, f"{address}/assets/img/share.jpg", picture)
     page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
     page = re.sub(r'(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*', lambda m: m[1] + safe(post["alt"]), page)
     link = page_address(post["id"])
-    facts = {"@context": "https://schema.org", "@type": "Article" if post.get("top") else "BlogPosting", "headline": post["title"], "description": post["description"],
-             "image": picture, "datePublished": post["date"], "url": link, "mainEntityOfPage": link,
+    facts = {"@context": "https://schema.org", "@type": "BlogPosting" if path(post).startswith("blog/") else "Article", "headline": post["title"], "description": post["description"],
+             "image": picture, "datePublished": post["date"] + "T12:00:00+00:00", "url": link, "mainEntityOfPage": link,
              "author": {"@type": "Person", "@id": address + "/author#cory-austin", "name": "Cory Austin", "url": address + "/author"},
              "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
     blocks = [facts]

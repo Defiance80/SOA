@@ -8,6 +8,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "soa-lilac.vercel.app"
+        }
+      ],
+      "destination": "https://www.shadowsascended.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/places",
       "destination": "/world/lands",
       "permanent": true
@@ -66,6 +77,26 @@
       "source": "/legal",
       "destination": "/legal/terms",
       "permanent": false
+    },
+    {
+      "source": "/black-anime-girls",
+      "destination": "/black-anime/girls",
+      "permanent": true
+    },
+    {
+      "source": "/blog/black-anime-characters",
+      "destination": "/black-anime/characters",
+      "permanent": true
+    },
+    {
+      "source": "/blog/black-male-anime-characters",
+      "destination": "/black-anime/men",
+      "permanent": true
+    },
+    {
+      "source": "/blog/black-anime-characters-with-powers",
+      "destination": "/black-anime/powers",
+      "permanent": true
     }
   ],
   "headers": [

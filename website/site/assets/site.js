@@ -306,7 +306,7 @@ const remember = (key, value) => { try { localStorage.setItem(key, value); } cat
 /* ---------- The theme music ----------
    The song loops for as long as the visitor stays, and the logo on the home page
    glows with its drums. Browsers refuse to make sound until the visitor touches
-   the page, so the song asks at once and, if refused, starts on the first press.
+   the page, so the song waits for the first press, and is not even downloaded before it.
    The four bars in the header turn it off, and that choice is remembered. */
 if (window.AudioContext) {
   const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5;
@@ -373,8 +373,9 @@ if (window.AudioContext) {
     };
     step();
   };
-  // The page itself comes first: the song is fetched once everything else has arrived.
-  const begin = () => { if (want) update(); };
+  // The song is a big file, so it is only fetched once the visitor has pressed something (see "first" above),
+  // or straight away if it was already playing on the page before this one.
+  const begin = () => { let going = false; try { going = !!sessionStorage.songAt; } catch {} if (want && going) update(); };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
 }
 

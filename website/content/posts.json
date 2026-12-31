@@ -14,6 +14,7 @@
   },
   {
     "id": "black-anime-girls",
+    "path": "black-anime/girls",
     "top": true,
     "crumb": "Black anime girls",
     "date": "2026-12-31",
@@ -27,6 +28,7 @@
   },
   {
     "id": "black-anime-characters",
+    "path": "black-anime/characters",
     "crumb": "Black anime characters",
     "date": "2026-12-31",
     "image": "brothers",
@@ -39,6 +41,7 @@
   },
   {
     "id": "black-male-anime-characters",
+    "path": "black-anime/men",
     "crumb": "Black male anime characters",
     "date": "2026-12-31",
     "image": "aesir-map",
@@ -51,6 +54,7 @@
   },
   {
     "id": "black-anime-characters-with-powers",
+    "path": "black-anime/powers",
     "crumb": "Characters with powers",
     "date": "2026-12-31",
     "image": "red-orma",
