@@ -3,6 +3,7 @@
 document.documentElement.classList.add('js');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const ROOT = new URL('.', document.currentScript.src).href;      // the assets folder, wherever the site lives
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Menu button on phones ---------- */
@@ -49,6 +50,10 @@ if ($('.stage')) {
     ul.scrollLeft = li.offsetLeft - ul.clientWidth / 2 + li.clientWidth / 2;
     return true;
   };
+  $$('.nearer').forEach(b => b.addEventListener('click', () => {
+    const near = b.parentElement.classList.toggle('near');
+    b.textContent = near ? 'Step back' : 'Look closer';
+  }));
   const fromAddress = () => show(location.hash.slice(1));
   if (!fromAddress()) show(people[0].id);
   addEventListener('hashchange', () => { if (fromAddress()) $('.stage').scrollIntoView(); });
@@ -199,13 +204,41 @@ if ($('#find')) {
   });
 }
 
+/* ---------- Home: the sealed door ---------- */
+if (document.documentElement.classList.contains('shut')) {
+  const page = document.documentElement, gate = $('.gate');
+  const others = [...$$('body > *'), ...$$('main > *')].filter(n => !n.contains(gate) && n.tagName !== 'SCRIPT');
+  const hush = on => others.forEach(n => { n.inert = on; });      // while the door is shut, the keyboard stays on it
+  let going = false;
+  const open = () => {
+    if (going) return; going = true;
+    try { sessionStorage.opened = 1; } catch {}
+    page.classList.add('opening'); hush(false);
+    setTimeout(() => page.classList.remove('shut'), 2350);
+    setTimeout(() => page.classList.remove('opening'), 4200);
+  };
+  hush(true);
+  gate.addEventListener('click', open);
+  for (const n of ['wheel', 'touchmove']) gate.addEventListener(n, open, { passive: true });
+  addEventListener('keydown', e => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) open(); });
+  setTimeout(open, 9000);                             // it opens by itself, so nobody gets stuck outside
+}
+
 /* ---------- Home: the opening film ---------- */
 if ($('.hero')) {
   const film = $('.hero video'), b = $('.hero .still');
   const label = () => { b.textContent = film.paused ? 'Play the film' : 'Pause the film'; };
   const play = () => film.play().catch(() => {});      // some phones refuse until the visitor taps
+  const pair = $('.brothers');
+  if (!calm && matchMedia('(hover:hover) and (min-width:901px)').matches) $('.hero').addEventListener('pointermove', e => {
+    pair.style.setProperty('--mx', (e.clientX / innerWidth - .5) * -26 + 'px');      // the brothers shift a little
+    pair.style.setProperty('--my', (e.clientY / innerHeight - .5) * -12 + 'px');     // with the mouse, like layers of a stage
+  });
+  // The picture shows at once. The film comes after the page has loaded, in a smaller size on phones.
+  const fetchFilm = () => { film.src = innerWidth < 901 ? film.dataset.small : film.dataset.film; if (!halted && !document.body.classList.contains('past-hero')) play(); };
   let halted = calm;                                  // visitors who asked for less motion get the still picture
-  if (calm) film.pause();
+  if (calm) film.preload = 'none';
+  if (document.readyState === 'complete') fetchFilm(); else addEventListener('load', fetchFilm);
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
   b.addEventListener('click', () => { halted = !film.paused; halted ? film.pause() : play(); });
   new IntersectionObserver(([e]) => {
@@ -232,22 +265,145 @@ if ($('.party')) {
   show(0);
 }
 
-/* ---------- Home: films and scenes ---------- */
-if ($('.theatre')) {
-  const film = $('.player video'), scene = $('.player img'), now = $('.now'), all = $$('.reels button');
-  const mark = b => all.forEach(x => x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
-  all.forEach(b => b.addEventListener('click', () => {
-    const { film: f, scene: s, title, text = '', alt = '' } = b.dataset;
-    mark(b); $('b', now).textContent = title; $('span', now).textContent = text;
-    film.pause(); film.hidden = !f; scene.hidden = !!f;
-    if (f) {
-      film.poster = `assets/img/scenes/${f}.webp`; film.src = `assets/film/${f}.mp4`;
-      film.setAttribute('aria-label', title); film.play().catch(() => {});
-    } else { scene.src = `assets/img/scenes/${s}.webp`; scene.alt = alt; }
-    const top = $('.player').getBoundingClientRect().top;
-    if (top < 60 || top > innerHeight * .6) $('.player').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-  }));
-  mark(all[0]); if (all[0].dataset.scene) { film.hidden = true; scene.hidden = false; }
+/* ---------- Cookies and the newsletter window ----------
+   localStorage is the browser's own notebook for this site. It can be switched
+   off, so every read and write is wrapped: the page must work without it. */
+const recall = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+{
+  const bar = $('.cookies'), letter = $('.letter');
+  let chosen = recall('cookies');
+  bar.hidden = !!chosen;
+  $$('[data-choice]').forEach(b => b.addEventListener('click', () => { chosen = b.dataset.choice; remember('cookies', chosen); bar.hidden = true; }));
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { bar.hidden = false; $('button', bar).focus(); } });
+
+  // The newsletter asks once, then stays quiet for 60 days, or for good after a signup.
+  const asked = recall('letter'), rest = 60 * 24 * 3600e3;
+  const legal = /on-(terms|privacy|disclaimer|copyright|cart|thanks)\b/.test(document.body.className);
+  if (letter && !legal && asked !== 'joined' && !(Date.now() - asked < rest)) {
+    const began = Date.now();
+    const busy = () => !chosen || !bar.hidden || document.documentElement.matches('.shut,.opening') || $('.player iframe, .player video, audio') || document.activeElement.matches('input');
+    const look = setInterval(() => {
+      const read = (scrollY + innerHeight) / document.documentElement.scrollHeight;
+      if (Date.now() - began < 25000 || (read < .5 && Date.now() - began < 60000) || busy()) return;
+      clearInterval(look); remember('letter', Date.now()); letter.showModal();
+    }, 1000);
+  }
+  if (letter) {
+    $('.shut-it', letter).addEventListener('click', () => letter.close());
+    letter.addEventListener('click', e => { if (e.target === letter) letter.close(); }); // a press outside the window
+  }
+  $$('.signup').forEach(f => f.addEventListener('submit', () => { remember('letter', 'joined'); if (letter && letter.open) letter.close(); }));
+}
+
+/* ---------- The theme music ----------
+   The song loops for as long as the visitor stays, and the logo on the home page
+   glows with its drums. Browsers refuse to make sound until the visitor touches
+   the page, so the song asks at once and, if refused, starts on the first press.
+   The four bars in the header turn it off, and that choice is remembered. */
+if (window.AudioContext) {
+  const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5, VOLUME = .32;
+  let want = recall('music') !== 'off', film = false, ctx, level, ear, song, began = 0, loading, sleep;
+  if (navigator.connection && navigator.connection.saveData && recall('music') !== 'on') want = false;
+  b.hidden = false;
+  const heard = () => !!song && ctx.state === 'running' && want && !film;
+  const label = () => { b.setAttribute('aria-pressed', heard()); b.title = heard() ? 'Turn the music off' : 'Turn the music on'; };
+  const load = async () => {
+    const bytes = await (await fetch(ROOT + 'audio/theme.mp3')).arrayBuffer(), sound = await ctx.decodeAudioData(bytes);
+    song = ctx.createBufferSource(); song.buffer = sound;
+    song.loop = true; song.loopStart = .1; song.loopEnd = .1 + LOOP;       // the file runs a little past the loop at both ends, so no gap is heard
+    let at = 0; try { at = +sessionStorage.songAt || 0; } catch {}          // carry on from the page before
+    song.connect(level); song.start(0, .1 + at % LOOP); began = ctx.currentTime - at % LOOP;
+  };
+  const update = () => {
+    clearTimeout(sleep);
+    if (want && !film && !document.hidden) {
+      if (!ctx) {
+        ctx = new AudioContext(); level = ctx.createGain(); ear = ctx.createAnalyser(); level.gain.value = 0;
+        ear.fftSize = 1024; ear.smoothingTimeConstant = .5; level.connect(ear); ear.connect(ctx.destination);
+        ctx.onstatechange = () => { label(); pulse(); };
+      }
+      ctx.resume().catch(() => {});
+      loading = loading || load().then(() => { label(); pulse(); }, () => { b.hidden = true; });
+      level.gain.setTargetAtTime(VOLUME, ctx.currentTime, .5);
+    } else if (ctx) {
+      level.gain.setTargetAtTime(0, ctx.currentTime, .12);
+      sleep = setTimeout(() => ctx.suspend(), 700);
+    }
+    label();
+  };
+  b.addEventListener('click', () => {
+    if (heard()) want = false; else { want = true; film = false; }
+    remember('music', want ? 'on' : 'off'); update();
+  });
+  const first = e => { if (want && !heard() && !e.target.closest('.sound,.cue,[data-watch],video,audio')) update(); };
+  for (const n of ['click', 'touchend', 'keydown']) document.addEventListener(n, first, { passive: true });
+
+  // A film or a reading always wins. The music comes back when it stops.
+  const loud = () => $$('video,audio').some(m => !m.paused && !m.muted) || !!$('.player iframe');
+  const giveWay = () => { const now = loud(); if (now !== film) { film = now; update(); } };
+  for (const n of ['play', 'pause', 'ended', 'volumechange']) document.addEventListener(n, giveWay, true);
+  $$('.player').forEach(p => new MutationObserver(giveWay).observe(p, { childList: true }));
+  document.addEventListener('visibilitychange', update);
+  addEventListener('pagehide', () => { if (song) try { sessionStorage.songAt = (ctx.currentTime - began) % LOOP; } catch {} });
+
+  // The logo listens to the low notes only: that is where the drums are.
+  let beating = false, usual = 0, glow = 0;
+  const pulse = () => {
+    if (!logo || calm || beating || !heard()) return;
+    beating = true; const bins = new Uint8Array(ear.frequencyBinCount);
+    const step = () => {
+      ear.getByteFrequencyData(bins);
+      const drum = (bins[1] + bins[2] + bins[3]) / 3;
+      usual += (drum - usual) * .03;                                        // how loud the drums have been lately
+      const hit = Math.min(1, Math.max(0, (drum - usual - 4) / 22));        // so only a sudden hit counts, not a loud stretch
+      glow += (hit - glow) * (hit > glow ? .4 : .06);                      // quick to light, slow to fade, so it never flickers
+      if (heard() || glow > .01) requestAnimationFrame(step); else { beating = false; glow = 0; }
+      logo.style.setProperty('--beat', glow.toFixed(3));
+    };
+    step();
+  };
+  // The page itself comes first: the song is fetched once everything else has arrived.
+  const begin = () => { if (want) update(); };
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+}
+
+/* ---------- Films ----------
+   A film is a picture until someone presses it. Then the picture is swapped for
+   the real player, with sound. Vimeo is only contacted at that moment. */
+const play = cue => {
+  const { player, title } = cue.dataset, far = player.startsWith('https');
+  const box = document.createElement(far ? 'iframe' : 'video');
+  if (far) {
+    box.allow = 'autoplay; fullscreen; picture-in-picture'; box.allowFullscreen = true;
+    box.referrerPolicy = 'strict-origin-when-cross-origin'; box.title = title;
+    box.src = player + (player.includes('?') ? '&' : '?') + 'autoplay=1' + (recall('cookies') === 'all' ? '' : '&dnt=1') + '&title=0&byline=0&portrait=0&color=d9b25e';
+  } else { box.controls = box.autoplay = box.playsInline = true; box.src = player; box.setAttribute('aria-label', title); }
+  cue.replaceWith(box); box.focus({ preventScroll: true });
+};
+document.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // these mean "open it somewhere else"
+  const cue = e.target.closest('.cue'), watch = e.target.closest('[data-watch]');
+  if (cue && cue.dataset.player) { e.preventDefault(); play(cue); }
+  if (watch) {
+    e.preventDefault(); $('#watch .player').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    const waiting = $('#watch .cue'); if (waiting && waiting.dataset.player) play(waiting);
+  }
+});
+
+/* ---------- Gallery: the small pictures change the large frame ---------- */
+if ($('.reels')) {
+  const frame = $('.reels').parentNode.querySelector('.player'), now = $('.now[aria-live]'), all = $$('.reels a[id]');
+  const choose = a => {
+    const [box, words] = a.nextElementSibling.content.cloneNode(true).children;
+    frame.replaceChildren(...box.childNodes); now.replaceChildren(...words.childNodes);
+    all.forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+  };
+  const toFrame = () => { const r = frame.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) frame.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+  const linked = () => { const a = all.find(x => x.hash === location.hash); if (a) { choose(a); toFrame(); } return a; };
+  all.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); choose(a); toFrame(); }));
+  if (!linked()) all[0].setAttribute('aria-current', 'true');
+  addEventListener('hashchange', linked);
 }
 
 /* ---------- Home: the Starborn chart ----------
@@ -260,7 +416,9 @@ if ($('.orbit')) (async () => {
   const screen = $('.orbit'), canvas = $('canvas', screen), disc = $('.disc', screen);
   let lost = false;
   const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
-  const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const picture = async name => createImageBitmap(await (await fetch(ROOT + 'img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  // The chart's pictures are heavy, so they wait until the visitor is nearly there.
+  await new Promise(near => { const w = new IntersectionObserver(([e]) => { if (e.isIntersecting) { w.disconnect(); near(); } }, { rootMargin: '900px' }); w.observe(screen); });
   let relief, stone, gl;
   try {
     gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) throw 0;
@@ -370,3 +528,70 @@ if ($('.orbit')) (async () => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(screen);
   document.addEventListener('visibilitychange', wake); wake();
 })();
+
+/* ---------- The force field on the weapons page: send something at it ---------- */
+if ($('.range')) {
+  const box = $('.range'), c = $('canvas', box), g = c.getContext('2d'), W = c.width, H = c.height;
+  const X = 850, Y = 262, R = 205, START = 60;          // the middle of the field, its size, and where shots begin
+  const guard = new Image(); guard.src = ROOT + 'img/tech/guard.webp';
+  const kind = {
+    bullet: { color: '#ffd08a', time: .55 }, steel: { color: '#cfd8dc', time: .8 },
+    laser: { color: '#ff3b30', time: .12 }, plasma: { color: '#4aaeff', time: .6 }, arrow: { color: '#57f0b4', time: .7 }
+  };
+  // the field is a wall of six-sided cells, kept as a list of middles
+  const cells = [];
+  for (let y = -11; y <= 11; y++) for (let x = -11; x <= 11; x++) {
+    const px = (x + (y & 1) / 2) * 25, py = y * 21.6, d = Math.hypot(px, py);
+    if (d < R - 8) cells.push([px, py, d]);
+  }
+  let shot = 'bullet', since = 99, last = 0, going = false, seen = false;
+  const cell = (x, y, r) => { g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(x + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), y + r * Math.sin(Math.PI / 6 + i * Math.PI / 3)); g.closePath(); };
+  const glow = (color, size) => { g.shadowColor = color; g.shadowBlur = size; };
+  // each thing that flies, drawn with its point at x
+  const draw = {
+    bullet(x) { glow('#ffb347', 14); g.fillStyle = '#e8b770'; g.beginPath(); g.moveTo(x, Y); g.quadraticCurveTo(x - 8, Y - 6, x - 24, Y - 6); g.lineTo(x - 24, Y + 6); g.quadraticCurveTo(x - 8, Y + 6, x, Y); g.fill(); g.fillStyle = '#ffd08a33'; g.fillRect(x - 170, Y - 2, 146, 4); },
+    steel(x) { glow('#cfd8dc', 6); g.fillStyle = '#aab6bb'; g.beginPath(); g.moveTo(x, Y); g.lineTo(x - 26, Y - 9); g.lineTo(x - 170, Y - 9); g.lineTo(x - 170, Y + 9); g.lineTo(x - 26, Y + 9); g.fill(); g.fillStyle = '#eef3f4'; g.fillRect(x - 170, Y - 2, 150, 3); g.fillStyle = '#b98c3c'; g.fillRect(x - 180, Y - 30, 11, 60); g.fillStyle = '#4a2c1c'; g.fillRect(x - 232, Y - 6, 52, 12); },
+    plasma(x) { glow('#2f8dff', 44); g.fillStyle = '#bfe4ff'; g.beginPath(); g.ellipse(x - 22, Y, 26, 15, 0, 0, 7); g.fill(); g.fillStyle = '#4aaeff66'; g.beginPath(); g.moveTo(x - 20, Y - 14); g.lineTo(x - 190, Y); g.lineTo(x - 20, Y + 14); g.fill(); },
+    arrow(x) { glow('#2be8a0', 26); g.fillStyle = '#d6ffec'; g.beginPath(); g.moveTo(x, Y); g.lineTo(x - 26, Y - 9); g.lineTo(x - 18, Y); g.lineTo(x - 26, Y + 9); g.fill(); g.fillStyle = '#c9a26a'; g.fillRect(x - 150, Y - 2, 132, 4); g.fillStyle = '#57f0b4'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x - 118, Y); g.lineTo(x - 158, Y + 13 * s); g.lineTo(x - 146, Y); g.fill(); } }
+  };
+  const paint = () => {
+    const k = kind[shot], stops = $(`[data-shot=${shot}]`, box).dataset.end === 'stopped';
+    const wall = X - R, body = X - 42, f = Math.min(1, since / k.time), hitAt = shot === 'laser' ? 0 : k.time * (wall - START) / ((stops ? wall : body) - START), after = since - hitAt;
+    g.shadowBlur = 0; g.globalAlpha = 1; g.fillStyle = '#030807'; g.fillRect(0, 0, W, H);
+    const floor = g.createLinearGradient(0, H - 70, 0, H); floor.addColorStop(0, '#0d2a2000'); floor.addColorStop(1, '#0d2a20'); g.fillStyle = floor; g.fillRect(0, H - 70, W, 70);
+    if (guard.complete && guard.naturalWidth) { const h = 410, w = h * guard.naturalWidth / guard.naturalHeight; g.globalAlpha = 1; g.drawImage(guard, X - w / 2, H - h - 14, w, h); }
+    const struck = !stops && since > k.time;
+    if (struck) { const e = Math.max(0, 1 - (since - k.time) / 1.4); g.globalAlpha = .25 + .75 * e; const size = 40 + 110 * e, burst = g.createRadialGradient(body + 14, Y, 0, body + 14, Y, size); burst.addColorStop(0, '#ffffff'); burst.addColorStop(.12, k.color); burst.addColorStop(1, k.color + '00'); g.fillStyle = burst; g.fillRect(body + 14 - size, Y - size, size * 2, size * 2); g.globalAlpha = 1; g.shadowBlur = 0; }
+    // the field: faint at rest, bright in a ring that spreads from the place it was hit
+    for (const [px, py, d] of cells) {
+      const far = Math.hypot(px + R, py), ring = after > 0 ? Math.exp(-(((far - after * 420) / 46) ** 2)) * Math.max(0, 1 - after / 1.3) : 0;
+      const hole = !stops && after > 0 && far < 46;
+      const a = Math.min(1, .05 + .3 * (d / R) ** 5 + ring * (stops ? .95 : .4));
+      if (hole) continue;
+      cell(X + px, Y + py, 12.6); g.strokeStyle = `rgba(${stops ? '255,217,138' : '87,240,180'},${a})`; g.lineWidth = 1.4; g.stroke();
+      if (ring > .12 && stops) { g.fillStyle = `rgba(255,217,138,${ring * .3})`; g.fill(); }
+    }
+    if (shot === 'laser') {
+      const e = since < 1.1 ? 1 : Math.max(0, 1 - (since - 1.1) / .5);
+      if (e) { g.globalAlpha = e; glow('#ff2a1c', 24); g.fillStyle = '#ff8d84'; g.fillRect(START, Y - 1.5, (body - START) * Math.min(1, since / .12), 3); }
+    } else if (stops && after > 0) {
+      // what is left of it: scraps of metal falling at the foot of the field
+      glow(k.color, 8); g.fillStyle = k.color;
+      for (let i = 0; i < 9; i++) { const t = Math.min(after, 1.2), a = i * 2.4, px = wall - 6 - (30 + 60 * Math.abs(Math.sin(a * 3))) * t, py = Math.min(H - 26, Y + Math.sin(a) * 70 * t + 260 * t * t); g.save(); g.translate(px, py); g.rotate(a + t * 5); const s = shot === 'steel' ? 15 : 5; g.fillRect(-s, -2, s * 2, 4); g.restore(); }
+    } else if (f < 1 || !stops && since < k.time + .05) {
+      draw[shot](START + ((stops ? wall : body) - START) * f);
+    }
+    g.globalAlpha = 1; g.shadowBlur = 0;
+    if (since > k.time + .1) { g.font = '800 92px Street, sans-serif'; g.textBaseline = 'top'; g.fillStyle = stops ? '#ff9a86' : '#8fd6b4'; g.fillText(stops ? 'STOPPED' : 'THROUGH', 300, 40); }
+  };
+  const frame = now => { since += Math.min(.05, (now - last) / 1000); last = now; paint(); going = since < 3.2 && seen; if (going) requestAnimationFrame(frame); };
+  const fire = id => {
+    shot = id; $$('[data-shot]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.shot === id));
+    if (calm) { since = 1.2; paint(); return; }
+    since = 0; last = performance.now(); if (!going) { going = true; requestAnimationFrame(frame); }
+  };
+  $$('[data-shot]', box).forEach(b => b.addEventListener('click', () => fire(b.dataset.shot)));
+  guard.onload = paint;
+  new IntersectionObserver(([e]) => { const first = e.isIntersecting && !seen; seen = e.isIntersecting; if (first) fire(shot); }, { threshold: .35 }).observe(c);
+  fire('bullet');
+}

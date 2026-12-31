@@ -5,10 +5,40 @@
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
 
+## Pacers, weapons, stones and the force field
+
+The Arsenal page is written in `content/arsenal.json`: the five things a visitor can send at the force field ("shots"), the weapons and the stones. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+
+## The theme music
+
+The song is `site/assets/audio/theme.mp3`, a 62-second loop cut from "Iron and Incantation". The last two seconds are blended into the first two, so nobody hears where it starts over. The code is the block "The theme music" in `site/assets/site.js`.
+
+- **Why it may stay silent at first:** phones and most browsers block sound until the visitor touches the page. The first press (usually "Break the seal") starts it.
+- **Volume:** `VOLUME`, from 0 to 1. **Turn it off for everyone:** delete that block.
+- It goes quiet by itself when a film or a reading plays, and when the visitor leaves the tab.
+
+## The scenes people can listen to
+
+`content/listen.json` holds each scene: its words, its picture and `"starts"`, the second at which each paragraph is spoken. The recording is `site/assets/audio/ID.mp3`, named after the scene's `"id"`. A scene with no recording is left off the page. `listen.py` turns all of it into the page when you run `build.py`.
+
 ## See it on your computer
 Run `python -m http.server 8000 -d site`, then open http://localhost:8000 in your browser.
-Opening the files by double-click works too, but the gold on the home page stays still.
-Browsers block a page opened straight from disk from loading some files.
+Opening the files by double-click doesn't work: the pages ask for their pictures "from the top of the site", and a file on its own has no top.
+
+## Page addresses
+
+| Address | What is there |
+|---|---|
+| `/` | Home |
+| `/world`, then `/world/lands`, `/world/houses`, `/world/arsenal`, `/world/lore` | The map, and everything about the world under it |
+| `/characters`, `/gallery`, `/books` | People, films, books |
+| `/books/listen` | Scenes from the books, read aloud |
+| `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
+
+- **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.
+- **Why no .html shows:** each page is saved as an `index.html` in its own folder, and web servers show a folder's `index.html` without naming it. `cleanUrls` in `vercel.json` also forwards anyone who types the long form.
+- **Old addresses keep working** through `redirects` in `vercel.json` at the top of the repository. If you ever move a page, add its old address there.
+- The build stops with a message if a link leads nowhere, a file is missing, or a picture has no alt text.
 
 ## Put it on Vercel
 Vercel watches this repository and publishes the `main` branch by itself. Connect it once:
@@ -26,16 +56,28 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
 - `content/places.json` holds every country, with its kingdom or ruler in `"power"` and its cities inside `"places"`. It feeds the map labels, the list beside the map and the Lands and cities page together, so you change a word once.
 - `content/outlines.json` holds the shape that lights up: a list of points, across then down, counted in pixels of `map.webp` (1462 x 2200). `M` starts a shape, `L` draws a line to the next point and `Z` closes it. If the map picture is ever redrawn, these need tracing again.
 - A country with no outline (Fame) still gets its words, but no light on the map.
-- Every `"id"` is a link. `places.html#uwell` opens the page at Uwell.
+- Every `"id"` is a link. `places.html#uwell` in a link opens the lands page at Uwell.
 
 ## Add a film or a scene
-1. Put the film in `site/assets/film/` as `my-film.mp4`. Keep it under about 20 MB, or it loads slowly.
-2. Put two pictures in `site/assets/img/scenes/`: `my-film.webp` (1280 x 720 or larger) and `my-film-small.webp` (480 x 270).
-3. Add it to the `"films"` list in `content/media.json`, then run `build.py`:
-   `{"id": "my-film", "title": "The title", "text": "One line about it."}`
+1. Put two pictures in `site/assets/img/scenes/`: `my-film.webp` (1280 x 720 or larger) and `my-film-small.webp` (480 x 270).
+2. Add the film to the `"films"` list in `content/media.json`, then run `build.py`:
+   `{"id": "my-film", "vimeo": "123456", "title": "The title", "label": "Short film", "alt": "What the picture shows", "text": "One line about it.", "note": ""}`
 
-A scene needs only the two pictures, and goes in the `"scenes"` list with `"alt"` (a description for people who can't see it) in place of `"text"`.
+The first film in the list is the one framed on the home page. All of them are in the gallery.
+`"vimeo"` is the number at the end of the film's address, so https://vimeo.com/123456 becomes `123456`. For an unlisted Vimeo film, also add the code from its address, like `123456?h=ab12cd34`. Streaming from Vimeo keeps the site light: the film only loads when someone presses Watch, at a size that suits their connection. For a small film of your own, leave `"vimeo"` out and put `my-film.mp4` in `site/assets/film/`.
+
+A scene needs only the two pictures, an `"id"`, a `"title"` and an `"alt"` (a description for people who can't see it), in the `"scenes"` list.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
+
+## Newsletter, contact address and legal pages
+`content/site.json` holds these. Change it, then run `build.py`.
+
+- `contact_email`: shown on the terms, privacy, disclaimer and copyright pages.
+- `newsletter`: `"action"` is the address the signup form sends to. The newsletter company gives it to you inside its HTML form code, after `action=`. `"field"` is the name it uses for the email box, after `name=`. While `action` is empty, visitors see no signup form at all, because an address typed into it would go nowhere.
+- `home_state`: the state whose law the terms follow. Left empty, that paragraph is left out.
+- `designer` and `designer_link`: the credit in the footer.
+
+The legal pages are `pages/terms.html`, `privacy.html`, `disclaimer.html` and `copyright.html`. If the site starts to use a new service, such as visitor statistics, say so in the privacy policy and in the cookie window in `pages/_layout.html`.
 
 ## Move to a new domain
 1. Connect the domain in Vercel and wait until it opens the site.

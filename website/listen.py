@@ -50,7 +50,7 @@ def listen_stage():
         warning = '<p class="strong">Strong language</p>' if s["strong_language"] else ""
         out.append(f'''
 <article class="hear" id="{s["id"]}" tabindex="-1">
-  <img class="behind" src="assets/img/{s["picture"]}.webp" alt="" loading="lazy">
+  <img class="behind" src="assets/img/{s["picture"]}.webp" alt="{safe(s["alt"])}" loading="lazy">
   <div class="deck">
     <h2>{safe(s["title"])}</h2>
     <p class="line">{safe(s["from"])}</p>
@@ -65,5 +65,5 @@ def listen_stage():
 
 def listen_list():
     return "".join(
-        f'<li><a href="#{s["id"]}"><img src="assets/img/{s["picture"]}.webp" alt="" loading="lazy">'
+        f'<li><a href="#{s["id"]}"><img src="assets/img/{s["picture"]}.webp" alt="{safe(s["alt"])}" loading="lazy">'
         f'<b>{safe(s["title"])}</b><span>{clock(s["seconds"])}</span></a></li>' for s in scenes())

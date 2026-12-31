@@ -13,8 +13,8 @@
     const length = () => audio.duration || +audio.dataset.length;
     const box = document.createElement('div');
     box.innerHTML = '<button class="dial" type="button" aria-label="Play">' +
-      '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>' +
-      '<svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>' +
+      '<svg class="start" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>' +
+      '<svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>' +
       '<div class="track"><span class="at">0:00</span><input type="range" min="0" step="1" value="0" aria-label="Place in the scene"><span class="full"></span></div>' +
       '<div class="keys"><button type="button" data-hop="-1">Previous paragraph</button><button type="button" data-hop="1">Next paragraph</button><button type="button" class="back">Back 15 seconds</button><button type="button" class="pace">Speed 1×</button></div>';
     box.querySelector('.full').textContent = clock(length());

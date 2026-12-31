@@ -23,31 +23,50 @@
 <meta name="twitter:image:alt" content="Shadows of Ascension, in gold letters over a moonlit ruined city">
 <link rel="canonical" href="https://soa-lilac.vercel.app/">
 <meta name="theme-color" content="#050b09">
-<link rel="icon" href="assets/img/seal-dakshad.webp" type="image/webp">
-<link rel="preload" href="assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="/assets/img/seal-dakshad.webp" type="image/webp">
+<link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=67ed976f">
 </head>
 <body class="on-index">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="home" href="index.html"><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></a>
+  <a class="home" href="/"><img src="/assets/img/logo-small.webp" alt="Shadows of Ascension, home page" width="320" height="103"></a>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Theme music" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="listen.html">Listen</a><a href="books.html">The books</a></nav>
+  <nav id="nav" aria-label="Main"><a href="/world">The known world</a><a href="/world/lands">Lands and cities</a><a href="/characters">Characters</a><a href="/world/houses">Houses and factions</a><a href="/world/arsenal">Arsenal</a><a href="/world/lore">Lore</a><a href="/gallery">Gallery</a><a href="/books/listen">Listen</a><a href="/books">The books</a></nav>
 </header>
 <main id="main">
+<script>
+  // The sealed door only shows once per visit, and never to someone who asked their device for less motion.
+  try { if (!sessionStorage.opened && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('shut') } catch {}
+</script>
+<div class="gate"><div class="leaf"></div><div class="leaf right"></div><div class="beam"></div>
+  <div class="lock"><img src="/assets/img/gate.webp" alt="A gold and green stone seal on the door of a tomb" width="900" height="900"></div>
+  <p>This tomb was sealed from the inside.</p>
+  <button class="plaque" type="button">Break the seal</button>
+</div>
 <section class="hero">
-  <video muted loop playsinline poster="assets/img/scenes/opening.webp" src="assets/film/opening.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div>
-    <h1><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></h1>
+  <video muted loop playsinline poster="/assets/img/scenes/opening.webp" data-film="/assets/film/opening.mp4" data-small="/assets/film/opening-small.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="brothers" aria-hidden="true"><img class="r" src="/assets/img/figures/poster-raijeen.webp" alt="Raijeen, a young Black man with violet eyes in a brown hooded cloak, drawn in a dark anime style" width="425" height="1010"><img class="a" src="/assets/img/figures/poster-aesir.webp" fetchpriority="high" alt="Aesir, a Black man with long dark red locs and two swords on his back, drawn in a dark anime style" width="718" height="1010"></div>
+  <div class="words">
+    <h1><img src="/assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></h1>
     <p>On Eloquence, myth is only history someone needed you to forget.</p>
     <p class="line">A dark fantasy book series by Cory Austin</p>
-    <nav aria-label="Start here"><a class="plaque" href="characters.html">Meet the characters</a><a class="plaque" href="books.html">See the books</a></nav>
+    <nav aria-label="Start here"><a class="plaque lit" href="#watch" data-watch>Watch Episode 1</a><a class="plaque" href="/characters">Meet the characters</a><a class="plaque" href="/books">See the books</a></nav>
   </div>
   <button class="still" type="button">Pause the film</button>
 </section>
 
+<section class="feature" id="watch">
+  
+<div class="title"><p class="label">Episode 1</p><h2>Khalderis: The Black Queen</h2></div>
+<div class="player framed"><a class="cue" href="https://vimeo.com/1258876481" data-player="https://player.vimeo.com/video/1258876481" data-title="Khalderis: The Black Queen" aria-label="Watch Khalderis: The Black Queen"><img src="/assets/img/scenes/black-queen.webp" alt="Aesir, a Black man with long burgundy locs, holds blue light in his palm beside Kha’Taar, a Black woman in gold and green armor" width="1280" height="720"><i class="play" aria-hidden="true"></i></a></div>
+<p class="now"><span>Aesir and Kha’Taar go down into the city Uwell sealed and never counted. Something there has been waiting. <i>Horror, with strong language.</i></span></p>
+  <p class="center"><a class="plaque lit" href="#watch" data-watch>Watch the film</a><a class="elsewhere" href="/gallery">More films and scenes</a></p>
+</section>
+
 <section class="fall" id="story">
-  <img src="assets/img/scenes/klemnar-falls.webp" alt="A Black woman in a blue cloak carries a sleeping child out of a burning city of crystal towers" width="1920" height="1084">
+  <img src="/assets/img/scenes/klemnar-falls.webp" alt="A Black woman in a blue cloak carries a sleeping child out of a burning city of crystal towers" width="1920" height="1084">
   <div class="title">
     <h2>The world had been quiet for five hundred years</h2>
   </div>
@@ -57,136 +76,165 @@
   </div>
 </section>
 
+<section class="ride">
+  <i class="wheel" aria-hidden="true"></i>
+  <img src="/assets/img/tech/pacer.webp" alt="A war-pacer: an armored hoverbike of dark metal and copper pipe, floating on two glowing blue discs" width="1322" height="575">
+  <div class="words"><p class="tag">War-pacer</p><h2>The swords are old. The engines are not.</h2>
+    <p>Glowing stone lifts this machine off the sand. Its riders carry blades on their backs and light in their rifles, because on Eloquence a bullet is useless and a sword may not be.</p>
+    <p class="acts"><a class="plaque lit" href="/world/arsenal">See pacers and weapons</a><a class="elsewhere" href="/world/arsenal#field">Why nobody fires bullets</a></p></div>
+</section>
+
+<div class="tape" aria-hidden="true"><p><span>Two suns</span><span>Two brothers</span><span>One sealed tomb</span><span>Two suns</span><span>Two brothers</span><span>One sealed tomb</span><span>Two suns</span><span>Two brothers</span><span>One sealed tomb</span><span>Two suns</span><span>Two brothers</span><span>One sealed tomb</span></p></div>
+
 <section class="chart">
   <div class="title"><h2>Where will you go first?</h2></div>
   <div class="orbit">
     <canvas aria-hidden="true"></canvas>
     <nav aria-label="Explore the world">
-      <a href="world.html" data-ring="7"><b>The known world</b><span>One map, two suns, and a south no one has seen</span></a>
-      <a href="characters.html" data-ring="6"><b>Characters</b><span>Two brothers, and everyone who wants them</span></a>
-      <a href="houses.html" data-ring="5"><b>Houses and factions</b><span>Hawk, bear, lion, cobra, dragon</span></a>
+      <a href="/world" data-ring="7"><b>The known world</b><span>One map, two suns, and a south no one has seen</span></a>
+      <a href="/characters" data-ring="6"><b>Characters</b><span>Two brothers, and everyone who wants them</span></a>
+      <a href="/world/houses" data-ring="5"><b>Houses and factions</b><span>Hawk, bear, lion, cobra, dragon</span></a>
     </nav>
     <div class="disc" aria-hidden="true"></div>
     <nav aria-label="Explore the story">
-      <a href="lore.html" data-ring="4"><b>Lore</b><span>The wars, the faiths, and what was struck from the record</span></a>
-      <a href="books.html" data-ring="3"><b>The books</b><span>Genesis of Two Sons, Parasites &amp; Prophecies</span></a>
-      <a href="#scenes" data-ring="2"><b>Scenes</b><span>Klemnar burning, and what was left of it</span></a>
+      <a href="/world/lore" data-ring="4"><b>Lore</b><span>The wars, the faiths, and what was struck from the record</span></a>
+      <a href="/books" data-ring="3"><b>The books</b><span>Genesis of Two Sons, Parasites &amp; Prophecies</span></a>
+      <a href="/gallery" data-ring="2"><b>Gallery</b><span>Films, and scenes of what was lost</span></a>
     </nav>
   </div>
 </section>
 
 <section class="party">
   <div class="title"><h2>Choose who to follow</h2></div>
-  <div class="tabs" role="tablist" aria-label="Characters"><button type="button" role="tab" id="tab-aesir" aria-controls="who-aesir"><img src="assets/img/people/aesir.webp" alt=""><span>Aesir</span></button><button type="button" role="tab" id="tab-raijeen" aria-controls="who-raijeen"><img src="assets/img/people/raijeen.webp" alt=""><span>Raijeen</span></button><button type="button" role="tab" id="tab-naska" aria-controls="who-naska"><img src="assets/img/people/naska.webp" alt=""><span>Naska</span></button><button type="button" role="tab" id="tab-askan" aria-controls="who-askan"><img src="assets/img/people/askan.webp" alt=""><span>Askan</span></button><button type="button" role="tab" id="tab-madalene" aria-controls="who-madalene"><img src="assets/img/people/madalene.webp" alt=""><span>Madalene</span></button><button type="button" role="tab" id="tab-khataar" aria-controls="who-khataar"><img src="assets/img/people/khataar.webp" alt=""><span>Kha’Taar</span></button></div>
-<article class="who" role="tabpanel" id="who-aesir" aria-labelledby="tab-aesir">
-  <img class="figure" src="assets/img/people/aesir.webp" alt="Aesir Dakshad, a Black man with long dark red locs, pale grey eyes and a scar over one brow, drawn in a dark anime style">
+  <div class="tabs" role="tablist" aria-label="Characters"><button type="button" role="tab" id="tab-aesir" aria-controls="who-aesir" style="--light:#d8452f"><img class="standing" src="/assets/img/figures/aesir.webp" alt="Aesir Dakshad, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/aesir.webp" alt="Aesir Dakshad, portrait" loading="lazy"><span>Aesir</span></button><button type="button" role="tab" id="tab-raijeen" aria-controls="who-raijeen" style="--light:#9a86ff"><img class="standing" src="/assets/img/figures/raijeen.webp" alt="Raijeen Dakshad, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/raijeen.webp" alt="Raijeen Dakshad, portrait" loading="lazy"><span>Raijeen</span></button><button type="button" role="tab" id="tab-naska" aria-controls="who-naska" style="--light:#b767ea"><img class="standing" src="/assets/img/figures/naska.webp" alt="Naska Sulph, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/naska.webp" alt="Naska Sulph, portrait" loading="lazy"><span>Naska</span></button><button type="button" role="tab" id="tab-askan" aria-controls="who-askan" style="--light:#d39250"><img class="standing" src="/assets/img/figures/askan.webp" alt="Askan Sulph, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/askan.webp" alt="Askan Sulph, portrait" loading="lazy"><span>Askan</span></button><button type="button" role="tab" id="tab-madalene" aria-controls="who-madalene" style="--light:#ef4456"><img class="standing" src="/assets/img/figures/madalene.webp" alt="Madalene Rolt, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/madalene.webp" alt="Madalene Rolt, portrait" loading="lazy"><span>Madalene</span></button><button type="button" role="tab" id="tab-khataar" aria-controls="who-khataar" style="--light:#4fd6b4"><img class="standing" src="/assets/img/figures/khataar.webp" alt="Kha’Taar Aisech, full figure" height="1080" loading="lazy"><img class="face" src="/assets/img/people/khataar.webp" alt="Kha’Taar Aisech, portrait" loading="lazy"><span>Kha’Taar</span></button></div>
+<article class="who" role="tabpanel" id="who-aesir" aria-labelledby="tab-aesir" style="--light:#d8452f">
+  <img class="figure" src="/assets/img/figures/aesir.webp" alt="Aesir Dakshad, a Black man with long dark red locs, pale grey eyes and a scar over one brow, drawn in a dark anime style" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#dakshad"><img src="assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#dakshad"><img src="/assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
     <h3>Aesir Dakshad</h3>
     <p class="line">The elder brother</p>
     <p>Found asleep in a ruin no map held, and raised as the elder son of a Lord General. He was about ten then, and nobody could tell him what came before.</p>
-    <p><a class="go" href="characters.html#aesir">More about Aesir</a></p>
+    <p><a class="go" href="/characters#aesir">More about Aesir</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-raijeen" aria-labelledby="tab-raijeen">
-  <img class="figure" src="assets/img/people/raijeen.webp" alt="Raijeen Dakshad, a young Black man with short blue-black curls, a sharp fade, pale violet eyes and a scar above one brow">
+<article class="who" role="tabpanel" id="who-raijeen" aria-labelledby="tab-raijeen" style="--light:#9a86ff">
+  <img class="figure" src="/assets/img/figures/raijeen.webp" alt="Raijeen Dakshad, a young Black man with short blue-black curls, a sharp fade, pale violet eyes and a scar above one brow" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#dakshad"><img src="assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#dakshad"><img src="/assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
     <h3>Raijeen Dakshad</h3>
     <p class="line">The younger brother</p>
     <p>Three years younger than Aesir and found beside him. Where his brother reaches for the lock, Raijeen reaches for the shelf, and he remembers all of it.</p>
-    <p><a class="go" href="characters.html#raijeen">More about Raijeen</a></p>
+    <p><a class="go" href="/characters#raijeen">More about Raijeen</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-naska" aria-labelledby="tab-naska">
-  <img class="figure" src="assets/img/people/naska.webp" alt="Naska Sulph, a young Black woman with purple-threaded braids, green eyes and a worn leather collar, drawn in a dark anime style">
+<article class="who" role="tabpanel" id="who-naska" aria-labelledby="tab-naska" style="--light:#b767ea">
+  <img class="figure" src="/assets/img/figures/naska.webp" alt="Naska Sulph, a young Black woman with purple-threaded braids, green eyes and a worn leather collar, drawn in a dark anime style" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#sulph"><img src="assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#sulph"><img src="/assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
     <h3>Naska Sulph</h3>
     <p class="line">Archer, and the loud twin</p>
     <p>She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.</p>
-    <p><a class="go" href="characters.html#naska">More about Naska</a></p>
+    <p><a class="go" href="/characters#naska">More about Naska</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-askan" aria-labelledby="tab-askan">
-  <img class="figure" src="assets/img/people/askan.webp" alt="Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat">
+<article class="who" role="tabpanel" id="who-askan" aria-labelledby="tab-askan" style="--light:#d39250">
+  <img class="figure" src="/assets/img/figures/askan.webp" alt="Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#sulph"><img src="assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#sulph"><img src="/assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
     <h3>Askan Sulph</h3>
     <p class="line">The elder twin</p>
     <p>Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.</p>
-    <p><a class="go" href="characters.html#askan">More about Askan</a></p>
+    <p><a class="go" href="/characters#askan">More about Askan</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-madalene" aria-labelledby="tab-madalene">
-  <img class="figure" src="assets/img/people/madalene.webp" alt="Madalene Rolt, a young Black woman with natural curls pinned with gold cuffs, green eyes and a crimson jacket with a gold lion clasp">
+<article class="who" role="tabpanel" id="who-madalene" aria-labelledby="tab-madalene" style="--light:#ef4456">
+  <img class="figure" src="/assets/img/figures/madalene.webp" alt="Madalene Rolt, a young Black woman with natural curls pinned with gold cuffs, green eyes and a crimson jacket with a gold lion clasp" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#rolt"><img src="assets/img/seal-rolt.webp" alt="House Rolt, the lion" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#rolt"><img src="/assets/img/seal-rolt.webp" alt="House Rolt, the lion" width="520" height="520"></a>
     <h3>Madalene Rolt</h3>
     <p class="line">The Emperor’s daughter</p>
     <p>Raised in the palace and taught to handle a blade there. She has the sharpest tongue in Solspire and very little patience for its manners.</p>
-    <p><a class="go" href="characters.html#madalene">More about Madalene</a></p>
+    <p><a class="go" href="/characters#madalene">More about Madalene</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-khataar" aria-labelledby="tab-khataar">
-  <img class="figure" src="assets/img/people/khataar.webp" alt="Kha’Taar Aisech, a dark-skinned Black woman with long straight dark hair, amber eyes and a gold collar over green silk">
+<article class="who" role="tabpanel" id="who-khataar" aria-labelledby="tab-khataar" style="--light:#4fd6b4">
+  <img class="figure" src="/assets/img/figures/khataar.webp" alt="Kha’Taar Aisech, a dark-skinned Black woman with long straight dark hair, amber eyes and a gold collar over green silk" height="1080" loading="lazy">
   <div class="framed">
-    <a class="seal" href="houses.html#aisech"><img src="assets/img/seal-aisech.webp" alt="House Aisech, the cobra" width="520" height="520"></a>
+    <a class="seal" href="/world/houses#aisech"><img src="/assets/img/seal-aisech.webp" alt="House Aisech, the cobra" width="520" height="520"></a>
     <h3>Kha’Taar Aisech</h3>
     <p class="line">Daughter of Uwell</p>
     <p>Nidus’s only child, and the one she sends when a matter can’t go wrong. Kha’Taar grew up under miles of rock, in cities that count every breath of air.</p>
-    <p><a class="go" href="characters.html#khataar">More about Kha’Taar</a></p>
+    <p><a class="go" href="/characters#khataar">More about Kha’Taar</a></p>
   </div>
 </article>
-  <p class="center"><a class="plaque" href="characters.html">See every character</a></p>
+  <p class="center"><a class="plaque" href="/characters">See every character</a></p>
 </section>
 
 <section class="vista">
-  <img src="assets/img/scenes/coast.webp" alt="A rail line curving past waterfalls on forested sea cliffs under a storm" width="1920" height="1086" loading="lazy">
+  <img src="/assets/img/scenes/coast.webp" alt="A rail line curving past waterfalls on forested sea cliffs under a storm" width="1920" height="1086" loading="lazy">
   <div class="framed">
     <h2>The maps endure, and so does memory</h2>
     <p>Utilta teaches its children the names of other countries and nothing past them. Here is what it leaves out: a kingdom that makes monsters, a capital that floats, a nation living under poisoned ground, and a southern storm that has never once broken.</p>
-    <a class="plaque" href="world.html">Open the map</a>
+    <a class="plaque" href="/world">Open the map</a>
   </div>
 </section>
 
+<section class="sky" id="sky">
+  <i class="saer" aria-hidden="true"></i><i class="dain" aria-hidden="true"></i>
+  <img src="/assets/img/tech/eloquence.webp" alt="The planet Eloquence from space, lit gold-green by one sun and dim red by the other, with city lights on its dark side and a great storm in its southern sea" width="1000" height="1000" loading="lazy">
+  <div class="words"><p class="tag">The Luminous System</p><h2>Two suns.<br>One moon.<br>The rest is sealed.</h2>
+    <dl>
+      <div><dt>Saer</dt><dd>The greater sun, and the emblem of the empire’s faith.</dd></div>
+      <div><dt>Dain</dt><dd>Its dim companion. It gets none of the hymns, so the Lower City claims it.</dd></div>
+      <div><dt>The Wakeful</dt><dd>The stars that never set. Soldiers steer by them.</dd></div>
+      <div><dt>The wanderers</dt><dd>The priests count seven lights that cross the fixed stars. Older charts count eight, and put the ground among them.</dd></div>
+    </dl>
+    <p class="sealed-line">Past the eighth ring, one chart-maker wrote a single word: <b>unfinished</b>.</p>
+    <p class="acts"><a class="plaque lit" href="/world/lore">Read the lore</a><a class="elsewhere" href="/world">Open the map</a></p></div>
+</section>
+
 <section class="crests">
-  <img class="behind" src="assets/img/scenes/opening.webp" alt="" width="1280" height="720" loading="lazy">
+  <img class="behind" src="/assets/img/scenes/opening.webp" alt="A moonlit ruined city on Eloquence" width="1280" height="720" loading="lazy">
   <div class="title"><h2>Five seals to know</h2><p>Twelve houses hold twelve votes over an empty throne. These five leave the deepest marks.</p></div>
-  <div class="seals"><a href="houses.html#dakshad"><img src="assets/img/seal-dakshad.webp" alt="" width="520" height="520" loading="lazy"><span>Dakshad</span></a><a href="houses.html#sulph"><img src="assets/img/seal-sulph.webp" alt="" width="520" height="520" loading="lazy"><span>Sulph</span></a><a href="houses.html#rolt"><img src="assets/img/seal-rolt.webp" alt="" width="520" height="520" loading="lazy"><span>Rolt</span></a><a href="houses.html#aisech"><img src="assets/img/seal-aisech.webp" alt="" width="520" height="520" loading="lazy"><span>Aisech</span></a><a href="houses.html#altheron"><img src="assets/img/seal-altheron.webp" alt="" width="520" height="520" loading="lazy"><span>Altheron</span></a></div>
+  <div class="seals"><a href="/world/houses#dakshad"><img src="/assets/img/seal-dakshad.webp" alt="Gold seal of House Dakshad: the hawk" width="520" height="520" loading="lazy"><span>Dakshad</span></a><a href="/world/houses#sulph"><img src="/assets/img/seal-sulph.webp" alt="Gold seal of House Sulph: the bear" width="520" height="520" loading="lazy"><span>Sulph</span></a><a href="/world/houses#rolt"><img src="/assets/img/seal-rolt.webp" alt="Gold seal of House Rolt: the lion" width="520" height="520" loading="lazy"><span>Rolt</span></a><a href="/world/houses#aisech"><img src="/assets/img/seal-aisech.webp" alt="Gold seal of House Aisech: the cobra" width="520" height="520" loading="lazy"><span>Aisech</span></a><a href="/world/houses#altheron"><img src="/assets/img/seal-altheron.webp" alt="Gold seal of House Altheron: the dragon" width="520" height="520" loading="lazy"><span>Altheron</span></a></div>
 </section>
 
 <section class="theatre" id="scenes">
   <div class="title"><h2>Scenes from Eloquence</h2></div>
-  
-<div class="player framed"><video controls preload="none" playsinline hidden></video><img src="assets/img/scenes/coast.webp" alt="A rail line curving past waterfalls on forested sea cliffs under a storm" loading="lazy"></div>
-<p class="now" aria-live="polite"><b>The coastal line</b><span></span></p>
-<div class="reels"><section><ul><li><button type="button" data-scene="coast" data-title="The coastal line" data-alt="A rail line curving past waterfalls on forested sea cliffs under a storm"><img src="assets/img/scenes/coast-small.webp" alt="" width="480" height="270" loading="lazy"><span>The coastal line</span></button></li><li><button type="button" data-scene="klemnar-falls" data-title="Klemnar burning" data-alt="A Black woman in a blue cloak carries a sleeping child out of a burning city of crystal towers"><img src="assets/img/scenes/klemnar-falls-small.webp" alt="" width="480" height="270" loading="lazy"><span>Klemnar burning</span></button></li><li><button type="button" data-scene="klemnar-after" data-title="What was left of Klemnar" data-alt="A Black woman with pointed ears and braided hair rests a root-veined hand on a carved stone face, before a drowned city in moonlight"><img src="assets/img/scenes/klemnar-after-small.webp" alt="" width="480" height="270" loading="lazy"><span>What was left of Klemnar</span></button></li><li><button type="button" data-scene="lesson" data-title="Aelayla’s library" data-alt="Aelayla, a Black woman with long braids, reads an old picture book by candlelight with a young Black boy"><img src="assets/img/scenes/lesson-small.webp" alt="" width="480" height="270" loading="lazy"><span>Aelayla’s library</span></button></li><li><button type="button" data-scene="roads" data-title="Every road not taken" data-alt="Golden threads of light branching across a city, half of it alive and half in ruins"><img src="assets/img/scenes/roads-small.webp" alt="" width="480" height="270" loading="lazy"><span>Every road not taken</span></button></li><li><button type="button" data-scene="wren" data-title="The Wren" data-alt="A four-masted airship over a cold grey sea"><img src="assets/img/scenes/wren-small.webp" alt="" width="480" height="270" loading="lazy"><span>The Wren</span></button></li></ul></section></div>
+  <ul class="strip"><li><a href="/gallery#film-thought"><img src="/assets/img/scenes/thought.webp" alt="Raijeen, Madalene and Aesir, all Black, sit at a table on the deck of an airship, looking down at a knife" width="1280" height="720" loading="lazy"><span>Where Thought Becomes Reality</span></a></li><li><a href="/gallery#scene-coast"><img src="/assets/img/scenes/coast.webp" alt="A rail line curving past waterfalls on forested sea cliffs under a storm" width="1280" height="720" loading="lazy"><span>The coastal line</span></a></li><li><a href="/gallery#scene-klemnar-falls"><img src="/assets/img/scenes/klemnar-falls.webp" alt="A Black woman in a blue cloak carries a sleeping child out of a burning city of crystal towers" width="1280" height="720" loading="lazy"><span>Klemnar burning</span></a></li><li><a href="/gallery#scene-klemnar-after"><img src="/assets/img/scenes/klemnar-after.webp" alt="A Black woman with pointed ears and braided hair rests a root-veined hand on a carved stone face, before a drowned city in moonlight" width="1280" height="720" loading="lazy"><span>What was left of Klemnar</span></a></li></ul>
+  <p class="center"><a class="plaque" href="/gallery">Open the gallery</a></p>
 </section>
 
 <section class="asks">
   <div class="title"><h2>What a stranger should know</h2></div>
-  <div class="answers"><details><summary>What kind of story is it?</summary><div><p>Shadows of Ascension is a dark fantasy book series with old technology in its bones. Swords and houses share the page with airships, buried cities and gifts of the mind.</p><p><a href="books.html">See the books</a></p></div></details><details><summary>Are the characters Black?</summary><div><p>Yes. The heroes, the rulers and the people they fear are Black, women and men alike. Aesir and Raijeen lead the story, and Naska, Madalene and Kha’Taar carry their own share of it.</p><p><a href="characters.html">Meet the characters</a></p></div></details><details><summary>Is it an anime?</summary><div><p>No, it is a series of illustrated books. The art borrows from anime and is painted darker and closer to life, so if you love Black anime and want something to read, you are in the right place.</p><p><a href="books.html">See the books</a></p></div></details><details><summary>What is Eloquence?</summary><div><p>The world of the saga, within the Luminous System. It is lit by two suns and one moon. Saer is the greater sun, and Dain, its dim companion, gets none of the hymns.</p><p><a href="world.html">Open the map</a></p></div></details><details><summary>Who are the Eliants?</summary><div><p>A people born with psionic gifts, feared and persecuted since the Eliant Wars five centuries ago, and still distrusted wherever they live. Their homeland, Profront, is a poisoned waste.</p><p><a href="lore.html">Read the history</a></p></div></details><details><summary>Why are Utilta’s gates closed?</summary><div><p>The Black Queen made war on Uwell 250 years ago, and the city of Khalderis died of it. Utilta struck her name from the record, kept only the color, and closed its gates.</p><p><a href="lore.html">Read the history</a></p></div></details><details><summary>What is Orma?</summary><div><p>A glowing mineral that powers lamps, engines and weapons, and is drunk by the desperate as a drug. Red Orma, far rarer, is feared and forbidden everywhere.</p><p><a href="lore.html#glossary">Open the glossary</a></p></div></details><details><summary>Who holds the power in Utilta?</summary><div><p>Under the Founders’ Compact, twelve houses hold twelve votes over an empty throne. For now House Rolt sits on it. The city’s underworld answers to the Three Kings instead.</p><p><a href="houses.html">See the houses</a></p></div></details><details><summary>Which book comes first?</summary><div><p>Genesis of Two Sons is Book One. Parasites &amp; Prophecies is Book Two, and its back cover gives away the end of the first, so we keep it folded shut.</p><p><a href="books.html">See the books</a></p></div></details></div>
+  <div class="answers"><details><summary>What kind of story is it?</summary><div><p>Shadows of Ascension is a dark fantasy book series with old technology in its bones. Swords and houses share the page with airships, buried cities and gifts of the mind.</p><p><a href="/books">See the books</a></p></div></details><details><summary>Are the characters Black?</summary><div><p>Yes. The heroes, the rulers and the people they fear are Black, women and men alike. Aesir and Raijeen lead the story, and Naska, Madalene and Kha’Taar carry their own share of it.</p><p><a href="/characters">Meet the characters</a></p></div></details><details><summary>Is it an anime?</summary><div><p>No, it is a series of illustrated books. The art borrows from anime and is painted darker and closer to life, so if you love Black anime and want something to read, you are in the right place.</p><p><a href="/books">See the books</a></p></div></details><details><summary>What is Eloquence?</summary><div><p>The world of the saga, within the Luminous System. It is lit by two suns and one moon. Saer is the greater sun, and Dain, its dim companion, gets none of the hymns.</p><p><a href="/world">Open the map</a></p></div></details><details><summary>Swords and lasers in the same story?</summary><div><p>Yes, and for a reason. Fields of force stop metal in the air, so bullets are useless on Eloquence. Lasers and plasma get through. So does a blade or an arrow touched by a gifted hand.</p><p><a href="/world/arsenal">See the arsenal</a></p></div></details><details><summary>Who are the Eliants?</summary><div><p>A people born with psionic gifts, feared and persecuted since the Eliant Wars five centuries ago, and still distrusted wherever they live. Their homeland, Profront, is a poisoned waste.</p><p><a href="/world/lore">Read the history</a></p></div></details><details><summary>Why are Utilta’s gates closed?</summary><div><p>The Black Queen made war on Uwell 250 years ago, and the city of Khalderis died of it. Utilta struck her name from the record, kept only the color, and closed its gates.</p><p><a href="/world/lore">Read the history</a></p></div></details><details><summary>What is Orma?</summary><div><p>A glowing mineral that powers lamps, engines and weapons, and is drunk by the desperate as a drug. Red Orma, far rarer, is feared and forbidden everywhere.</p><p><a href="/world/lore#glossary">Open the glossary</a></p></div></details><details><summary>Who holds the power in Utilta?</summary><div><p>Under the Founders’ Compact, twelve houses hold twelve votes over an empty throne. For now House Rolt sits on it. The city’s underworld answers to the Three Kings instead.</p><p><a href="/world/houses">See the houses</a></p></div></details><details><summary>Which book comes first?</summary><div><p>Genesis of Two Sons is Book One. Parasites &amp; Prophecies is Book Two, and its back cover gives away the end of the first, so we keep it folded shut.</p><p><a href="/books">See the books</a></p></div></details></div>
 </section>
 
 <section class="shelf">
-  <img class="behind" src="assets/img/scenes/roads.webp" alt="" width="1920" height="1080" loading="lazy">
-  <a href="books.html"><img src="assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
+  <img class="behind" src="/assets/img/scenes/roads.webp" alt="Golden threads of light branching across a city, half of it alive and half in ruins" width="1920" height="1080" loading="lazy">
+  <a class="tome" href="/books"><img src="/assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
   <div>
     <h2>Power is forgotten science. Every truth has a price.</h2>
     <p>The saga opens with <i>Genesis of Two Sons</i> and continues in <i>Parasites &amp; Prophecies</i>.</p>
-    <a class="plaque" href="books.html">See the books</a>
+    <a class="plaque" href="/books">See the books</a>
   </div>
-  <a href="books.html"><img src="assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
+  <a class="tome" href="/books"><img src="/assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
 </section>
 
 </main>
 <footer>
-  <img src="assets/img/logo.webp" alt="" width="845" height="272" loading="lazy">
-  <nav aria-label="Footer"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="listen.html">Listen</a><a href="books.html">The books</a></nav>
-  <p>Shadows of Ascension, its world and its characters © 2026 Cory Austin. All rights reserved.</p>
-  <p>Four of the house seals are struck from drawings at <a href="https://game-icons.net">game-icons.net</a>, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  
+  <img src="/assets/img/logo-small.webp" alt="Shadows of Ascension logo in gold letters" width="320" height="103" loading="lazy">
+  <nav aria-label="Footer"><a href="/world">The known world</a><a href="/world/lands">Lands and cities</a><a href="/characters">Characters</a><a href="/world/houses">Houses and factions</a><a href="/world/arsenal">Arsenal</a><a href="/world/lore">Lore</a><a href="/gallery">Gallery</a><a href="/books/listen">Listen</a><a href="/books">The books</a></nav>
+  <nav class="fine" aria-label="Legal"><a href="/legal/terms">Terms and conditions</a><a href="/legal/privacy">Privacy policy</a><a href="/legal/disclaimer">Disclaimer</a><a href="/legal/copyright">Copyright</a><button type="button" class="link" data-cookies>Cookie choices</button></nav>
+  <p>© 2026 Cory Austin. All rights reserved. A work of fiction.</p>
+  <p>Designed by Blue Wolf Solutions</p>
+  <p class="credit">Four of the house seals are struck from drawings at <a href="https://game-icons.net">game-icons.net</a>, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
 </footer>
-<script src="assets/site.js"></script>
+<section class="cookies" aria-label="Cookies" hidden>
+  <p><b>Cookies</b> Our films play from Vimeo, which can remember your settings and count views. That’s up to you. <a href="/legal/privacy#cookies">How it works</a></p>
+  <div><button type="button" data-choice="needed">Only what’s needed</button><button type="button" data-choice="all">Accept all</button></div>
+</section>
+<script src="/assets/site.js?v=aceff36d"></script>
 </body>
 </html>

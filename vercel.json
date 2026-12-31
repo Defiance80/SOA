@@ -3,5 +3,90 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "website/site"
+  "outputDirectory": "website/site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/places",
+      "destination": "/world/lands",
+      "permanent": true
+    },
+    {
+      "source": "/houses",
+      "destination": "/world/houses",
+      "permanent": true
+    },
+    {
+      "source": "/arsenal",
+      "destination": "/world/arsenal",
+      "permanent": true
+    },
+    {
+      "source": "/lore",
+      "destination": "/world/lore",
+      "permanent": true
+    },
+    {
+      "source": "/listen",
+      "destination": "/books/listen",
+      "permanent": true
+    },
+    {
+      "source": "/thanks",
+      "destination": "/cart/thanks",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/legal/terms",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/legal/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/legal/disclaimer",
+      "permanent": true
+    },
+    {
+      "source": "/copyright",
+      "destination": "/legal/copyright",
+      "permanent": true
+    },
+    {
+      "source": "/legal",
+      "destination": "/legal/terms",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(img|fonts|audio|film)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*).(css|js)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }

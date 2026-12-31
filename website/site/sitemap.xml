@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://soa-lilac.vercel.app/</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/world.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/places.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/characters.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/houses.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/lore.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/listen.html</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/books.html</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/lands</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/characters</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/houses</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/arsenal</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/lore</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/gallery</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/books/listen</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/books</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/legal/terms</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/legal/privacy</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/legal/disclaimer</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/legal/copyright</loc></url>
 </urlset>
