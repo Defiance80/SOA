@@ -22,11 +22,19 @@ def safe(text):
 
 def scenes():
     found = json.loads((HERE / "content" / "listen.json").read_text(encoding="utf-8"))
+    seen = set()
     for s in found:
+        if s["id"] in seen:
+            raise SystemExit(f'listen.json: two scenes share the id "{s["id"]}". Each scene needs its own.')
+        seen.add(s["id"])
         if not re.fullmatch(r"[a-z0-9-]+", s["id"]) or not re.fullmatch(r"[a-z]+/[a-z0-9-]+", s["picture"]):
             raise SystemExit(f'listen.json: check the id and picture of "{s["title"]}". Use small letters, digits and hyphens.')
         if s["starts"] and len(s["starts"]) != len(s["text"]):
             raise SystemExit(f'listen.json: "{s["title"]}" needs one start time for each paragraph, or none at all.')
+        # Each start must be a plain number, later than the one before it, and inside the recording.
+        if any(type(at) not in (int, float) for at in s["starts"]) or not all(
+                a < b for a, b in zip([-1, *s["starts"]], [*s["starts"], s["seconds"]])) or s["starts"] and s["starts"][0] < 0:
+            raise SystemExit(f'listen.json: the starts of "{s["title"]}" must be numbers that go up and end before the scene does.')
     return [s for s in found if (AUDIO / f'{s["id"]}.mp3').exists()]
 
 

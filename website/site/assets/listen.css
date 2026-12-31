@@ -2,7 +2,8 @@
 .hear-top{padding-top:clamp(22px,2.6vw,38px);margin-bottom:0}
 .hall{border-block:1px solid #d9b25e80}
 .hear{position:relative;isolation:isolate;overflow:clip;outline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,90px);align-items:center;padding:clamp(30px,4vw,60px) max(var(--gutter),calc(50vw - 640px));min-height:min(700px,82svh)}
-.js .hear{display:none}.js .hear.on{display:grid}
+/* listen.js adds "ready" once it runs. Until then every scene shows, so a missing script hides nothing. */
+.hall.ready .hear{display:none}.hall.ready .hear.on{display:grid}
 .hear::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050b0938,#050b09a6 44%,#050b09e8 62%),linear-gradient(#050b09,#050b0900 18%,#050b0900 82%,#050b09)}
 .hear>.behind{object-position:50% 34%}
 .deck{text-align:center;text-shadow:0 1px 10px #000}
@@ -18,7 +19,7 @@
 .playing .dial .pause{display:block}.playing .dial .play{display:none}
 .track{display:grid;grid-template-columns:3.4em 1fr 3.4em;align-items:center;gap:8px;max-width:440px;margin:auto;font-variant-numeric:tabular-nums}
 .track input{width:100%;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}
-.keys{display:flex;justify-content:center;gap:10px}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:440px;margin:auto}
 .keys button{min-height:44px;padding:0 16px;background:#081511cc;color:var(--gold);border:1px solid #d9b25e80;cursor:pointer}
 .keys button:hover{border-color:var(--gold);color:#fff2cc}
 

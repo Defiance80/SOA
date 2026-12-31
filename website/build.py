@@ -56,6 +56,7 @@ SHARE = {
     "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
+    "listen": "A gold play dial beside Naska, a Black woman with long braids, and the words Hear the books",
 }
 
 
