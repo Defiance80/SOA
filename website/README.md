@@ -37,6 +37,12 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
 A scene needs only the two pictures, and goes in the `"scenes"` list with `"alt"` (a description for people who can't see it) in place of `"text"`.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
 
+## Move to a new domain
+1. Connect the domain in Vercel and wait until it opens the site.
+2. Change `ADDRESS` near the top of `build.py`, run `build.py`, and commit the result.
+
+In that order: until the domain works, every shared link and search listing would point at an empty address.
+
 ## Change the colors
 They are the first lines of `site/assets/site.css`, each with a name.
 

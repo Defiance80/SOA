@@ -21,10 +21,14 @@ CONTENT = HERE / "content"
 PAGES = HERE / "pages"
 SITE = HERE / "site"
 
+# The site's own address. Search engines and shared links need it written out in full.
+# Change it here when the site moves to a new domain, then run this file again.
+ADDRESS = "https://soa-lilac.vercel.app"
+
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
     ("index", "", "Shadows of Ascension | A dark fantasy book series by Cory Austin",
-     "Two brothers found asleep in a sealed tomb, and an empire built on a lie. Enter Eloquence, the world of the dark fantasy book series by Cory Austin."),
+     "Two brothers found asleep in a sealed tomb, and an empire built on a lie. Enter Eloquence, the world of the dark fantasy books by Cory Austin."),
     ("world", "The known world", "Map of Eloquence | Shadows of Ascension",
      "Explore the map of a dark fantasy world: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
     ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
@@ -330,12 +334,17 @@ def page_body(name):
     return body
 
 
+def page_address(name):
+    """The full address of one page. The home page is the bare address, with no index.html."""
+    return f"{ADDRESS}/" if name == "index" else f"{ADDRESS}/{name}.html"
+
+
 def full_page(name, title, description, body):
     links = "".join(
         f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
-    parts = {"title": safe(title), "description": safe(description), "links": links, "body": body, "name": name}
+    parts = {"title": safe(title), "description": safe(description), "address": ADDRESS, "url": page_address(name), "links": links, "body": body, "name": name}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -347,3 +356,7 @@ if __name__ == "__main__":
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")
+    # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
+    rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name in finished)
+    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}/sitemap.xml\n", encoding="utf-8")
