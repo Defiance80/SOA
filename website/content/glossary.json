@@ -29,7 +29,7 @@
     "entries": [
       {
         "term": "Ari-Sapeia",
-        "text": "The far south of the world, shut behind a storm that never breaks. Everyone knows the name. No one has been."
+        "text": "The far south of the world, shut behind a storm that never breaks. Its old name is the Cradle of the Indextos. Everyone knows the name. No one has been."
       },
       {
         "term": "Cities of Uwell",
@@ -154,11 +154,39 @@
       },
       {
         "term": "Veils of Lumina",
-        "text": "An ancient order of Uwell sworn to guard the living cities from what crosses through tears in the veil."
+        "text": "An ancient order of Uwell, its warriors all women, sworn to guard the living cities from what crosses through tears in the veil."
       },
       {
         "term": "Volshe",
         "text": "The Eliants’ own creed, older than the empire’s faith and counted a heresy by it. It teaches that a gift of the mind is a debt owed outward."
+      },
+      {
+        "term": "Utiltans",
+        "text": "The most numerous people on Eloquence, and the ones who write most of its history. They are born without the gift, and many of them pay to have something like it put under their skin."
+      },
+      {
+        "term": "Polkism",
+        "text": "The empire’s faith, half science and half spirit, founded on the word of Polk. It has a hymn for the greater sun and an opinion on everyone else’s beliefs."
+      },
+      {
+        "term": "Sword Priests of the Volshe",
+        "text": "An old and honored order inside the Eliants’ creed. They teach the blade as a form of prayer. Most of the world believes they died with Klemnar."
+      },
+      {
+        "term": "Beastmen of Volkhorra",
+        "text": "They were men once. Volkhorra’s alchemists changed that. The south sees the horns and calls them monsters, which is easier than asking who they were."
+      },
+      {
+        "term": "Leviathans",
+        "text": "Sea serpents the length of a harbor mole. They breed in the straits around Ankt, and almost no ship has come back from there."
+      },
+      {
+        "term": "Orgonusapes",
+        "text": "Silver-backed apes of the southern forest. The small ones stand twenty feet at the shoulder."
+      },
+      {
+        "term": "War of the Black Queen",
+        "text": "Also called the Renegade Wars. Queen Nazir of Utilta turned on Uwell, and Khalderis died of it. Utilta has kept its gates shut ever since."
       }
     ]
   },
@@ -195,11 +223,15 @@
       },
       {
         "term": "Solward, the",
-        "text": "The Emperor’s own knights, marked by a small sunburst at the shoulder."
+        "text": "The Solward Vanguard, the Emperor’s own knights: warriors and strategists marked by a small sunburst at the shoulder."
       },
       {
         "term": "Three Kings, the",
         "text": "The three who rule Utilta’s underworld between them: one holds the streets, one holds appetite, and one holds everybody’s secrets."
+      },
+      {
+        "term": "House Vasari",
+        "text": "An old and learned Eliant house, giving the world scholars while half of Utilta was still sounding out its letters. Lady Aelayla was born to it."
       }
     ]
   },
@@ -224,7 +256,7 @@
       },
       {
         "term": "Pacer",
-        "text": "A hovering vehicle. Soldiers ride war-pacers. Damascus harnesses a beast to a cargo pacer to spare the fuel."
+        "text": "A hovering vehicle for one rider or a few. Soldiers ride war-pacers. Damascus harnesses a beast to a cargo pacer to spare the fuel."
       },
       {
         "term": "Whispering Stone",
@@ -233,6 +265,10 @@
       {
         "term": "Zorda",
         "text": "A sealed legacy of ancient knowledge and power, said to open only to three Keys scattered long ago across the world."
+      },
+      {
+        "term": "Field of force",
+        "text": "An unseen wall that stops metal in the air. It is why nobody on Eloquence fires bullets."
       }
     ]
   }
