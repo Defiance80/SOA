@@ -14,8 +14,10 @@ Browsers block a page opened straight from disk from loading some files.
 Vercel watches this repository and publishes the `main` branch by itself. Connect it once:
 
 1. Go to https://vercel.com/new and import this repository.
-2. Set Root Directory to `website/site`, so only the finished website is published.
-3. Set Framework Preset to Other, leave the build command empty and select Deploy.
+2. Select Deploy. There is nothing to fill in.
+
+The file `vercel.json` at the top of the repository tells Vercel to publish only `website/site`, with no build step.
+Don't delete it: without it, Vercel publishes every file in the repository.
 
 After that, every change merged into `main` updates the live site.
 Run `build.py` before you commit, because Vercel publishes `site/` exactly as it is saved here.
