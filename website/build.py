@@ -363,6 +363,7 @@ if __name__ == "__main__":
     for post in blog.posts:
         page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
         finished[post["id"]] = blog.dress(page, ADDRESS, post)
+    blog.clear_old(SITE)
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")

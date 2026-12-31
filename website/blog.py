@@ -2,6 +2,7 @@
 
 TO ADD A POST
 1. Write the words in pages/posts/my-post.html, using plain HTML: h2, h3, p, ul.
+   Start with the short answer inside <div class="bluf"> ... </div>, then the first h2.
 2. Put the top picture in site/assets/img/blog/ twice: my-picture.webp (1700 wide)
    and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
 3. Add the post to content/posts.json. Its "id" becomes the page's address.
@@ -33,9 +34,29 @@ def check(taken):
                 raise SystemExit(f'posts.json: "{post[key]}" cannot be used as the {key}. Use small letters, digits and hyphens.')
         if not re.fullmatch(r"\d+% \d+%", post["position"]):
             raise SystemExit(f'posts.json: the position of "{post["id"]}" should look like 50% 30%.')
+        try:
+            date.fromisoformat(post["date"])
+        except ValueError:
+            raise SystemExit(f'posts.json: the date of "{post["id"]}" should look like 2026-12-31.')
+        words = HERE / "pages" / "posts" / f'{post["id"]}.html'
+        pictures = HERE / "site" / "assets" / "img" / "blog"
+        for file in (words, pictures / f'{post["image"]}.webp', pictures / f'{post["image"]}-share.jpg'):
+            if not file.exists():
+                raise SystemExit(f'The post "{post["id"]}" needs the file {file.relative_to(HERE)}, which is not there.')
+        if not re.match(r'\s*<div class="bluf">.*?</div>\s*<h2>', words.read_text(encoding="utf-8"), re.S):
+            raise SystemExit(f'{words.relative_to(HERE)} should start with the short answer in <div class="bluf"> ... </div>, then an h2.')
         if post["id"] in taken:
             raise SystemExit(f'posts.json: there is already a page called "{post["id"]}".')
         taken = taken | {post["id"]}
+
+
+def clear_old(site):
+    """Remove the finished page of any post that has been renamed or taken out of posts.json."""
+    current = {post["id"] for post in posts}
+    for file in site.glob("*.html"):
+        if file.stem not in current and '<article class="post">' in file.read_text(encoding="utf-8"):
+            file.unlink()
+            print("removed", f"site/{file.name}")
 
 
 def day(post):
@@ -87,6 +108,7 @@ def dress(page, address, post=None):
     page = swap(page, sheet, sheet + '\n<link rel="stylesheet" href="assets/blog.css">')
     if not post:
         return page
+    page = swap(page, '<a href="blog.html">', '<a href="blog.html" aria-current="true">')   # a post belongs to the Blog part of the menu
     picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
     page = swap(page, f"{address}/assets/img/share.jpg", picture)
     page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
