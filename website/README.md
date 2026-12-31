@@ -1,7 +1,7 @@
 # Shadows of Ascension website
 
-- `content/` holds the words. Change a character, house, place or glossary entry here.
-- `pages/` holds the layout of each page.
+- `content/` holds the characters, houses, factions, places and glossary.
+- `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
 

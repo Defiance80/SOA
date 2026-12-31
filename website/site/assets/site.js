@@ -111,20 +111,19 @@ if ($('.map')) {
     }
     return true;
   };
-  $$('.spot').forEach(s => s.addEventListener('click', () => {
-    if (moved > 8) return;
-    const id = s.dataset.place; choose(id, true);
+  const show = id => {                              // bring the words about a place into view
     const list = $('.gazetteer'), item = document.getElementById(id);
     if (innerWidth > 900) list.scrollTo({ top: item.offsetTop - list.offsetTop - 12, behavior: calm ? 'auto' : 'smooth' });
     else item.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-  }));
+  };
+  const pick = id => { choose(id, true); history.replaceState(null, '', '#' + id); show(id); };
+  $$('.spot').forEach(s => s.addEventListener('click', () => { if (moved <= 8) pick(s.dataset.place); }));
   $$('.place h2 a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const id = a.getAttribute('href').slice(1); choose(id, true); history.replaceState(null, '', '#' + id);
-    if (innerWidth <= 900) map.scrollIntoView({ block: 'center' });
+    e.preventDefault(); pick(a.getAttribute('href').slice(1));
   }));
-  const start = () => { home(); if (!choose(location.hash.slice(1), true)) choose('utilta', false); };
-  start(); addEventListener('hashchange', () => choose(location.hash.slice(1), true));
+  const linked = () => { const id = location.hash.slice(1), found = choose(id, true); if (found) show(id); return found; };
+  const start = () => { home(); if (!linked()) choose('utilta', false); };
+  start(); addEventListener('hashchange', linked);
   let wide = map.clientWidth;
   new ResizeObserver(() => { if (!wide && map.clientWidth) start(); else draw(); wide = map.clientWidth; }).observe(map);
 }
@@ -148,8 +147,9 @@ if ($('#find')) {
    still picture is shown in its place. */
 if ($('.title-screen')) (async () => {
   const screen = $('.title-screen'), canvas = $('canvas', screen), disc = $('.disc', screen);
-  const still = () => { canvas.remove(); disc.classList.add('still'); };
-  const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  let lost = false;
+  const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
+  const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   let relief, stone, gl;
   try {
     gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) throw 0;
@@ -157,7 +157,7 @@ if ($('.title-screen')) (async () => {
   } catch { return still(); }
 
   const vertex = `#version 300 es
-  in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+  layout(location = 0) in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
   const fragment = `#version 300 es
   precision highp float;
   uniform sampler2D relief, stone; uniform vec2 size, centre, light; uniform float radius, turn[10], lit; out vec4 o;
@@ -204,7 +204,7 @@ if ($('.title-screen')) (async () => {
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const u = n => gl.getUniformLocation(prog, n);
   [relief, stone].forEach((img, i) => {
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -224,7 +224,9 @@ if ($('.title-screen')) (async () => {
     R = d.width / 2 * q * .985; C = [(d.left - s.left + d.width / 2) * q, (d.top - s.top + d.height / 2) * q];
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
+  canvas.addEventListener('webglcontextlost', still);   // the graphics chip gave up: show the still picture
   const paint = () => {
+    if (lost) return;
     gl.uniform2f(at.size, canvas.width, canvas.height); gl.uniform2f(at.centre, ...C); gl.uniform1f(at.radius, R);
     gl.uniform2f(at.light, ...light); gl.uniform1fv(at.turn, turn); gl.uniform1f(at.lit, lit);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -246,13 +248,13 @@ if ($('.title-screen')) (async () => {
   if (calm) return;
   let last = performance.now(), going = false;
   const frame = now => {
-    going = seen && !document.hidden; if (!going) return;
+    going = seen && !lost && !document.hidden; if (!going) return;
     const t = Math.min(.05, (now - last) / 1000); last = now;
     for (let i = 0; i < 10; i++) { goal[i] += speed[i] * t; turn[i] += (goal[i] - turn[i]) * Math.min(1, t * 3.5); }
     for (const i of [0, 1]) light[i] += (aim[i] - light[i]) * Math.min(1, t * 4);
     paint(); requestAnimationFrame(frame);
   };
-  const wake = () => { if (!going && seen && !document.hidden) { going = true; last = performance.now(); requestAnimationFrame(frame); } };
+  const wake = () => { if (!going && seen && !lost && !document.hidden) { going = true; last = performance.now(); requestAnimationFrame(frame); } };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(screen);
   document.addEventListener('visibilitychange', wake); wake();
 })();

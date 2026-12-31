@@ -13,6 +13,7 @@ It uses only what comes with Python, so there is nothing to install.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -56,6 +57,33 @@ houses = load("houses")
 places = load("places")
 glossary = load("glossary")
 factions = load("factions")
+
+
+def check_content():
+    """Stop with a plain message if a content file has a slip in it.
+
+    Text always goes through safe(), but an id, a picture name or a map position
+    is written straight into the HTML. So those must be exactly what we expect:
+    ids and picture names in small letters, digits and hyphens, positions as numbers.
+    """
+    for group in (characters, houses, places):
+        for item in group:
+            for key in ("id", "image"):
+                value = item.get(key, "")
+                if not re.fullmatch(r"[a-z0-9-]+", value) and not (key == "image" and value == ""):
+                    raise SystemExit(f'"{value}" cannot be used as the {key} of {item["name"]}: use small letters, digits and hyphens.')
+    for place in places:
+        for key in "xywh":
+            if type(place[key]) not in (int, float):
+                raise SystemExit(f'The "{key}" of {place["name"]} must be a number without quotes.')
+    terms = {entry["term"] for part in glossary for entry in part["entries"]}
+    for group in factions:
+        for name in group["items"]:
+            if name not in terms:
+                raise SystemExit(f'factions.json lists "{name}", but glossary.json has no entry with exactly that name.')
+
+
+check_content()
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -178,6 +206,8 @@ def full_page(name, title, description, body):
 
 
 if __name__ == "__main__":
-    for name, label, title, description in MENU:
-        (SITE / f"{name}.html").write_text(full_page(name, title, description, page_body(name)), encoding="utf-8")
+    # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU}
+    for name, page in finished.items():
+        (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")
