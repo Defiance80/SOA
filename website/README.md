@@ -92,3 +92,10 @@ They are the first lines of `site/assets/site.css`, each with a name.
 ## Credits
 Four house seals are based on drawings from game-icons.net (CC BY 3.0). The credit in the footer has to stay.
 Fonts: IM Fell Double Pica and Alegreya, both under the SIL Open Font License.
+
+## Questions, breadcrumbs, schema and the author page
+
+- **Questions and answers** near the foot of each page live in `content/answers.json`, under the page's short name. Write a link in an answer as `[words](books.html)`. The home page keeps its own, in `content/questions.json`.
+- **Breadcrumbs** (Home / The world / Weapons) and **schema** (a hidden description of the page that search engines and AI assistants read) are made by `build.py` for every page in `MENU`, `MORE` and `LEGAL`. There is nothing to write by hand, so they can't disagree with the page. Google stopped showing question lists in its results in 2026; the questions are here for readers first.
+- **The author page** is `pages/author.html`, at `/author`. It is in `MORE`: linked from the footer, home and books, and left out of the top menu.
+- A film in `content/media.json` needs `uploaded` and `seconds`, which the schema passes on.

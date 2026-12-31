@@ -1,0 +1,59 @@
+{
+  "world": [
+    {"q": "What is the world of Shadows of Ascension called?", "a": "Eloquence. It has two suns, one moon and more ruins than anyone can explain. This map shows the countries its mapmakers dared to draw."},
+    {"q": "Where does the story begin?", "a": "In [Utilta](places.html#utilta), a walled city whose gates have been shut for two and a half centuries. The first trouble comes out of the [Nirarch Mountains](places.html#nirarch)."},
+    {"q": "Why does part of the south look unknown?", "a": "Because it is. [Ari-Sapeia](places.html#ari-sapeia) sits behind a storm that never breaks. Everyone knows the name, and no one has been."}
+  ],
+  "places": [
+    {"q": "Which country should I read about first?", "a": "Start with [Quandrum](#quandrum), where the brothers grow up, then go under the ground to [Uwell](#uwell). Those two old enemies are the heart of the story."},
+    {"q": "Are there really cities under the earth?", "a": "Yes. War drove the people of [Uwell](#uwell) underground, and they built a nation there. Most of the surface believes that nation is dead."},
+    {"q": "Where do the Eliants come from?", "a": "From [Profront](#profront), which once set the standard for the whole world. A hundred years of war left it a poisoned waste, and its people have been far from home ever since."}
+  ],
+  "characters": [
+    {"q": "Who are the main characters of Shadows of Ascension?", "a": "Two brothers, [Aesir](#aesir) and [Raijeen](#raijeen) Dakshad. A general finds them asleep in a ruin no map held, takes them home and raises them as his sons."},
+    {"q": "Are all of these characters Black?", "a": "Yes, every one: the heroes, the rulers, the spies and the strangers. In Eloquence that needs no explaining. It means a character can be brave, petty, brilliant or wrong, and speak for nobody but themselves."},
+    {"q": "Which of the women should I meet first?", "a": "[Naska](#naska). She met the brothers in a school line and already had an opinion. After her, meet [Madalene](#madalene), the Emperor’s daughter, and [Kha’Taar](#khataar), who answers with frost."},
+    {"q": "Who are Remo and Kama?", "a": "Nobody will tell you, and we won’t either. They are two strangers with very good manners, and they walk in during [Book Two](books.html)."}
+  ],
+  "houses": [
+    {"q": "How many houses are there?", "a": "Twelve houses hold twelve votes in Utilta. The five on this page leave the deepest marks on the story, and one of them, House Aisech, rules [Uwell](places.html#uwell) instead."},
+    {"q": "Which house do the brothers belong to?", "a": "[House Dakshad](#dakshad), the house of the hawk. They were not born into it. Mandu Dakshad brought them home and gave them his name."},
+    {"q": "Who sits on the throne?", "a": "For now, Emperor Fenice of [House Rolt](#rolt), the house of the lion. The Founders’ Compact says the throne is meant to be empty, and eleven other houses remember that."}
+  ],
+  "weapons": [
+    {"q": "Why are there swords in a world with lasers?", "a": "Two reasons. Eloquence has limited resources, so nothing that works gets thrown away. And in a gifted hand, a blade can pass through a field that stops every bullet."},
+    {"q": "What can get through a field of force?", "a": "Laser and plasma, because there is no metal in them to stop. So can a blade or an arrow that a gifted person has touched. You can [try each one yourself](#field)."},
+    {"q": "What does each character fight with?", "a": "Aesir has two short swords, Raijeen a longsword, Naska a longbow and Askan a glaive. Madalene’s longsword burns. [See all seven](#own)."}
+  ],
+  "vehicles": [
+    {"q": "What is a pacer?", "a": "The hovering bike of Eloquence, and the quickest way across bad ground. Armies ride armored ones, and in Uwell you can hire one [with seats for a crowd](#pacers)."},
+    {"q": "What is the difference between a pacer and a Terroc?", "a": "Size and purpose. You ride a pacer. You sit inside a [Terroc](#terrocs), which hovers too and carries far more, whether that means soldiers, ore or somebody very rich."},
+    {"q": "What is the largest thing that flies?", "a": "A [Skyship](#skyships). When one passes over a city, the streets go dark for a while."}
+  ],
+  "lore": [
+    {"q": "Is there magic in Shadows of Ascension?", "a": "People call it magic. The older truth is that it is science the world has forgotten, and gifts of the mind the world is afraid of."},
+    {"q": "What were the Eliant Wars?", "a": "A hundred years of war against the Eliants, a people born with gifts of the mind. It ended five centuries ago. The winners wrote the laws, and the history books too."},
+    {"q": "Who was the Black Queen?", "a": "Utilta would rather you didn’t ask. She made war on Uwell 250 years ago, and the city of [Khalderis](places.html#khalderis) died of it. Her name was struck from every record. Only the color was kept."}
+  ],
+  "guide": [
+    {"q": "Will the guide spoil the books for me?", "a": "No. It holds what a traveler in Eloquence could hear on the road. The secrets are still in [the books](books.html), where they belong."},
+    {"q": "I’m brand new. Where should I start?", "a": "Read [the story in one minute](index.html#start) first. Then come back here whenever you meet a name you don’t know."}
+  ],
+  "gallery": [
+    {"q": "Do I need to read the books before I watch?", "a": "No. Each film stands by itself. If one leaves you with questions, [the books](books.html) have been waiting for you."},
+    {"q": "Are the films safe for children?", "a": "Khalderis: The Black Queen is horror and has strong language, so keep it for the grown folks. The [disclaimer](disclaimer.html) says more about what to expect."},
+    {"q": "Is this an anime series?", "a": "No. These are short films made from a series of illustrated books. If you love Black anime, the look will feel like home."}
+  ],
+  "books": [
+    {"q": "What order should I read the books in?", "a": "Genesis of Two Sons first, then Parasites & Prophecies. Book Two picks up six months after a loss at the end of Book One, so the order matters."},
+    {"q": "What kind of books are they?", "a": "Dark fantasy with science fiction in its bones, and both are illustrated. Expect family, politics, horror and old technology that everyone has mistaken for magic."},
+    {"q": "Are they for young readers?", "a": "They are written for older readers. There is violence, horror and strong language in them. The [disclaimer](disclaimer.html) lists what to expect."},
+    {"q": "Who wrote them?", "a": "[Cory Austin](author.html), who began this world when he was eleven years old."}
+  ],
+  "author": [
+    {"q": "Who is Cory Austin?", "a": "The author of the Shadows of Ascension books. Before fiction he was a music artist, a magazine publisher, and a marketing and media developer for record labels and artists."},
+    {"q": "How old was he when he created Eloquence?", "a": "Eleven. He kept working on the story quietly for years as he grew up, and it grew up with him."},
+    {"q": "What made him finish it?", "a": "His older son. Once he learned about the story and saw how gorgeous it was, he inspired his father to finish it."},
+    {"q": "What has he written?", "a": "Two novels so far, [Genesis of Two Sons and Parasites & Prophecies](books.html), and before them two nonfiction books on marketing."}
+  ]
+}

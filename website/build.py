@@ -74,10 +74,15 @@ NEXT = {
     "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("weapons", "See the weapons")),
     "guide": ("Now you know the names. Go and meet them.", ("books", "Start with Book One"), ("characters", "Meet the characters")),
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
+    "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
 }
 
-# These pages are linked from the footer and stay out of the menu at the top.
+# These pages are linked from the footer and from other pages. They stay out of the menu at the top.
+MORE = [
+    ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
+     "Meet Cory Austin, music artist, magazine publisher and author of the Shadows of Ascension books, who began his Black fantasy world at eleven years old."),
+]
 LEGAL = [
     ("terms", "Terms and conditions", "Terms and conditions | Shadows of Ascension",
      "The rules for using the Shadows of Ascension website, home of Cory Austin’s dark fantasy books: sharing, pre-orders, the newsletter and who owns what."),
@@ -127,6 +132,7 @@ factions = load("factions")
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
+answers = load("answers")      # the questions and answers near the foot of each page
 armory = load("weapons")
 start = load("start")          # the story in five short steps, on the home page
 fleet = load("vehicles")
@@ -190,7 +196,10 @@ def check_content():
     for name in PARTY:
         if name not in known:
             raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
-    pages = {f"{page[0]}.html" for page in MENU + LEGAL}
+    pages = {f"{page[0]}.html" for page in MENU + MORE + LEGAL}
+    for name in answers:
+        if f"{name}.html" not in pages:
+            raise SystemExit(f'answers.json has questions for "{name}", which is not a page of this site.')
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
@@ -593,6 +602,23 @@ def onward(name):
             f'<a class="plaque" href="{second[0]}.html">{safe(second[1])}</a></nav></section>')
 
 
+def with_links(text):
+    """answers.json is plain text, and a link in it is written [like this](books.html)."""
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', safe(text))
+
+
+def without_links(text):
+    return re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)
+
+
+def page_answers(name):
+    """The questions people ask about a page. A page that isn't in answers.json gets none."""
+    if name not in answers:
+        return ""
+    rows = "".join(f'<details><summary><h3>{safe(a["q"])}</h3></summary><div><p>{with_links(a["a"])}</p></div></details>' for a in answers[name])
+    return f'<section class="asks" id="questions"><div class="title"><h2>Good questions</h2></div><div class="answers">{rows}</div></section>'
+
+
 # Every {{word}} in a page file is swapped for the HTML made above.
 BLOCKS = {
     "party": party(),
@@ -628,7 +654,7 @@ def page_body(name):
     body = (PAGES / f"{name}.html").read_text(encoding="utf-8")
     for word, block in BLOCKS.items():
         body = body.replace("{{" + word + "}}", block)
-    return body + onward(name)
+    return body + page_answers(name) + onward(name)
 
 
 def path_of(name):
@@ -641,16 +667,81 @@ def page_address(name):
     return ADDRESS + path_of(name)
 
 
-def trail(name):
-    """Tells search engines which page this one sits under, so a result can read "World > Houses"."""
-    parts = path_of(name).strip("/").split("/")
-    parent = next((page for page in MENU if path_of(page[0]) == "/" + parts[0]), None)
-    here = next((page for page in MENU if page[0] == name), None)
-    if len(parts) < 2 or not parent or not here:
+def steps_to(name):
+    """The pages between home and this one, as (label, page). Home itself has none.
+
+    /world/houses gives Home, The world, Houses. The last step is the page you are on.
+    """
+    here = next((page for page in MENU + MORE + LEGAL if page[0] == name), None)
+    if not here or name == "index":
+        return []
+    first = path_of(name).strip("/").split("/")[0]
+    parent = next((page[0] for page in MENU if path_of(page[0]) == "/" + first and page[0] != name), None)
+    steps = [("Home", "index")]
+    if parent:
+        steps.append((TRAIL_NAMES.get(parent, parent.capitalize()), parent))
+    return steps + [(TRAIL_NAMES.get(name, here[1]), name)]
+
+
+# The menu says "Map" to save room. In a trail, the same page reads better as the world it shows.
+TRAIL_NAMES = {"world": "The world"}
+
+
+def crumbs(steps):
+    """Breadcrumbs: the small trail near the top of a page that shows where you are, and the way back up."""
+    if not steps:
         return ""
-    steps = [("Shadows of Ascension", "index"), (parent[1], parent[0]), (here[1], name)]
-    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": label, "item": page_address(page)} for n, (label, page) in enumerate(steps, 1)]}
+    links = "".join(f'<li><a href="{page}.html">{safe(label)}</a></li>' for label, page in steps[:-1])
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}<li aria-current="page">{safe(steps[-1][0])}</li></ol></nav>\n'
+
+
+CORY = {"@type": "Person", "@id": ADDRESS + "/author#cory-austin", "name": "Cory Austin", "url": ADDRESS + "/author"}
+SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
+KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
+                "vehicles": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
+
+
+def book(place, title, picture):
+    return {"@type": "Book", "name": title, "position": place, "genre": "Dark fantasy", "inLanguage": "en", "author": CORY,
+            "image": f"{ADDRESS}/assets/img/{picture}.webp", "url": ADDRESS + "/books", "isPartOf": {"@id": SERIES["@id"]}}
+
+
+def film_facts(film):
+    minutes, seconds = divmod(film["seconds"], 60)
+    return {"@type": "VideoObject", "name": film["title"], "description": film["text"], "thumbnailUrl": f'{ADDRESS}/assets/img/scenes/{film["id"]}.webp',
+            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", "embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}', "creator": CORY}
+
+
+def facts(name, title, description):
+    """Schema: the page described a second time, in a fixed form that search engines and AI assistants read.
+
+    Visitors never see it. It must only ever say what the page itself says.
+    """
+    link = page_address(name)
+    site = {"@type": "WebSite", "@id": ADDRESS + "/#site", "name": "Shadows of Ascension", "url": ADDRESS + "/", "inLanguage": "en", "publisher": CORY}
+    page = {"@type": KIND_OF_PAGE.get(name, "WebPage"), "@id": link, "url": link, "name": title, "description": description,
+            "isPartOf": {"@id": site["@id"]}, "about": SERIES, "author": CORY, "inLanguage": "en"}
+    graph = [site, page]
+    steps = steps_to(name)
+    if steps:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": label, "item": page_address(target)} for n, (label, target) in enumerate(steps, 1)]})
+    asked = [(q["question"], q["answer"]) for q in questions] if name == "index" else [(a["q"], without_links(a["a"])) for a in answers.get(name, [])]
+    if asked:
+        graph.append({"@type": "FAQPage", "@id": link + "#questions", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in asked]})
+    if name == "books":
+        graph.append({**SERIES, "hasPart": [book(1, "Genesis of Two Sons", "book-1"), book(2, "Parasites & Prophecies", "book-2")]})
+    if name == "author":
+        about = {**CORY, "jobTitle": "Author", "description": description, "knowsAbout": ["Dark fantasy", "Marketing", "Music", "Magazine publishing", "Media development"]}
+        page["mainEntity"] = {"@id": CORY["@id"]}
+        graph.append(about)
+    if name in ("index", "gallery"):
+        graph += [film_facts(film) for film in (media["films"][:1] if name == "index" else media["films"]) if film.get("vimeo")]
+    if name == "characters":
+        page["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": c["name"], "url": f'{link}#{c["id"]}'} for n, c in enumerate(characters, 1)]}
+    data = {"@context": "https://schema.org", "@graph": graph}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
 
 
@@ -694,11 +785,12 @@ def full_page(name, title, description, body):
     links = "".join(
         f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
+    foot = lambda pages: "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in pages)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
              "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
-             "legal_links": "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in LEGAL),
-             "trail": trail(name), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
+             "legal_links": foot(LEGAL), "more_links": foot(MORE),
+             "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -706,7 +798,7 @@ def full_page(name, title, description, body):
 
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + LEGAL}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + MORE + LEGAL}
     finished = {name: finish(page) for name, page in finished.items()}
     check_links(finished)
     for name, page in finished.items():
