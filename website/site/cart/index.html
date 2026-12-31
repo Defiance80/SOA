@@ -7,28 +7,35 @@
 <meta name="description" content="Pre-order the Shadows of Ascension books.">
 <meta property="og:title" content="Your cart | Shadows of Ascension">
 <meta property="og:description" content="Pre-order the Shadows of Ascension books.">
+<meta name="author" content="Cory Austin">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Shadows of Ascension">
-<meta property="og:url" content="https://soa-lilac.vercel.app/cart.html">
+<meta property="og:url" content="https://soa-lilac.vercel.app/cart">
 <meta property="og:image" content="https://soa-lilac.vercel.app/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shadows of Ascension, in gold letters over a moonlit ruined city">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://soa-lilac.vercel.app/cart.html">
+<meta name="twitter:title" content="Your cart | Shadows of Ascension">
+<meta name="twitter:description" content="Pre-order the Shadows of Ascension books.">
+<meta name="twitter:image" content="https://soa-lilac.vercel.app/assets/img/share.jpg">
+<meta name="twitter:image:alt" content="Shadows of Ascension, in gold letters over a moonlit ruined city">
+<link rel="canonical" href="https://soa-lilac.vercel.app/cart">
 <meta name="theme-color" content="#050b09">
-<link rel="icon" href="assets/img/seal-dakshad.webp" type="image/webp">
-<link rel="preload" href="assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/shop.css">
+<link rel="icon" href="/assets/img/seal-dakshad.webp" type="image/webp">
+<link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=484d4098">
+<link rel="stylesheet" href="/assets/shop.css?v=b106b936">
 </head>
 <body class="on-cart">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="home" href="index.html"><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></a>
-  <a class="purse" href="cart.html" hidden>Cart</a>
+  <a class="home" href="/"><img src="/assets/img/logo-small.webp" alt="Shadows of Ascension, home page" width="320" height="103"></a>
+  <a class="purse" href="/cart" hidden>Cart</a>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Theme music" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="books.html">The books</a></nav>
+  <nav id="nav" aria-label="Main"><a href="/world">The known world</a><a href="/world/lands">Lands and cities</a><a href="/characters">Characters</a><a href="/world/houses">Houses and factions</a><a href="/world/arsenal">Arsenal</a><a href="/world/lore">Lore</a><a href="/gallery">Gallery</a><a href="/books">The books</a></nav>
 </header>
 <main id="main">
 <section class="till">
@@ -39,12 +46,12 @@
   <form class="basket framed" hidden>
     <ul>
 <li data-book="book-1" data-cents="4999" data-most="10" hidden>
-  <img src="assets/img/book-1.webp" alt="" width="760" height="1147">
+  <img src="/assets/img/book-1.webp" alt="Cover of Genesis of Two Sons" width="760" height="1147">
   <div><h2>Genesis of Two Sons</h2><p>Book One, hardcover</p></div><span class="line-cost"></span>
   <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Genesis of Two Sons">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Genesis of Two Sons">+</button><button class="drop" type="button" aria-label="Remove Genesis of Two Sons">Remove</button></div>
 </li>
 <li data-book="book-2" data-cents="4999" data-most="10" hidden>
-  <img src="assets/img/book-2.webp" alt="" width="760" height="1147">
+  <img src="/assets/img/book-2.webp" alt="Cover of Parasites &amp; Prophecies" width="760" height="1147">
   <div><h2>Parasites &amp; Prophecies</h2><p>Book Two, hardcover</p></div><span class="line-cost"></span>
   <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Parasites &amp; Prophecies">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Parasites &amp; Prophecies">+</button><button class="drop" type="button" aria-label="Remove Parasites &amp; Prophecies">Remove</button></div>
 </li></ul>
@@ -65,12 +72,19 @@
 
 </main>
 <footer>
-  <img src="assets/img/logo.webp" alt="" width="845" height="272" loading="lazy">
-  <nav aria-label="Footer"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="books.html">The books</a></nav>
-  <p>Shadows of Ascension, its world and its characters © 2026 Cory Austin. All rights reserved.</p>
-  <p>Four of the house seals are struck from drawings at <a href="https://game-icons.net">game-icons.net</a>, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  
+  <img src="/assets/img/logo-small.webp" alt="Shadows of Ascension logo in gold letters" width="320" height="103" loading="lazy">
+  <nav aria-label="Footer"><a href="/world">The known world</a><a href="/world/lands">Lands and cities</a><a href="/characters">Characters</a><a href="/world/houses">Houses and factions</a><a href="/world/arsenal">Arsenal</a><a href="/world/lore">Lore</a><a href="/gallery">Gallery</a><a href="/books">The books</a></nav>
+  <nav class="fine" aria-label="Legal"><a href="/legal/terms">Terms and conditions</a><a href="/legal/privacy">Privacy policy</a><a href="/legal/disclaimer">Disclaimer</a><a href="/legal/copyright">Copyright</a><button type="button" class="link" data-cookies>Cookie choices</button></nav>
+  <p>© 2026 Cory Austin. All rights reserved. A work of fiction.</p>
+  <p>Designed by Blue Wolf Solutions</p>
+  <p class="credit">Four of the house seals are struck from drawings at <a href="https://game-icons.net">game-icons.net</a>, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
 </footer>
-<script src="assets/site.js"></script>
-<script src="assets/shop.js"></script>
+<section class="cookies" aria-label="Cookies" hidden>
+  <p><b>Cookies</b> Our films play from Vimeo, which can remember your settings and count views. That’s up to you. <a href="/legal/privacy#cookies">How it works</a></p>
+  <div><button type="button" data-choice="needed">Only what’s needed</button><button type="button" data-choice="all">Accept all</button></div>
+</section>
+<script src="/assets/site.js?v=aceff36d"></script>
+<script src="/assets/shop.js?v=2d4c17c2"></script>
 </body>
 </html>

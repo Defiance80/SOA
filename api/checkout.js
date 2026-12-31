@@ -90,8 +90,8 @@ function order(lines, site) {
     custom_text: { submit: { message: promise } },
     metadata: note,
     payment_intent_data: { description: `Pre-order: ${note.books}`, metadata: note },
-    success_url: `${site}/thanks.html?order={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${site}/cart.html`,
+    success_url: `${site}/cart/thanks?order={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${site}/cart`,
   };
 }
 

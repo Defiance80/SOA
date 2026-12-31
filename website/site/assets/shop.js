@@ -28,7 +28,7 @@
     if (!answer.ok) throw Object.assign(new Error(data.error), { told: true });
     return data;
   };
-  const shop = () => ask('api/checkout').then(d => d.shop, () => 'closed');
+  const shop = () => ask('/api/checkout').then(d => d.shop, () => 'closed');
 
   /* ---------- Books page: the pre-order buttons stay hidden until the shop is open ---------- */
   const offers = all('.offer');
@@ -41,7 +41,7 @@
         cart = read();                                 // another tab may have changed it
         const had = cart[id] || 0;
         cart[id] = Math.min(most, had + 1); keep();
-        said.innerHTML = '<a href="cart.html">See your cart</a>';
+        said.innerHTML = '<a href="/cart">See your cart</a>';
         said.prepend(had === most ? `The most per order is ${most}. ` : cart[id] === 1 ? 'Added. ' : `You have ${cart[id]}. `);
       });
     });
@@ -66,7 +66,7 @@
       one('[data-sum=total]').textContent = money(sum + shipping);
       basket.hidden = state === 'closed' || !sum; notice.hidden = !basket.hidden;
       one('.till .answers').hidden = state === 'closed';
-      notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="books.html">See the books</a>';
+      notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="/books">See the books</a>';
     };
     rows.forEach(row => row.addEventListener('click', e => {
       const b = e.target.closest('button'), id = row.dataset.book; if (!b) return;
@@ -79,7 +79,7 @@
     basket.addEventListener('submit', async e => {
       e.preventDefault(); wrong.textContent = ''; pay.disabled = true; pay.textContent = 'Opening payment…';
       try {
-        const { url } = await ask('api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart }) });
+        const { url } = await ask('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cart }) });
         location.href = url;
       } catch (error) {
         wrong.textContent = error.told ? error.message : 'The payment page did not open. Nothing was charged. Check your connection and try again.';
@@ -103,7 +103,7 @@
     const say = (h, t) => { head.textContent = h; text.textContent = t; };
     if (!id) return say('No order here', 'This page opens after you place a pre-order.');
     try {
-      const { status } = await ask('api/checkout?order=' + encodeURIComponent(id));
+      const { status } = await ask('/api/checkout?order=' + encodeURIComponent(id));
       if (status === 'unpaid') return say('This order isn’t paid yet', 'Your card was not charged. Your cart is still there if you want to try again.');
       cart = {}; keep(); one('.trial').hidden = !id.startsWith('cs_test_');
       say(status === 'paid' ? 'Your order is placed' : 'Your order is in', status === 'paid'

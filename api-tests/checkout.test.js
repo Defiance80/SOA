@@ -54,7 +54,7 @@ test('the price comes from shop.json and the order carries the promise', async (
   assert.equal(f['shipping_address_collection[allowed_countries][0]'], 'US');
   assert.match(f['custom_text[submit][message]'], /ship by February 14, 2027.*shop@example\.com/);
   assert.equal(f['payment_intent_data[metadata][ship_by]'], '2027-02-14');
-  assert.equal(f.success_url, base + '/thanks.html?order={CHECKOUT_SESSION_ID}');
+  assert.equal(f.success_url, base + '/cart/thanks?order={CHECKOUT_SESSION_ID}');
   assert.equal(f['automatic_tax[enabled]'], undefined);
 });
 test('sales tax is asked for only when switched on', async () => {

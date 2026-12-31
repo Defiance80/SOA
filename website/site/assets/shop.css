@@ -1,5 +1,6 @@
 /* The cart, and the pre-order buttons on the books page. Colors come from site.css. */
-.purse{margin-left:auto;font:21px/1.2 Fell,serif;color:var(--gold);padding:12px 0;white-space:nowrap}
+.purse{margin-left:auto;font:800 19px/1.2 Street,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--gold);padding:12px 0;white-space:nowrap}
+@media(max-width:1010px){.purse{font-size:17px;letter-spacing:.02em}}
 @media(min-width:901px){.purse{order:2;margin-left:0}.top:has(.purse:not([hidden])) nav{margin-left:auto}}
 .on-index .purse{text-shadow:0 1px 6px #000}
 
@@ -11,6 +12,8 @@ button.plaque{background:none;cursor:pointer}
 button.plaque:disabled{opacity:.55;cursor:default}
 
 .till{max-width:860px;margin:auto;padding:clamp(40px,6vw,90px) var(--gutter)}
+/* No films play here, so the cookie question can wait. It would cover the total on a phone. */
+.on-cart .cookies,.on-thanks .cookies{display:none}
 .on-thanks .till,.on-cart .till{min-height:60svh}
 .notice{text-align:center;font-size:21px;margin:0 auto 1.5em}
 .trial{border:1px dashed var(--gold);padding:10px 16px;text-align:center;max-width:none;margin:0 0 30px}
@@ -32,5 +35,5 @@ button.plaque:disabled{opacity:.55;cursor:default}
 .basket .wrong{color:#ffc3a3;margin:.6em 0 0}.basket .wrong:empty{display:none}
 .basket .fine{font-size:17px;color:#bccabb;margin:.8em 0 .4em}
 .till .answers h2{font-size:36px;text-align:center}
-@media(max-width:900px){.top{gap:16px}}
+@media(max-width:900px){.purse:not([hidden])~.sound{margin-left:0}}
 @media(max-width:520px){.basket li{grid-template-columns:64px 1fr auto;gap:6px 14px}.basket h2{font-size:23px}}
