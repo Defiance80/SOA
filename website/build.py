@@ -90,8 +90,8 @@ def check_content():
         if names.count(name) > 1:
             raise SystemExit(f'places.json uses the id "{name}" twice. A link can only lead to one of them.')
     for name, shape in outlines.items():
-        if name not in names or not re.fullmatch(r"[MLAZ0-9 ]+", shape):
-            raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape made of M, L, A, Z and numbers.')
+        if name not in {land["id"] for land in places} or not re.fullmatch(r"M\d+ \d+(L\d+ \d+){2,}Z", shape):
+            raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape like M10 10L20 10L20 20Z.')
     if not media["films"] and not media["scenes"]:
         raise SystemExit("media.json needs at least one film or scene for the home page.")
     known = {c["id"] for c in characters}
@@ -260,11 +260,8 @@ def land_index():
 def map_piece(land):
     """A cut of the map around one country, with everything else in shadow."""
     shape = outlines[land["id"]]
-    if "A" in shape:                                # the one round shape: the Sea of Souls
-        left, top, right, bottom = 480, 1470, 896, 1710
-    else:
-        numbers = [int(n) for n in re.findall(r"\d+", shape)]
-        left, right, top, bottom = min(numbers[::2]), max(numbers[::2]), min(numbers[1::2]), max(numbers[1::2])
+    numbers = [int(n) for n in re.findall(r"\d+", shape)]
+    left, right, top, bottom = min(numbers[::2]), max(numbers[::2]), min(numbers[1::2]), max(numbers[1::2])
     left, top, right, bottom = max(0, left - 40), max(0, top - 40), min(1462, right + 40), min(2200, bottom + 40)
     return (f'<a class="piece" href="world.html#{land["id"]}"><svg viewBox="{left} {top} {right - left} {bottom - top}" role="img" aria-label="{safe(land["name"])} on the map">'
             f'<image href="assets/img/map.webp" width="1462" height="2200"/><path class="dusk" d="M0 0H1462V2200H0Z{shape}"/><path class="edge" d="{shape}"/></svg>'

@@ -127,9 +127,10 @@ if ($('.map')) {
 
   /* Lighting a country. "dusk" is one shape that covers the whole map except the lit country. */
   const lands = $$('.lands a'), dusk = $('.dusk'), card = $('.card');
-  let lit = null, before = null, finger = false;
+  let lit = null, before = null, finger = false, tapped = null;   // tapped: the country a finger lit
   const light = (a, dock) => {
-    if (!a) { map.classList.remove('lighting'); lit?.classList.remove('lit'); card.hidden = true; lit = null; return; }
+    tapped = null;
+    if (!a) { $$('.gazetteer .on').forEach(l => l.classList.remove('on')); map.classList.remove('lighting'); lit?.classList.remove('lit'); card.hidden = true; lit = null; return; }
     if (a !== lit) {
       lit?.classList.remove('lit'); lit = a; a.classList.add('lit'); map.classList.add('lighting');
       dusk.setAttribute('d', `M0 0H${W}V${H}H0Z` + $('path', a).getAttribute('d'));
@@ -151,7 +152,7 @@ if ($('.map')) {
     glide(true); k = Math.min(1.1, .8 * map.clientWidth / b.width, .8 * map.clientHeight / b.height);
     x = map.clientWidth / 2 - (b.x + b.width / 2) * k; y = map.clientHeight / 2 - (b.y + b.height / 2) * k; draw();
   };
-  map.addEventListener('pointerdown', e => { before = lit; finger = e.pointerType !== 'mouse'; }, true);
+  map.addEventListener('pointerdown', e => { before = tapped; finger = e.pointerType !== 'mouse'; }, true);
   map.addEventListener('dragstart', e => e.preventDefault());
   map.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || touches.size) return;
@@ -159,11 +160,12 @@ if ($('.map')) {
     light(a); if (a) follow(e);
   });
   map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touches.size) light(null); });
+  addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && moved > 8 && !map.contains(e.target)) light(null); });
   map.addEventListener('click', e => {
     if (e.target.closest('.zoom')) return;
     const a = e.target.closest('.lands a');
     if (moved > 8 && e.detail) { e.preventDefault(); return; }       // that was a drag (a key press has detail 0)
-    if (finger && e.detail && a !== before) { e.preventDefault(); light(a, true); }  // first tap lights, second opens
+    if (finger && e.detail && a !== before) { e.preventDefault(); light(a, true); tapped = a; }  // first tap lights, second opens
     else if (!a) light(null);
   });
   lands.forEach(a => {
@@ -181,7 +183,7 @@ if ($('.map')) {
   const linked = () => { const a = lands.find(n => n.dataset.land === location.hash.slice(1)); if (a) { fly(a); light(a, true); } return a; };
   const start = () => { home(); linked(); };
   start(); addEventListener('hashchange', linked);
-  addEventListener('pageshow', e => { if (e.persisted) light(null); });   // coming back with the Back button
+  addEventListener('pageshow', e => { if (e.persisted && !linked()) light(null); });   // coming back with the Back button
   let wide = map.clientWidth;
   new ResizeObserver(() => { if (!wide && map.clientWidth) start(); else draw(); wide = map.clientWidth; }).observe(map);
 }
