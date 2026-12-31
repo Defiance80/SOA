@@ -10,6 +10,9 @@ TO ADD A POST
    my-picture-small.webp (900 wide, for phones and the list of posts, so pages open fast)
    and my-picture-share.jpg (1200 x 630), which shows when someone shares the link.
 3. Add the post to content/posts.json. Its "id" becomes the address: /blog/my-post.
+   "crumb" is its short name in the trail at the top of the page (Home / Blog / My post).
+   Add "top": true to give a page its own address without /blog, like /black-anime.
+   A section called "Quick answers", with each question as an h3, is also sent to search engines as questions and answers.
 4. Run build.py.
 
 Each post has its own title, description and picture description (the "alt" text),
@@ -24,6 +27,11 @@ from pathlib import Path
 HERE = Path(__file__).parent
 posts = json.loads((HERE / "content" / "posts.json").read_text(encoding="utf-8"))
 posts.sort(key=lambda post: post["date"], reverse=True)   # newest first
+
+
+def path(post):
+    """Where the page lives: /blog/my-post, or /my-post for a page marked "top"."""
+    return post["id"] if post.get("top") else f'blog/{post["id"]}'
 
 
 def safe(text):
@@ -56,12 +64,12 @@ def check(taken):
 
 def clear_old(site):
     """Remove the finished page of any post that has been renamed or taken out of posts.json."""
-    current = {post["id"] for post in posts}
-    for file in site.glob("blog/*/index.html"):
-        if file.parent.name not in current:
+    current = {path(post) for post in posts}
+    for file in (*site.glob("blog/*/index.html"), *site.glob("*/index.html")):
+        if file.parent.relative_to(site).as_posix() not in current and '<article class="post">' in file.read_text(encoding="utf-8"):
             file.unlink()
             file.parent.rmdir()
-            print("removed", f"site/blog/{file.parent.name}")
+            print("removed", file.parent.relative_to(HERE))
 
 
 def day(post):
@@ -82,6 +90,26 @@ def post_list():
     return cards(posts, "h2")
 
 
+def trail(post):
+    """The pages above this one, then the page itself: name and page id."""
+    above = [] if post.get("top") else [("Blog", "blog")]
+    return [("Home", "index"), *above, (post["crumb"], post["id"])]
+
+
+def crumbs(post):
+    *above, (here, _) = trail(post)
+    links = "".join(f'<li><a href="{page}.html">{safe(name)}</a></li>' for name, page in above)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}<li aria-current="page">{safe(here)}</li></ol></nav>'
+
+
+def questions(post):
+    """The questions and answers under "Quick answers", as plain text for search engines."""
+    words = (HERE / "pages" / "posts" / f'{post["id"]}.html').read_text(encoding="utf-8")
+    part = re.search(r"<h2>Quick answers</h2>(.*?)(?=<aside|<h2>|$)", words, re.S)
+    plain = lambda text: re.sub(r"\s+", " ", html.unescape(re.sub(r"<.*?>", "", text))).strip()
+    return [(plain(ask), plain(answer)) for ask, answer in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|$)", part[1], re.S)] if part else []
+
+
 def body(post):
     """The whole middle of a post: picture and title, contents, words, then the other posts."""
     words = (HERE / "pages" / "posts" / f'{post["id"]}.html').read_text(encoding="utf-8")
@@ -92,7 +120,7 @@ def body(post):
     contents = "".join(f'<li><a href="#{name}">{head}</a></li>' for head, name in zip(heads, ids))
     start, rest = words.split("</div>", 1)  # the short answer stays first, then the contents
     others = [p for p in posts if p is not post][:3]
-    return f'''<article class="post">
+    return f'''{crumbs(post)}<article class="post">
 <header class="banner"><img src="assets/img/blog/{post["image"]}.webp" srcset="assets/img/blog/{post["image"]}-small.webp 900w, /assets/img/blog/{post["image"]}.webp 1700w" sizes="(max-width:900px) 60vw, 100vw" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
 <div class="words">
 {start}</div>
@@ -113,19 +141,23 @@ def dress(page, address, post=None, page_address=None):
     page = swap(page, sheet, sheet + '\n<link rel="stylesheet" href="assets/blog.css">')
     if not post:
         return page
-    page = swap(page, '<a href="blog.html">', '<a href="blog.html" aria-current="true">')   # a post belongs to the Blog part of the menu
+    if not post.get("top"):
+        page = swap(page, '<a href="blog.html">', '<a href="blog.html" aria-current="true">')   # a post belongs to the Blog part of the menu
     picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
     page = swap(page, f"{address}/assets/img/share.jpg", picture)
     page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
     page = re.sub(r'(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*', lambda m: m[1] + safe(post["alt"]), page)
     link = page_address(post["id"])
-    facts = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"], "description": post["description"],
+    facts = {"@context": "https://schema.org", "@type": "Article" if post.get("top") else "BlogPosting", "headline": post["title"], "description": post["description"],
              "image": picture, "datePublished": post["date"], "url": link, "mainEntityOfPage": link,
              "author": {"@type": "Person", "name": "Cory Austin"},
              "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
-    # the trail tells search engines the post sits under the blog
-    steps = [("Shadows of Ascension", page_address("index")), ("Blog", page_address("blog")), (post["title"], link)]
-    trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": name, "item": item} for n, (name, item) in enumerate(steps, 1)]}
-    text = json.dumps([facts, trail], ensure_ascii=False).replace("<", "\\u003c")
+    # the trail tells search engines which page this one sits under
+    steps = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": name, "item": page_address(place)} for n, (name, place) in enumerate(trail(post), 1)]}
+    blocks = [facts, steps]
+    if questions(post):
+        blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": ask, "acceptedAnswer": {"@type": "Answer", "text": answer}} for ask, answer in questions(post)]})
+    text = json.dumps(blocks, ensure_ascii=False).replace("<", "\\u003c")
     return swap(page, "</head>", f'<script type="application/ld+json">{text}</script>\n</head>')

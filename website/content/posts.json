@@ -1,6 +1,33 @@
 [
   {
+    "id": "black-anime",
+    "top": true,
+    "crumb": "Black anime",
+    "date": "2026-12-31",
+    "image": "market",
+    "position": "50% 40%",
+    "title": "Black anime: where it came from, why it matters, and the world we’re building",
+    "browser_title": "Black Anime: Its History, Why It Matters, What’s Next",
+    "description": "What is Black anime? A warm look at its history, why seeing ourselves on screen matters, what comes next, and a fantasy world where everyone is Black.",
+    "alt": "Aesir, with long red locs, and Kha’Taar walk into a crowded lantern-lit market in an underground city where everyone is Black",
+    "teaser": "A short history, a little love for the fans who were always here, and a world where nobody has to explain why they’re in it."
+  },
+  {
+    "id": "black-anime-girls",
+    "top": true,
+    "crumb": "Black anime girls",
+    "date": "2026-12-31",
+    "image": "naska-bow",
+    "position": "50% 35%",
+    "title": "Black anime girls: who came first, and five new ones to love",
+    "browser_title": "Black Anime Girls: History, Icons and 5 New Heroines",
+    "description": "Meet the Black anime girls who came first, from Claudia to Carole, then five new heroines: an archer, a scholar, a swordswoman, a frost caller and a ruler.",
+    "alt": "Naska, a Black woman archer in an anime style with one long braid, draws her bow on a rooftop above a burning city",
+    "teaser": "From Claudia on the bridge to Naska on the rooftop: where Black girls in anime have been, and where ours are going."
+  },
+  {
     "id": "black-anime-characters",
+    "crumb": "Black anime characters",
     "date": "2026-12-31",
     "image": "brothers",
     "position": "50% 85%",
@@ -11,18 +38,8 @@
     "teaser": "What happens to a story when nobody has to be “the Black character”? Start with the two brothers from Utilta."
   },
   {
-    "id": "black-anime-girls",
-    "date": "2026-12-31",
-    "image": "naska-bow",
-    "position": "50% 35%",
-    "title": "Black anime girls grown into power: five women of Eloquence",
-    "browser_title": "Black Anime Girls and Women: 5 Heroines of Eloquence",
-    "description": "Meet five Black women drawn in an anime style: an archer with purple-threaded braids, a scholar, an emperor’s daughter, a frost caller and a ruler.",
-    "alt": "Naska, a Black woman archer in an anime style with one long braid, draws her bow on a rooftop above a burning city",
-    "teaser": "An archer, a scholar, an emperor’s daughter, a frost caller, and the woman whose hall goes quiet."
-  },
-  {
     "id": "black-male-anime-characters",
+    "crumb": "Black male anime characters",
     "date": "2026-12-31",
     "image": "aesir-map",
     "position": "50% 80%",
@@ -34,6 +51,7 @@
   },
   {
     "id": "black-anime-characters-with-powers",
+    "crumb": "Characters with powers",
     "date": "2026-12-31",
     "image": "red-orma",
     "position": "50% 45%",

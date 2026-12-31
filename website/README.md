@@ -81,7 +81,7 @@ The legal pages are `pages/terms.html`, `privacy.html`, `disclaimer.html` and `c
 In that order: until the domain works, every shared link and search listing would point at an empty address.
 
 ## Add a blog post
-The steps are at the top of `blog.py`. The words of each post are plain HTML in `pages/posts/`, and its title, search description and picture are in `content/posts.json`. A post lives at `/blog/` followed by its id.
+The steps are at the top of `blog.py`. The words of each post are plain HTML in `pages/posts/`, and its title, search description and picture are in `content/posts.json`. A post lives at `/blog/` followed by its id. The two pages about Black anime work the same way, but are marked `"top": true`, so they live at `/black-anime` and `/black-anime-girls`.
 
 ## What search engines and shared links read
 

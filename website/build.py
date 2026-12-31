@@ -62,7 +62,7 @@ PATHS = {
     "listen": "books/listen", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
-PATHS.update({post["id"]: f'blog/{post["id"]}' for post in blog.posts})
+PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
 
 # The call to action at the end of each page: a line, then two links (page, words on the button).
 NEXT = {
