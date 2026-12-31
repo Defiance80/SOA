@@ -5,8 +5,10 @@
   <url><loc>https://soa-lilac.vercel.app/world/lands</loc></url>
   <url><loc>https://soa-lilac.vercel.app/characters</loc></url>
   <url><loc>https://soa-lilac.vercel.app/world/houses</loc></url>
-  <url><loc>https://soa-lilac.vercel.app/world/arsenal</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/weapons</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/vehicles</loc></url>
   <url><loc>https://soa-lilac.vercel.app/world/lore</loc></url>
+  <url><loc>https://soa-lilac.vercel.app/world/guide</loc></url>
   <url><loc>https://soa-lilac.vercel.app/gallery</loc></url>
   <url><loc>https://soa-lilac.vercel.app/books</loc></url>
   <url><loc>https://soa-lilac.vercel.app/legal/terms</loc></url>

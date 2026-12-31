@@ -1,0 +1,285 @@
+{
+  "shots": [
+    {
+      "id": "bullet",
+      "name": "A bullet",
+      "end": "Stopped",
+      "text": "It is metal, it is fast, and no one is holding it. The field turns it to scrap. That is why you will not see one on Eloquence."
+    },
+    {
+      "id": "steel",
+      "name": "Plain steel",
+      "end": "Stopped",
+      "text": "A field of force stops metal. A sword with nothing in it but an edge stops with the rest."
+    },
+    {
+      "id": "laser",
+      "name": "Laser",
+      "end": "Through",
+      "text": "A thread of red light, thin as wire and perfectly straight. There is no metal in it to stop."
+    },
+    {
+      "id": "plasma",
+      "name": "Plasma",
+      "end": "Through",
+      "text": "Burning blue, thrown from a cell of Orma. The field was built for metal, and this is not metal."
+    },
+    {
+      "id": "arrow",
+      "name": "A gifted arrow",
+      "end": "Through",
+      "text": "Someone held it first. A gifted hand can leave its power in an arrow or a blade, and the field cannot tell where the metal ends and the person begins."
+    }
+  ],
+  "own": [
+    {
+      "id": "own-aesir",
+      "name": "Two matched short swords",
+      "tag": "Aesir",
+      "light": "#d8452f",
+      "image": "own-aesir",
+      "size": [
+        650,
+        648
+      ],
+      "alt": "Two crossed short swords with hawk guards and blue lightning running along the blades",
+      "text": "Accronium, light in the hand and made as a pair. When lightning runs down them, a force field is no help at all.",
+      "who": "aesir"
+    },
+    {
+      "id": "own-raijeen",
+      "name": "The longsword",
+      "tag": "Raijeen",
+      "light": "#9a86ff",
+      "image": "own-raijeen",
+      "size": [
+        1100,
+        249
+      ],
+      "alt": "A straight longsword with a silver guard, a violet grip and violet light along its edge",
+      "text": "One blade, held in reserve by a man who has usually counted the room first. Violet light follows its edge when he stops counting.",
+      "who": "raijeen"
+    },
+    {
+      "id": "own-naska",
+      "name": "The longbow",
+      "tag": "Naska",
+      "light": "#b767ea",
+      "image": "own-naska",
+      "size": [
+        1100,
+        265
+      ],
+      "alt": "A dark wooden longbow bound with purple thread, above an arrow with a glowing violet tip",
+      "text": "She holds each arrow before she looses it, and that is the whole secret. What leaves her string is no longer only wood and iron.",
+      "who": "naska"
+    },
+    {
+      "id": "own-madalene",
+      "name": "The burning longsword",
+      "tag": "Madalene",
+      "light": "#ef4456",
+      "image": "own-madalene",
+      "size": [
+        1100,
+        271
+      ],
+      "alt": "A longsword with a gold lion guard, its blade red-hot and wrapped in fire",
+      "text": "White fire crawls up the steel when she calls it, and plate goes cherry red where she lays it down.",
+      "who": "madalene"
+    },
+    {
+      "id": "own-askan",
+      "name": "The glaive",
+      "tag": "Askan",
+      "light": "#d39250",
+      "image": "own-askan",
+      "size": [
+        1100,
+        79
+      ],
+      "alt": "A long glaive with a curved steel blade and a wooden shaft banded in bronze",
+      "text": "Taller than he is. He uses it the way he uses everything, with patience, and with the argument already won.",
+      "who": "askan"
+    },
+    {
+      "id": "own-khataar",
+      "name": "Frost and daggers",
+      "tag": "Kha’Taar",
+      "light": "#4fd6b4",
+      "image": "own-khataar",
+      "size": [
+        584,
+        678
+      ],
+      "alt": "Two crossed curved daggers with cobra hilts, their blades covered in teal frost",
+      "text": "A bow for distance, and two daggers for everyone who thought distance was the danger. The frost comes from her, not from the steel.",
+      "who": "khataar"
+    },
+    {
+      "id": "own-aelayla",
+      "name": "The copper-shod staff",
+      "tag": "Aelayla",
+      "light": "#6f8df0",
+      "image": "own-aelayla",
+      "size": [
+        1100,
+        88
+      ],
+      "alt": "A tall carved wooden staff banded with copper at both ends",
+      "text": "It passes for a scholar’s walking stick until its heel comes down on the stone.",
+      "who": "aelayla"
+    }
+  ],
+  "blades": [
+    {
+      "id": "laser-sword",
+      "name": "Laser sword",
+      "tag": "Blade of light",
+      "light": "#ff3b30",
+      "image": "laser-sword",
+      "size": [
+        1100,
+        288
+      ],
+      "alt": "A sword with a blade of red light rising from a brass and black iron hilt",
+      "text": "A hilt, a stone, and a line of red light where the steel should be. There is no metal in the blade, so there is nothing for a field to stop."
+    },
+    {
+      "id": "plasma-sword",
+      "name": "Plasma-edged sword",
+      "tag": "Black metal, lit edge",
+      "light": "#3aa0ff",
+      "image": "plasma-sword",
+      "size": [
+        1100,
+        242
+      ],
+      "alt": "A heavy black sword with blue plasma burning along both edges",
+      "text": "A true sword, with weight in it, and an edge that burns. Swing it at plate and the plate gives way first."
+    },
+    {
+      "id": "plasma-staff",
+      "name": "Folding plasma staff",
+      "tag": "Volkhorra",
+      "light": "#dfeaff",
+      "image": "plasma-staff",
+      "size": [
+        1100,
+        105
+      ],
+      "alt": "A black folding staff with a curved blade at each end, lit pale blue along the edge",
+      "text": "Short enough to hide under a coat. Then it opens at both ends with a sound like a fan snapping, and there are two white blades where there was a stick."
+    }
+  ],
+  "guns": [
+    {
+      "id": "laser",
+      "name": "Laser rifle",
+      "light": "#ff3b30",
+      "size": [
+        1500,
+        308
+      ],
+      "tag": "Damascus issue",
+      "alt": "A long dark rifle with a red line of light along its barrel, a scope, and a blue crystal set in brass",
+      "text": "A thread of red light reaches out, touches a breastplate, and the rider folds. Then the thread moves to the next. Damascus sends its soldiers out with these.",
+      "image": "laser"
+    },
+    {
+      "id": "plasma",
+      "name": "Plasma rifle",
+      "light": "#3aa0ff",
+      "size": [
+        1500,
+        382
+      ],
+      "tag": "Ship’s locker",
+      "alt": "A heavy brass and iron rifle with a glass cell of raw blue crystal crackling at the breech",
+      "text": "Long and heavy, with a cell glowing blue at the breech. It fires a line of blue that throws an armored man off his feet.",
+      "image": "plasma"
+    },
+    {
+      "id": "palace",
+      "name": "Solspire watch rifle",
+      "light": "#f3c65a",
+      "size": [
+        1500,
+        270
+      ],
+      "tag": "Utilta, palace guard",
+      "alt": "An elegant long rifle with a copper-ribbed barrel, a glowing pale crystal, and a gold sunburst set in its wooden stock",
+      "text": "The barrel is ribbed in copper coil and ticks at the vents as it cools. It can put a needle of light through a breastplate at three hundred paces and leave the corridor smelling of a lightning strike. Most of Utilta will live and die without seeing one fired.",
+      "image": "palace"
+    },
+    {
+      "id": "pistols",
+      "name": "Laser pistols",
+      "light": "#ff3b30",
+      "size": [
+        1500,
+        1180
+      ],
+      "tag": "Carried in pairs",
+      "alt": "Two short laser pistols with leather-wrapped grips, red light in their barrels and blue crystals above the triggers",
+      "text": "Short, quick and kept two to a set. The same red light as the rifle, close enough to see who is holding it.",
+      "image": "pistols"
+    },
+    {
+      "id": "lance",
+      "name": "Plasma lance",
+      "tag": "Held in ranks",
+      "light": "#3aa0ff",
+      "image": "lance",
+      "size": [
+        1100,
+        146
+      ],
+      "alt": "A long iron and brass lance with a forked head around a glowing blue core",
+      "text": "Soldiers brace these behind locked shields and fill a street from wall to wall. One lance is a weapon. A row of them is a closed door."
+    },
+    {
+      "id": "blaster",
+      "name": "Bell-mouthed blaster",
+      "tag": "Close work",
+      "light": "#3aa0ff",
+      "image": "blaster",
+      "size": [
+        1100,
+        441
+      ],
+      "alt": "A short heavy blaster with a wide brass bell for a muzzle and a glass cell of blue crystal",
+      "text": "Short, ugly and wide at the mouth. Nobody carries one to be elegant. They carry it for the moment the door comes down."
+    }
+  ],
+  "stones": [
+    {
+      "id": "orma",
+      "alt": "A cluster of glowing blue Orma crystals",
+      "name": "Orma",
+      "light": "#3aa0ff",
+      "text": "A glowing mineral that runs lamps, engines and weapons. In its natural form it heats homes and powers pacers. Drunk by the desperate, it is a drug."
+    },
+    {
+      "id": "red",
+      "alt": "A cluster of glowing red Orma crystals",
+      "name": "Red Orma",
+      "light": "#ff3b30",
+      "text": "Far rarer than the blue. It is feared, and forbidden everywhere."
+    },
+    {
+      "id": "amber",
+      "alt": "Tall amber crystals with a warm glow",
+      "name": "Amber cores",
+      "light": "#f3a93a",
+      "text": "Set in the great boring engines of Karkadann, where they find raw Orma in the rock and cut it out."
+    },
+    {
+      "id": "speaking",
+      "alt": "Smoked black crystals with a thread of pale light inside",
+      "name": "Speaking stones",
+      "light": "#c9d6f2",
+      "text": "Smoked black crystal with a thread of pale light asleep inside. Speak into one and its twin answers in the same breath, however far away. Nobody knows how they work."
+    }
+  ]
+}

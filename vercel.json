@@ -19,7 +19,12 @@
     },
     {
       "source": "/arsenal",
-      "destination": "/world/arsenal",
+      "destination": "/world/weapons",
+      "permanent": true
+    },
+    {
+      "source": "/world/arsenal",
+      "destination": "/world/weapons",
       "permanent": true
     },
     {

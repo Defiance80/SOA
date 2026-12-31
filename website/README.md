@@ -7,7 +7,7 @@
 
 ## Pacers, weapons, stones and the force field
 
-The Arsenal page is written in `content/arsenal.json`: the five things a visitor can send at the force field ("shots"), the weapons and the stones. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one hangs in the picture of the sky, from 0 (the road) to 100. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
 
 ## The theme music
 
@@ -26,7 +26,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | Address | What is there |
 |---|---|
 | `/` | Home |
-| `/world`, then `/world/lands`, `/world/houses`, `/world/arsenal`, `/world/lore` | The map, and everything about the world under it |
+| `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/lore` | The map, and everything about the world under it |
 | `/characters`, `/gallery`, `/books` | People, films, books |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 

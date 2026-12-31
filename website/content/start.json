@@ -1,0 +1,32 @@
+[
+  {
+    "head": "The world",
+    "text": "Eloquence has two suns, one moon and a very long memory. Its people live with glowing stone, flying ships and buried cities, on top of ruins nobody can explain. What they call magic is science they have forgotten.",
+    "link": "world.html",
+    "label": "Open the map"
+  },
+  {
+    "head": "The wound",
+    "text": "The Eliants are born with gifts of the mind. The world admired them, then envied them, then feared them. A hundred years of war destroyed their homeland, and the law has collared them ever since.",
+    "link": "lore.html",
+    "label": "Read the history"
+  },
+  {
+    "head": "The brothers",
+    "text": "A Lord General opens a tomb that was sealed from the inside. Two boys are asleep in it. He takes them home to Utilta and raises Aesir and Raijeen as his own sons, and nobody can tell them who they were before.",
+    "link": "characters.html#aesir",
+    "label": "Meet Aesir and Raijeen"
+  },
+  {
+    "head": "The danger",
+    "text": "Children are vanishing. Poison is sold as power in the low streets. A quiet man with a forgettable face is collecting pieces of something old, and the brothers are standing between him and the last of it.",
+    "link": "characters.html#veskar",
+    "label": "Meet the quiet man"
+  },
+  {
+    "head": "The question",
+    "text": "Power wakes in both of them, and everyone who sees it wants to own it, cure it or kill it. Who were they, why were they hidden, and what happens when the world finds out?",
+    "link": "books.html",
+    "label": "Start with Book One"
+  }
+]

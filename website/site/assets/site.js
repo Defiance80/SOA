@@ -195,13 +195,20 @@ if ($('.map')) {
 
 /* ---------- Glossary search ---------- */
 if ($('#find')) {
-  const box = $('#find'), entries = $$('.entry');
-  box.addEventListener('input', () => {
+  const box = $('#find'), entries = $$('.entry'), kinds = $$('.kinds button'), words = entries.map(e => e.textContent.toLowerCase());
+  let kind = '';
+  const sift = () => {
     const q = box.value.trim().toLowerCase(); let n = 0;
-    entries.forEach(e => { const hit = e.textContent.toLowerCase().includes(q); e.hidden = !hit; n += hit; });
+    entries.forEach((e, i) => { const hit = words[i].includes(q) && (!kind || e.dataset.kind === kind); e.hidden = !hit; n += hit; });
     $$('.part').forEach(p => p.hidden = !$('.entry:not([hidden])', p));
-    $('#found').textContent = !q ? '' : n === 1 ? '1 entry' : n ? `${n} entries` : 'Nothing by that name. The Chancery may have been here first.';
-  });
+    $$('.letters a').forEach(a => a.classList.toggle('empty', $(a.hash).hidden));
+    $('#found').textContent = !q && !kind ? '' : n === 1 ? '1 entry' : n ? `${n} entries` : 'Nothing by that name. The Chancery may have been here first.';
+  };
+  box.addEventListener('input', sift);
+  kinds.forEach(b => b.addEventListener('click', () => {       // press a kind to see only that, press it again to see all
+    kind = kind === b.dataset.kind ? '' : b.dataset.kind;
+    kinds.forEach(o => o.setAttribute('aria-pressed', o.dataset.kind === kind)); sift();
+  }));
 }
 
 /* ---------- Home: the sealed door ---------- */

@@ -30,21 +30,25 @@ ADDRESS = "https://soa-lilac.vercel.app"
 MENU = [
     ("index", "", "Shadows of Ascension | Dark fantasy books by Cory Austin",
      "Two brothers wake in a sealed tomb, in an empire built on a lie. Enter Eloquence, the Black fantasy world of Cory Austin’s dark fantasy book series."),
-    ("world", "The known world", "Fantasy map of Eloquence | Shadows of Ascension",
+    ("world", "Map", "Fantasy map of Eloquence | Shadows of Ascension",
      "Explore an interactive fantasy map. Light up the kingdoms and empires of Eloquence, from walled Utilta to the buried cities of Uwell and the sealed south."),
-    ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
+    ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
     ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
-     "Meet twelve Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
-    ("houses", "Houses and factions", "Noble houses and factions | Shadows of Ascension",
+     "Meet fourteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+    ("houses", "Houses", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
-    ("arsenal", "Arsenal", "Sci-fi fantasy weapons and pacers | Shadows of Ascension",
-     "Laser rifles, plasma rifles, hovering war-pacers and glowing stone. See the science fiction edge of a dark fantasy world, and why nobody there fires bullets."),
+    ("weapons", "Weapons", "Sci-fi fantasy weapons, laser swords | Shadows of Ascension",
+     "Laser swords, plasma rifles and the blades Black fantasy heroes carry. See the weapons of Eloquence, and why nobody in this dark fantasy world fires bullets."),
+    ("vehicles", "Vehicles", "Sci-fi fantasy airships and hover vehicles | Shadows of Ascension",
+     "Hovering pacers, Terrocs, airships and huge Skyships. See how people travel, trade and go to war in the dark fantasy world of Shadows of Ascension."),
     ("lore", "Lore", "Lore, history and glossary | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("guide", "Guide", "World guide, index and glossary | Shadows of Ascension",
+     "Look up anyone or anything in Shadows of Ascension: a searchable index of the characters, lands, peoples, faiths, wars and machines of this dark fantasy world."),
     ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
-    ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
+    ("books", "Books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
 
@@ -54,7 +58,7 @@ MENU = [
 # or, if you must, add the old one to "redirects" in the vercel.json at the top of the repository.
 PATHS = {
     "index": "",
-    "places": "world/lands", "houses": "world/houses", "arsenal": "world/arsenal", "lore": "world/lore",
+    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "guide": "world/guide",
     "listen": "books/listen", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
@@ -65,8 +69,10 @@ NEXT = {
     "places": ("Every land here has someone who wants it.", ("houses", "See the houses"), ("books", "See the books")),
     "characters": ("Now watch them bleed.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
     "houses": ("Twelve votes. One empty throne.", ("characters", "Choose who to follow"), ("lore", "Read the history")),
-    "arsenal": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
-    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("arsenal", "See the weapons")),
+    "weapons": ("A weapon is only as good as its ride.", ("vehicles", "See the vehicles"), ("characters", "Meet the characters")),
+    "vehicles": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("weapons", "See the weapons")),
+    "guide": ("Now you know the names. Go and meet them.", ("books", "Start with Book One"), ("characters", "Meet the characters")),
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
 }
@@ -91,7 +97,8 @@ SHARE = {
     "characters": "Four Black characters from Shadows of Ascension, Naska, Aesir, Raijeen and Kha’Taar, drawn in a dark anime style",
     "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
-    "arsenal": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Pacers and weapons",
+    "vehicles": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Nothing here needs a road",
+    "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
 }
@@ -120,7 +127,9 @@ factions = load("factions")
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
-arsenal = load("arsenal")
+armory = load("weapons")
+start = load("start")          # the story in five short steps, on the home page
+fleet = load("vehicles")
 
 # The six people offered on the home page, in this order. Any id from characters.json works.
 PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
@@ -134,6 +143,7 @@ BACKDROPS = {
     "places/uwell": "The buried cities of Uwell",
     "scenes/lesson": "Aelayla’s library by candlelight",
     "scenes/wren": "A four-masted airship over a cold grey sea",
+    "scenes/roads": "Golden threads of light branching across a city",
     "scenes/khalderis": "The dead city of Khalderis",
 }
 
@@ -360,7 +370,7 @@ def gallery_row():
 def character_roster():
     items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
-    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (1, 2, 3)]
+    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (3,)]
     return "".join(items)
 
 
@@ -395,7 +405,9 @@ def tidy(term):
 
 
 def cities(land):
-    return ", ".join(town["name"] for town in land["places"])
+    """The names under a country, capital first, without the landmarks."""
+    towns = [town for town in land["places"] if town.get("tag") != "Landmark"]
+    return ", ".join(town["name"] for town in sorted(towns, key=lambda town: town.get("tag") != "Capital"))
 
 
 def map_lands():
@@ -432,10 +444,22 @@ def map_piece(land):
             f'<span>Find it on the map</span></a>')
 
 
+def badge(town):
+    """The small word beside a city's name, such as Capital or Landmark."""
+    return f' <small>{safe(town["tag"])}</small>' if town.get("tag") else ""
+
+
 def land_picture(item, size):
     if not item["image"]:
         return ""
     return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
+
+
+# What a visitor is told about a country, by its "source" in places.json: "book", "map" or "author".
+NOTES = {
+    "map": '<p class="note">The books have not gone here yet. This much is written on the map.</p>',
+    "author": '<p class="note">The books have not gone here yet.</p>',
+}
 
 
 def land_list():
@@ -444,8 +468,8 @@ def land_list():
     for p in places:
         piece = map_piece(p) if p["id"] in outlines else ""
         power = f'<p class="line">{safe(p["power"])}</p>' if p["power"] else ""
-        note = '<p class="note">The books have not gone here yet. This much is written on the map.</p>' if p["source"] == "map" else ""
-        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
+        note = NOTES.get(p["source"], "")
+        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
         out.append(f'''
 <section class="land" id="{p["id"]}">
   <div class="chart">{piece}</div>
@@ -458,12 +482,54 @@ def land_links():
     return "".join(f'<a href="#{p["id"]}">{safe(p["name"])}</a>' for p in places)
 
 
-def glossary_list():
-    out = []
+def story_steps():
+    """Home page: what the whole story is about, in five short steps."""
+    return "".join(f'<li><h3>{safe(s["head"])}</h3><p>{safe(s["text"])}</p><a class="go" href="{s["link"]}">{safe(s["label"])}</a></li>' for s in start)
+
+
+def guide_entries():
+    """Everything the site knows, as (kind, name, one short text, link).
+
+    Nothing is typed twice. The people come from characters.json, the lands from places.json and so on,
+    so a change in any of those files shows up here the next time the site is built.
+    """
+    rows = [("People", c["name"], c["line"] + ". " + c["bio"][0], f'characters.html#{c["id"]}') for c in characters]
+    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses]
+    for land in places:
+        rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + t["text"], f'places.html#{t["id"]}') for t in land["places"]]
+    rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
+    rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
+    # A word that already has its own place on the site is listed once, with the link.
+    taken = {plain(name) for _, name, _, _ in rows}
     for part in glossary:
-        rows = "".join(f'<div class="entry"><dt>{safe(e["term"])}</dt><dd>{safe(e["text"])}</dd></div>' for e in part["entries"])
-        out.append(f'<section class="part"><h3>{safe(part["heading"])}</h3><dl>{rows}</dl></section>')
-    return "".join(out)
+        rows += [(KINDS[part["heading"]], tidy(e["term"]), e["text"], "") for e in part["entries"] if plain(tidy(e["term"])) not in taken]
+    return sorted(rows, key=lambda row: plain(row[1]))
+
+
+# The glossary's headings, in one word each, for the buttons on the guide.
+KINDS = {"The World and Its Sky": "Sky and time", "Lands and Cities": "Places", "Peoples, Faiths and Old Stories": "Peoples and faiths",
+         "The Empire’s Machinery": "Powers that be", "Powers, Metals and Devices": "Stones and devices"}
+
+
+def plain(name):
+    """A name for sorting: small letters, no leading "The" or "House"."""
+    return re.sub(r"^(the|house) ", "", name.lower())
+
+
+def guide():
+    rows, parts = guide_entries(), {}
+    for row in rows:
+        parts.setdefault(plain(row[1])[0].upper(), []).append(row)
+    letters = "".join(f'<a href="#letter-{letter.lower()}">{letter}</a>' for letter in parts)
+    kinds = "".join(f'<button type="button" data-kind="{safe(kind)}" aria-pressed="false">{safe(kind)}</button>' for kind in ["People", "Houses", "Places", *[k for k in KINDS.values() if k != "Places"], "Weapons", "Vehicles"])
+    body = ""
+    for letter, group in parts.items():
+        entries = "".join(
+            f'<div class="entry" data-kind="{safe(kind)}"><dt>{f"""<a href="{link}">{safe(name)}</a>""" if link else safe(name)} <small>{safe(kind)}</small></dt><dd>{safe(text)}</dd></div>' for kind, name, text, link in group)
+        body += f'<section class="part" id="letter-{letter.lower()}"><h2>{letter}</h2><dl>{entries}</dl></section>'
+    return (f'<div class="find"><label for="find">Search {len(rows)} entries</label><input id="find" type="search" placeholder="Orma, Volshe, Naska" autocomplete="off">'
+            f'<div class="kinds" role="group" aria-label="Show only">{kinds}</div><p id="found" role="status"></p><nav class="letters" aria-label="Jump to a letter">{letters}</nav></div><div class="book">{body}</div>')
 
 
 def seal_row():
@@ -472,18 +538,50 @@ def seal_row():
 
 def shots():
     """The five things a visitor can send at the force field. site.js draws what happens."""
-    return "".join(f'<button type="button" data-shot="{s["id"]}" data-end="{s["end"].lower()}"><b>{safe(s["name"])}</b><i>{safe(s["end"])}</i><span>{safe(s["text"])}</span></button>' for s in arsenal["shots"])
+    return "".join(f'<button type="button" data-shot="{s["id"]}" data-end="{s["end"].lower()}"><b>{safe(s["name"])}</b><i>{safe(s["end"])}</i><span>{safe(s["text"])}</span></button>' for s in armory["shots"])
 
 
-def weapons():
+def tech_picture(item):
+    """The cutout of a weapon or a vehicle. Nothing at all until the picture exists."""
+    if not item["image"]:
+        return ""
+    return f'<img src="assets/img/tech/{item["image"]}.webp" alt="{safe(item["alt"])}" width="{item["size"][0]}" height="{item["size"][1]}" loading="lazy">'
+
+
+def rack(items):
+    """Weapons shown large, one to a row."""
     return "".join(
-        f'<article style="--light:{w["light"]}" id="{w["id"]}"><i class="wheel" aria-hidden="true"></i>'
-        f'<img src="assets/img/tech/{w["id"]}.webp" alt="{safe(w["alt"])}" width="{w["size"][0]}" height="{w["size"][1]}" loading="lazy">'
-        f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in arsenal["weapons"])
+        f'<article style="--light:{w["light"]}" id="{w["id"]}"><i class="wheel" aria-hidden="true"></i>{tech_picture(w)}'
+        f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in items)
+
+
+def card(item, more=""):
+    """A weapon or a vehicle shown small, several to a row."""
+    return (f'<li style="--light:{item["light"]}" id="{item["id"]}"><div class="pic"><i class="wheel" aria-hidden="true"></i>{tech_picture(item)}</div>'
+            f'<p class="tag">{safe(item["tag"])}</p><h3>{safe(item["name"])}</h3><p>{safe(item["text"])}</p>{more}</li>')
+
+
+def own_weapons():
+    return "".join(card(w, f'<p><a class="go" href="characters.html#{w["who"]}">Meet {safe(w["tag"])}</a></p>') for w in armory["own"])
+
+
+def fleet_list():
+    """Every family of vehicle, each with its own heading to link to."""
+    return "".join(
+        f'<section class="fleet" id="{f["id"]}"><div class="title"><p class="label">{safe(f["line"])}</p><h2>{safe(f["name"])}</h2><p>{safe(f["text"])}</p></div>'
+        f'<ul class="cards">{"".join(card(v) for v in f["items"])}</ul></section>' for f in fleet)
+
+
+def heights():
+    """The picture of the sky. In vehicles.json "up" says how high each one hangs,
+    from 0 (the road) to 100, "across" how far from the left edge, and "wide" how large it is drawn."""
+    every = sorted((v for f in fleet for v in f["items"]), key=lambda v: -v["up"])
+    return "".join(
+        f'<li style="--up:{v["up"]};--x:{v["across"]};--wide:{v["wide"]}"><a href="#{v["id"]}">{tech_picture(v)}<span>{safe(v["name"])}</span></a></li>' for v in every)
 
 
 def stones():
-    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="{safe(s["alt"])}" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in arsenal["stones"])
+    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="{safe(s["alt"])}" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in armory["stones"])
 
 
 def onward(name):
@@ -513,10 +611,15 @@ BLOCKS = {
     "land_index": land_index(),
     "land_links": land_links(),
     "land_list": land_list(),
-    "glossary_list": glossary_list(),
+    "guide": guide(),
+    "story_steps": story_steps(),
     "seal_row": seal_row(),
     "shots": shots(),
-    "weapons": weapons(),
+    "own_weapons": own_weapons(),
+    "blades": rack(armory["blades"]),
+    "guns": rack(armory["guns"]),
+    "fleet": fleet_list(),
+    "heights": heights(),
     "stones": stones(),
 }
 
