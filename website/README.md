@@ -34,7 +34,7 @@ Run `build.py` before you commit, because Vercel publishes `site/` exactly as it
    `{"id": "my-film", "vimeo": "123456", "title": "The title", "label": "Short film", "alt": "What the picture shows", "text": "One line about it.", "note": ""}`
 
 The first film in the list is the one framed on the home page. All of them are in the gallery.
-`"vimeo"` is the number at the end of the film's address, so https://vimeo.com/123456 becomes `123456`. The two films there now also carry `?h=...`, the code Vimeo puts in its own embed link. Streaming from Vimeo keeps the site light: the film only loads when someone presses Watch, at a size that suits their connection. For a small film of your own, leave `"vimeo"` out and put `my-film.mp4` in `site/assets/film/`.
+`"vimeo"` is the number at the end of the film's address, so https://vimeo.com/123456 becomes `123456`. For an unlisted Vimeo film, also add the code from its address, like `123456?h=ab12cd34`. Streaming from Vimeo keeps the site light: the film only loads when someone presses Watch, at a size that suits their connection. For a small film of your own, leave `"vimeo"` out and put `my-film.mp4` in `site/assets/film/`.
 
 A scene needs only the two pictures, an `"id"`, a `"title"` and an `"alt"` (a description for people who can't see it), in the `"scenes"` list.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
