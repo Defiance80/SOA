@@ -5,6 +5,10 @@
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
 
+## Pacers, weapons, stones and the force field
+
+The Arsenal page is written in `content/arsenal.json`: the five things a visitor can send at the force field ("shots"), the weapons and the stones. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+
 ## See it on your computer
 Run `python -m http.server 8000 -d site`, then open http://localhost:8000 in your browser.
 Opening the files by double-click works too, but the gold on the home page stays still.

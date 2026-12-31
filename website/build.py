@@ -33,17 +33,31 @@ MENU = [
      "Explore an interactive fantasy map. Light up the kingdoms and empires of Eloquence, from walled Utilta to the buried cities of Uwell and the sealed south."),
     ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
-    ("characters", "Characters", "Black fantasy and anime-style characters | Shadows of Ascension",
+    ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
      "Meet twelve Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
     ("houses", "Houses and factions", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
-    ("lore", "Lore", "Lore, history and glossary of Eloquence | Shadows of Ascension",
+    ("arsenal", "Arsenal", "Sci-fi fantasy weapons and pacers | Shadows of Ascension",
+     "Laser rifles, plasma rifles, hovering war-pacers and glowing stone. See the science fiction edge of a dark fantasy world, and why nobody there fires bullets."),
+    ("lore", "Lore", "Lore, history and glossary | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
-    ("gallery", "Gallery", "Gallery: Black anime-style fantasy films | Shadows of Ascension",
+    ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
     ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
+
+# The call to action at the end of each page: a line, then two links (page, words on the button).
+NEXT = {
+    "world": ("You have seen the map. Meet the people fighting over it.", ("characters", "Meet the characters"), ("places", "Read about every land")),
+    "places": ("Every land here has someone who wants it.", ("houses", "See the houses"), ("books", "See the books")),
+    "characters": ("Now watch them bleed.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "houses": ("Twelve votes. One empty throne.", ("characters", "Choose who to follow"), ("lore", "Read the history")),
+    "arsenal": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("arsenal", "See the weapons")),
+    "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
+    "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
+}
 
 # These pages are linked from the footer and stay out of the menu at the top.
 LEGAL = [
@@ -65,6 +79,7 @@ SHARE = {
     "characters": "Four Black characters from Shadows of Ascension, Naska, Aesir, Raijeen and Kha’Taar, drawn in a dark anime style",
     "houses": "Five gold house seals: cobra, dragon, hawk, lion and bear",
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
+    "arsenal": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Pacers and weapons",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
 }
@@ -93,6 +108,7 @@ factions = load("factions")
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
+arsenal = load("arsenal")
 
 # The six people offered on the home page, in this order. Any id from characters.json works.
 PARTY = ["aesir", "raijeen", "naska", "askan", "madalene", "khataar"]
@@ -430,6 +446,31 @@ def seal_row():
     return "".join(f'<a href="houses.html#{h["id"]}"><img src="assets/img/seal-{h["id"]}.webp" alt="" width="520" height="520" loading="lazy"><span>{safe(h["name"][6:])}</span></a>' for h in houses)
 
 
+def shots():
+    """The five things a visitor can send at the force field. site.js draws what happens."""
+    return "".join(f'<button type="button" data-shot="{s["id"]}" data-end="{s["end"].lower()}"><b>{safe(s["name"])}</b><i>{safe(s["end"])}</i><span>{safe(s["text"])}</span></button>' for s in arsenal["shots"])
+
+
+def weapons():
+    return "".join(
+        f'<article style="--light:{w["light"]}" id="{w["id"]}"><p class="huge" aria-hidden="true">{safe(w["name"])}</p>'
+        f'<img src="assets/img/tech/{w["id"]}.webp" alt="{safe(w["alt"])}" width="{w["size"][0]}" height="{w["size"][1]}" loading="lazy">'
+        f'<div><p class="tag">{safe(w["tag"])}</p><h3>{safe(w["name"])}</h3><p>{safe(w["text"])}</p></div></article>' for w in arsenal["weapons"])
+
+
+def stones():
+    return "".join(f'<li style="--light:{s["light"]}"><img src="assets/img/tech/stone-{s["id"]}.webp" alt="" width="700" height="700" loading="lazy"><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></li>' for s in arsenal["stones"])
+
+
+def onward(name):
+    """The call to action that closes a page. A page that isn't in NEXT gets none."""
+    if name not in NEXT:
+        return ""
+    line, first, second = NEXT[name]
+    return (f'<section class="onward"><p>{safe(line)}</p><nav aria-label="Where to go next"><a class="plaque lit" href="{first[0]}.html">{safe(first[1])}</a>'
+            f'<a class="plaque" href="{second[0]}.html">{safe(second[1])}</a></nav></section>')
+
+
 # Every {{word}} in a page file is swapped for the HTML made above.
 BLOCKS = {
     "party": party(),
@@ -450,6 +491,9 @@ BLOCKS = {
     "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
+    "shots": shots(),
+    "weapons": weapons(),
+    "stones": stones(),
 }
 
 
@@ -457,7 +501,7 @@ def page_body(name):
     body = (PAGES / f"{name}.html").read_text(encoding="utf-8")
     for word, block in BLOCKS.items():
         body = body.replace("{{" + word + "}}", block)
-    return body
+    return body + onward(name)
 
 
 def page_address(name):
