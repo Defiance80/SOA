@@ -16,6 +16,8 @@ import json
 import re
 from pathlib import Path
 
+import listen    # the listening page has its own file, listen.py
+
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
 PAGES = HERE / "pages"
@@ -39,6 +41,8 @@ MENU = [
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
     ("lore", "Lore", "Lore, history and glossary of Eloquence | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
+     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("books", "The books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
 ]
@@ -332,6 +336,8 @@ BLOCKS = {
     "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
+    "listen_stage": listen.listen_stage(),
+    "listen_list": listen.listen_list(),
 }
 
 
