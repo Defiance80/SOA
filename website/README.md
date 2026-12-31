@@ -17,6 +17,10 @@ The song is `site/assets/audio/theme.mp3`, a 62-second loop cut from "Iron and I
 - **Volume:** `VOLUME`, from 0 to 1. **Turn it off for everyone:** delete that block.
 - It goes quiet by itself when a film or a reading plays, and when the visitor leaves the tab.
 
+## The scenes people can listen to
+
+`content/listen.json` holds each scene: its words, its picture and `"starts"`, the second at which each paragraph is spoken. The recording is `site/assets/audio/ID.mp3`, named after the scene's `"id"`. A scene with no recording is left off the page. `listen.py` turns all of it into the page when you run `build.py`.
+
 ## See it on your computer
 Run `python -m http.server 8000 -d site`, then open http://localhost:8000 in your browser.
 Opening the files by double-click doesn't work: the pages ask for their pictures "from the top of the site", and a file on its own has no top.
@@ -28,6 +32,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/` | Home |
 | `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/lore` | The map, and everything about the world under it |
 | `/characters`, `/gallery`, `/books` | People, films, books |
+| `/books/listen` | Scenes from the books, read aloud |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
 - **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.

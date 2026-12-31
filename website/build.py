@@ -18,6 +18,7 @@ import re
 from pathlib import Path
 
 import blog
+import listen    # the listening page has its own file, listen.py
 
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
@@ -79,13 +80,17 @@ NEXT = {
     "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("weapons", "See the weapons")),
     "guide": ("Now you know the names. Go and meet them.", ("books", "Start with Book One"), ("characters", "Meet the characters")),
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
+    "listen": ("That was a handful of pages. The books hold the rest.", ("books", "See the books"), ("gallery", "Watch Episode 1")),
     "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
     "blog": ("Ready to go in?", ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
 # These pages are linked from the footer and from other pages. They stay out of the menu at the top.
+# The menu marks the page they sit under instead, so /books/listen marks Books.
 MORE = [
+    ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
+     "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
      "Meet Cory Austin, music artist, magazine publisher and author of the Shadows of Ascension books, who began his Black fantasy world at eleven years old."),
 ]
@@ -112,6 +117,7 @@ SHARE = {
     "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
+    "listen": "A gold play dial beside Naska, a Black woman with long braids, and the words Hear the books",
 }
 
 
@@ -665,6 +671,8 @@ BLOCKS = {
     "flight": flight(),
     "stones": stones(),
     "post_list": blog.post_list(),
+    "listen_stage": listen.listen_stage(),
+    "listen_list": listen.listen_list(),
 }
 
 
@@ -803,8 +811,13 @@ def check_links(finished):
 
 
 def full_page(name, title, description, body):
+    def mark(file):
+        if file == name:
+            return " aria-current=page"
+        beneath = name in {page[0] for page in MORE} and path_of(name).startswith(path_of(file) + "/")
+        return " aria-current=true" if beneath else ""
     links = "".join(
-        f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
+        f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
     foot = lambda pages: "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in pages)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
