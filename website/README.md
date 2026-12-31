@@ -69,11 +69,15 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
 
 Everything you would change is in `content/shop.json`:
-- `price_cents`: whole cents, so $20.00 is `2000`. A book with `null` shows no button.
-- `shipping_cents`: one flat amount per order. `0` means free.
-- `ship_by`: the date you promise, as year-month-day.
+- `items`: everything for sale. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
+  - `price_cents`: whole cents, so $20.00 is `2000`.
+  - `ready_by`: the date you promise, as year-month-day. It must be a date you have good reason to believe.
+  - `mailed`: `true` for a parcel. `false` for a download: no shipping charge, no shipping address, and you email the link.
+  - `most`: the most copies in one order.
+  - `tax_code`: how Stripe Tax files it. `txcd_10301000` is an audiobook.
+- `shipping_cents`: one flat amount per order that has something to mail. `0` means free.
 - `contact_email`: the public address for cancellations. Put the same one in `content/site.json`.
-- `sales_tax`: `true` makes Stripe add tax. Register with the state and set up Stripe Tax first.
+- `sales_tax`: `true` makes Stripe add tax. Register with the state and set up Stripe Tax first. Many states tax downloads, some differently from printed books.
 - `open`: `true` opens the shop on the public site. Set it to `false` to stop orders.
 
 Run `build.py` after any change.

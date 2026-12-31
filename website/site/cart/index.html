@@ -26,7 +26,7 @@
 <link rel="icon" href="/assets/img/seal-dakshad.webp" type="image/webp">
 <link rel="preload" href="/assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=484d4098">
-<link rel="stylesheet" href="/assets/shop.css?v=b106b936">
+<link rel="stylesheet" href="/assets/shop.css?v=e0d26f4d">
 </head>
 <body class="on-cart">
 <a class="skip" href="#main">Skip to the page</a>
@@ -45,27 +45,27 @@
   <noscript><p>The cart needs JavaScript, which is turned off in this browser.</p></noscript>
   <form class="basket framed" hidden>
     <ul>
-<li data-book="book-1" data-cents="4999" data-most="10" hidden>
+<li data-item="book-1" data-cents="4999" data-most="10" data-mailed hidden>
   <img src="/assets/img/book-1.webp" alt="Cover of Genesis of Two Sons" width="760" height="1147">
-  <div><h2>Genesis of Two Sons</h2><p>Book One, hardcover</p></div><span class="line-cost"></span>
-  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Genesis of Two Sons">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Genesis of Two Sons">+</button><button class="drop" type="button" aria-label="Remove Genesis of Two Sons">Remove</button></div>
+  <div><h2>Genesis of Two Sons</h2><p>Book One, hardcover</p><p class="ready">Ships by March 31, 2027</p></div><span class="line-cost"></span>
+  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Genesis of Two Sons, Book One, hardcover">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Genesis of Two Sons, Book One, hardcover">+</button><button class="drop" type="button" aria-label="Remove Genesis of Two Sons, Book One, hardcover">Remove</button></div>
 </li>
-<li data-book="book-2" data-cents="4999" data-most="10" hidden>
+<li data-item="book-2" data-cents="4999" data-most="10" data-mailed hidden>
   <img src="/assets/img/book-2.webp" alt="Cover of Parasites &amp; Prophecies" width="760" height="1147">
-  <div><h2>Parasites &amp; Prophecies</h2><p>Book Two, hardcover</p></div><span class="line-cost"></span>
-  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Parasites &amp; Prophecies">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Parasites &amp; Prophecies">+</button><button class="drop" type="button" aria-label="Remove Parasites &amp; Prophecies">Remove</button></div>
+  <div><h2>Parasites &amp; Prophecies</h2><p>Book Two, hardcover</p><p class="ready">Ships by March 31, 2027</p></div><span class="line-cost"></span>
+  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer Parasites &amp; Prophecies, Book Two, hardcover">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more Parasites &amp; Prophecies, Book Two, hardcover">+</button><button class="drop" type="button" aria-label="Remove Parasites &amp; Prophecies, Book Two, hardcover">Remove</button></div>
 </li></ul>
-    <dl><div><dt>Books</dt><dd data-sum="books"></dd></div><div><dt>Shipping</dt><dd data-sum="shipping" data-cents="0"></dd></div><div class="total"><dt>Total</dt><dd data-sum="total"></dd></div></dl>
-    <p>Your card is charged today. Books ship by <b>March 31, 2027</b>.</p>
+    <dl><div><dt>Items</dt><dd data-sum="items"></dd></div><div class="post"><dt>Shipping</dt><dd data-sum="shipping" data-cents="0"></dd></div><div class="total"><dt>Total</dt><dd data-sum="total"></dd></div></dl>
+    <p>Your card is charged today. The date for each item is beside it above.</p>
     <button class="plaque" type="submit">Go to payment</button>
     <p class="wrong" role="alert"></p>
     <p class="fine">You’ll pay on a secure page run by Stripe. This site never sees your card number.</p>
   </form>
   <div class="answers" hidden>
     <h2>Before you pre-order</h2>
-    <details><summary>When will my books arrive?</summary><div><p>They ship by March 31, 2027. If that date changes, you’ll get an email with the new date and the choice to wait or cancel for a full refund.</p></div></details>
+    <details><summary>When will my order arrive?</summary><div><p>Your cart shows the date for each item. If a date changes, you’ll get an email with the new one and the choice to wait or cancel for a full refund.</p></div></details>
     <details><summary>When am I charged?</summary><div><p>When you place the pre-order. The total, with shipping, is shown before you pay.</p></div></details>
-    <details><summary>Can I cancel?</summary><div><p>Yes, for a full refund, any time before your books ship. </p></div></details>
+    <details><summary>Can I cancel?</summary><div><p>Yes, for a full refund, any time before we send the item. </p></div></details>
     <details><summary>Where do you ship?</summary><div><p>To addresses in the United States.</p></div></details>
   </div>
 </section>
@@ -85,6 +85,6 @@
   <div><button type="button" data-choice="needed">Only what’s needed</button><button type="button" data-choice="all">Accept all</button></div>
 </section>
 <script src="/assets/site.js?v=aceff36d"></script>
-<script src="/assets/shop.js?v=2d4c17c2"></script>
+<script src="/assets/shop.js?v=c614e9e3"></script>
 </body>
 </html>

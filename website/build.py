@@ -192,25 +192,31 @@ def check_content():
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
-    try:
-        date.fromisoformat(shop["ship_by"])
-    except (TypeError, ValueError):
-        raise SystemExit('"ship_by" in shop.json must look like "2027-03-31": year, month, day.')
-    ids = [book["id"] for book in shop["books"]]
+    ids = [item["id"] for item in shop["items"]]
     if len(set(ids)) != len(ids):
-        raise SystemExit("Two books in shop.json share an id, so the cart could not tell them apart.")
+        raise SystemExit("Two items in shop.json share an id, so the cart could not tell them apart.")
+    for item in shop["items"]:
+        if item["ready_by"] is not None:
+            try:
+                date.fromisoformat(item["ready_by"])
+            except (TypeError, ValueError):
+                raise SystemExit(f'"ready_by" of {item["id"]} in shop.json must be null or look like "2027-03-31": year, month, day.')
+        if item["mailed"] not in (True, False, None):
+            raise SystemExit(f'"mailed" of {item["id"]} in shop.json must be true (a parcel), false (a download) or null (not decided).')
+        if type(item["most"]) is not int or item["most"] < 1:
+            raise SystemExit(f'"most" of {item["id"]} in shop.json must be a whole number, 1 or more.')
+        if not (SITE / "assets/img" / item["picture"]).exists():
+            raise SystemExit(f'{item["id"]} in shop.json asks for the picture {item["picture"]}, which is not in site/assets/img.')
     if not shop["countries"] or not all(re.fullmatch(r"[A-Z]{2}", code) for code in shop["countries"]):
         raise SystemExit('"countries" in shop.json needs at least one two-letter country code, such as "US".')
-    prices = [(book["name"], book["price_cents"], 1) for book in shop["books"]] + [("shipping", shop["shipping_cents"], 0)]
+    prices = [(item["id"], item["price_cents"], 1) for item in shop["items"]] + [("shipping", shop["shipping_cents"], 0)]
     for name, cents, least in prices:
         if cents is not None and (type(cents) is not int or cents < least):
             raise SystemExit(f'The price of {name} in shop.json must be whole cents with no quotes or dot: $20.00 is 2000.')
-    if type(shop["most_per_book"]) is not int or shop["most_per_book"] < 1:
-        raise SystemExit('"most_per_book" in shop.json must be a whole number, 1 or more.')
     if shop["open"] and shop["contact_email"] != settings["contact_email"]:
         raise SystemExit("contact_email in shop.json and in site.json must be the same address.")
-    if shop["open"] and (shop["shipping_cents"] is None or not shop["contact_email"] or not for_sale()):
-        raise SystemExit('shop.json says "open": true, but a book price, "shipping_cents" or "contact_email" is still empty.')
+    if shop["open"] and (not for_sale() or not shop["contact_email"] or (shop["shipping_cents"] is None and any(item["mailed"] for item in for_sale()))):
+        raise SystemExit('shop.json says "open": true, but "shipping_cents", "contact_email" or every item is still unfinished.')
     terms = {entry["term"] for part in glossary for entry in part["entries"]}
     for group in factions:
         for name in group["items"]:
@@ -219,8 +225,8 @@ def check_content():
 
 
 def for_sale():
-    """Books with a price. One that has no price yet stays on the page without a button."""
-    return [book for book in shop["books"] if book["price_cents"]]
+    """Items with a price, a promised date and a way to reach the buyer. The rest stay off the site until all three are set."""
+    return [item for item in shop["items"] if item["price_cents"] and item["ready_by"] and item["mailed"] is not None]
 
 
 check_content()
@@ -536,23 +542,54 @@ def long_date(day):
     return f"{day:%B} {day.day}, {day.year}"
 
 
-def offer(book_id):
-    """The price and button on the books page. shop.js shows it once api/checkout says the shop is open."""
-    book = next((b for b in for_sale() if b["id"] == book_id), None)
-    if not book:
+def ready(item):
+    return f'{"Ships by" if item["mailed"] else "Download link emailed by"} {long_date(item["ready_by"])}'
+
+
+def offers(*ids):
+    """Prices and buttons. shop.js shows them once api/checkout says the shop is open."""
+    rows = "".join(
+        f'<div class="offer" data-item="{i["id"]}" data-most="{i["most"]}"><h3>{safe(i["format"].split(", ")[-1].capitalize())}</h3><p class="cost">{money(i["price_cents"])}</p>'
+        f'<p>{ready(i)}.</p><div class="row"><button class="plaque" type="button" aria-label="Pre-order {safe(i["name"])}, {safe(i["format"])}">Pre-order</button><span role="status"></span></div></div>'
+        for i in for_sale() if i["id"] in ids)
+    return f'<div class="offers" data-shop hidden>{rows}</div>' if rows else ""
+
+
+def map_for_sale():
+    """The map's own part of the books page. Left out until the map can be ordered."""
+    if not offers("map"):
         return ""
-    return (f'<div class="offer" data-book="{book["id"]}" data-most="{shop["most_per_book"]}" hidden><p class="cost">{money(book["price_cents"])}</p>'
-            f'<p>Hardcover pre-order. Ships by {long_date(shop["ship_by"])}.</p>'
-            f'<div class="row"><button class="plaque" type="button" aria-label="Pre-order {safe(book["name"])}">Pre-order</button><span role="status"></span></div></div>')
+    return ('<section class="volume print" id="map" data-shop hidden><div><img src="assets/img/map.webp" alt="Hand-drawn map of Eloquence, with its countries, seas and cities" width="1462" height="2200" loading="lazy"></div>'
+            f'<div><h2>The map of Eloquence</h2><p>Every country, sea and city of the known world, from walled Utilta to the sealed south.</p>{offers("map")}</div></section>')
+
+
+def map_link():
+    return '<p data-shop hidden><a href="books.html#map">Pre-order this map</a></p>' if offers("map") else ""
 
 
 def cart_rows():
     return "".join(f'''
-<li data-book="{b["id"]}" data-cents="{b["price_cents"]}" data-most="{shop["most_per_book"]}" hidden>
-  <img src="assets/img/{b["id"]}.webp" alt="Cover of {safe(b["name"])}" width="760" height="1147">
-  <div><h2>{safe(b["name"])}</h2><p>{safe(b["format"])}</p></div><span class="line-cost"></span>
-  <div class="each"><button class="step" type="button" data-step="-1" aria-label="One fewer {safe(b["name"])}">−</button><output aria-live="polite" aria-label="Copies"></output><button class="step" type="button" data-step="1" aria-label="One more {safe(b["name"])}">+</button><button class="drop" type="button" aria-label="Remove {safe(b["name"])}">Remove</button></div>
-</li>''' for b in for_sale())
+<li data-item="{i["id"]}" data-cents="{i["price_cents"]}" data-most="{i["most"]}"{" data-mailed" if i["mailed"] else ""} hidden>
+  <img src="assets/img/{i["picture"]}" alt="{"Cover of " if i["id"].startswith("book") else ""}{safe(i["name"])}" width="760" height="1147">
+  <div><h2>{safe(i["name"])}</h2><p>{safe(i["format"])}</p><p class="ready">{ready(i)}</p></div><span class="line-cost"></span>
+  <div class="each">{steps(i)}<button class="drop" type="button" aria-label="Remove {safe(i["name"])}, {safe(i["format"])}">Remove</button></div>
+</li>''' for i in for_sale())
+
+
+def steps(item):
+    """The minus and plus buttons. An item sold one at a time, such as a download, has none."""
+    if item["most"] == 1:
+        return ""
+    name = f'{safe(item["name"])}, {safe(item["format"])}'
+    return (f'<button class="step" type="button" data-step="-1" aria-label="One fewer {name}">−</button><output aria-live="polite" aria-label="Copies"></output>'
+            f'<button class="step" type="button" data-step="1" aria-label="One more {name}">+</button>')
+
+
+def audio_answer():
+    if all(item["mailed"] for item in for_sale()):
+        return ""
+    return ("<details><summary>How do I get an audiobook?</summary><div><p>We email a download link to the address you give when you pay. "
+            "Nothing is mailed, so an order of audiobooks alone has no shipping charge.</p></div></details>")
 
 
 def cancel_line():
@@ -584,11 +621,13 @@ BLOCKS = {
     "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
-    "offer_1": offer("book-1"),
-    "offer_2": offer("book-2"),
+    "offer_1": offers("book-1", "book-1-audio"),
+    "offer_2": offers("book-2", "book-2-audio"),
+    "map_for_sale": map_for_sale(),
+    "map_link": map_link(),
+    "audio_answer": audio_answer(),
     "cart_rows": cart_rows(),
     "shipping_cents": str(shop["shipping_cents"] or 0),
-    "ship_by": long_date(shop["ship_by"]),
     "tax_note": " before tax" if shop["sales_tax"] else "",
     "cancel_line": cancel_line(),
     "ship_where": ship_where(),
@@ -691,6 +730,9 @@ if __name__ == "__main__":
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(page, encoding="utf-8")
         print("built", file.relative_to(HERE))
+    waiting = [item["id"] for item in shop["items"] if item not in for_sale()]
+    if waiting:
+        print("not for sale yet (shop.json needs a price, a date or how it is sent):", ", ".join(waiting))
     # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
     rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name, *_ in MENU + LEGAL)
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")

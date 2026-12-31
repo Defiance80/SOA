@@ -30,19 +30,20 @@
   };
   const shop = () => ask('/api/checkout').then(d => d.shop, () => 'closed');
 
-  /* ---------- Books page: the pre-order buttons stay hidden until the shop is open ---------- */
-  const offers = all('.offer');
-  if (offers.length) shop().then(state => {
+  /* ---------- Books and map pages: everything marked data-shop stays hidden until the shop is open ---------- */
+  const offers = all('.offer'), veiled = all('[data-shop]');
+  if (veiled.length) shop().then(state => {
     if (state === 'closed') return;
+    veiled.forEach(part => part.hidden = false);
+    if (location.hash === '#map') one('#map')?.scrollIntoView();     // it was hidden when the browser looked for it
     offers.forEach(offer => {
-      const button = one('button', offer), id = offer.dataset.book, most = +offer.dataset.most, said = one('[role=status]', offer);
-      offer.hidden = false;
+      const button = one('button', offer), id = offer.dataset.item, most = +offer.dataset.most, said = one('[role=status]', offer);
       button.addEventListener('click', () => {
         cart = read();                                 // another tab may have changed it
         const had = cart[id] || 0;
         cart[id] = Math.min(most, had + 1); keep();
         said.innerHTML = '<a href="/cart">See your cart</a>';
-        said.prepend(had === most ? `The most per order is ${most}. ` : cart[id] === 1 ? 'Added. ' : `You have ${cart[id]}. `);
+        said.prepend(had >= most ? (most === 1 ? 'Already in your cart. ' : `The most per order is ${most}. `) : cart[id] === 1 ? 'Added. ' : `You have ${cart[id]}. `);
       });
     });
   });
@@ -54,22 +55,25 @@
     const shipping = +basket.querySelector('[data-sum=shipping]').dataset.cents || 0;
     let state;
     const draw = () => {
-      let sum = 0;
+      let sum = 0, mailed = false;
       rows.forEach(row => {
-        const n = cart[row.dataset.book] || 0, price = +row.dataset.cents;
-        row.hidden = !n; sum += n * price;
-        one('output', row).textContent = n; one('.line-cost', row).textContent = money(n * price);
-        one('[data-step="1"]', row).disabled = n >= +row.dataset.most; one('[data-step="-1"]', row).disabled = n <= 1;
+        const n = cart[row.dataset.item] || 0, price = +row.dataset.cents;
+        row.hidden = !n; sum += n * price; mailed ||= n > 0 && 'mailed' in row.dataset;
+        one('.line-cost', row).textContent = money(n * price);
+        if (!one('output', row)) return;
+        one('output', row).textContent = n; one('[data-step="1"]', row).disabled = n >= +row.dataset.most; one('[data-step="-1"]', row).disabled = n <= 1;
       });
-      one('[data-sum=books]').textContent = money(sum);
+      one('[data-sum=items]').textContent = money(sum);
+      const post = mailed ? shipping : 0;
+      one('.post').hidden = !mailed;                   // nothing to mail, nothing to charge
       one('[data-sum=shipping]').textContent = shipping ? money(shipping) : 'Free';
-      one('[data-sum=total]').textContent = money(sum + shipping);
+      one('[data-sum=total]').textContent = money(sum + post);
       basket.hidden = state === 'closed' || !sum; notice.hidden = !basket.hidden;
       one('.till .answers').hidden = state === 'closed';
       notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="/books">See the books</a>';
     };
     rows.forEach(row => row.addEventListener('click', e => {
-      const b = e.target.closest('button'), id = row.dataset.book; if (!b) return;
+      const b = e.target.closest('button'), id = row.dataset.item; if (!b) return;
       cart = read(); if (!cart[id]) return draw();
       cart[id] = b.dataset.step ? cart[id] + +b.dataset.step : 0;
       if (!cart[id]) delete cart[id];
@@ -91,7 +95,7 @@
     addEventListener('storage', () => { if (state) draw(); });
     shop().then(s => {
       state = s; one('.trial').hidden = s !== 'test';
-      const sold = rows.map(r => r.dataset.book);
+      const sold = rows.map(r => r.dataset.item);
       if (s !== 'closed') { for (const id in cart) if (!sold.includes(id)) delete cart[id]; keep(); }
       draw();
     });
@@ -103,11 +107,11 @@
     const say = (h, t) => { head.textContent = h; text.textContent = t; };
     if (!id) return say('No order here', 'This page opens after you place a pre-order.');
     try {
-      const { status } = await ask('/api/checkout?order=' + encodeURIComponent(id));
+      const { status, promised } = await ask('/api/checkout?order=' + encodeURIComponent(id));
       if (status === 'unpaid') return say('This order isn’t paid yet', 'Your card was not charged. Your cart is still there if you want to try again.');
       cart = {}; keep(); one('.trial').hidden = !id.startsWith('cs_test_');
       say(status === 'paid' ? 'Your order is placed' : 'Your order is in', status === 'paid'
-        ? `Thank you. Your books ship by ${one('.thanks').dataset.shipBy || 'the date shown at checkout'}.`
+        ? `Thank you. ${promised}`
         : 'Your bank is still confirming the payment. You don’t need to do anything else.');
     } catch {
       say('We couldn’t check your order', 'Please don’t order again yet. Refresh this page in a minute, or look for the charge in your bank app.');

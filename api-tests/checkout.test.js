@@ -2,8 +2,14 @@
    Run from the top of the repository:  node --test api-tests/checkout.test.js */
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http');
 const shop = require('../website/content/shop.json');
-Object.assign(shop, { open: true, shipping_cents: 500, contact_email: 'shop@example.com', sales_tax: false, ship_by: '2027-02-14', most_per_book: 10 });
-shop.books[0].price_cents = 1234; shop.books[1].price_cents = null;      // made-up numbers. Book Two has no price
+Object.assign(shop, { open: true, shipping_cents: 500, contact_email: 'shop@example.com', sales_tax: false });
+shop.items = [                                                           // made-up items and numbers
+  { id: 'book-1', name: 'One', format: 'hardcover', price_cents: 1234, mailed: true, ready_by: '2027-02-14', most: 10, picture: 'a.webp' },
+  { id: 'audio', name: 'One', format: 'audiobook', price_cents: 700, mailed: false, ready_by: '2027-05-01', most: 1, picture: 'a.webp', tax_code: 'txcd_10301000' },
+  { id: 'no-price', name: 'x', format: 'x', price_cents: null, mailed: true, ready_by: '2027-02-14', most: 10 },
+  { id: 'no-date', name: 'x', format: 'x', price_cents: 500, mailed: false, ready_by: null, most: 10 },
+  { id: 'undecided', name: 'x', format: 'x', price_cents: 500, mailed: null, ready_by: '2027-02-14', most: 10 },
+];
 
 let asked, reply;
 const fakeStripe = http.createServer((q, r) => {
@@ -52,17 +58,29 @@ test('the price comes from shop.json and the order carries the promise', async (
   assert.equal(f['line_items[0][price_data][unit_amount]'], '1234'); assert.equal(f['line_items[0][quantity]'], '2');
   assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '500');
   assert.equal(f['shipping_address_collection[allowed_countries][0]'], 'US');
-  assert.match(f['custom_text[submit][message]'], /ship by February 14, 2027.*shop@example\.com/);
-  assert.equal(f['payment_intent_data[metadata][ship_by]'], '2027-02-14');
+  assert.match(f['custom_text[submit][message]'], /Ships by February 14, 2027: One \(hardcover\)\..*shop@example\.com/);
+  assert.equal(f['payment_intent_data[metadata][promised]'], 'Ships by February 14, 2027: One (hardcover).');
   assert.equal(f.success_url, base + '/cart/thanks?order={CHECKOUT_SESSION_ID}');
   assert.equal(f['automatic_tax[enabled]'], undefined);
+});
+test('a download alone pays no shipping and gives no shipping address', async () => {
+  await buy({ audio: 1 }); const f = asked.form;
+  assert.ok(!Object.keys(f).some(k => k.startsWith('shipping')), 'no shipping fields');
+  assert.equal(f.billing_address_collection, 'required');
+  assert.equal(f['line_items[0][price_data][product_data][tax_code]'], 'txcd_10301000');
+  assert.match(f['custom_text[submit][message]'], /Download link emailed by May 1, 2027: One \(audiobook\)\./);
+});
+test('a mixed order pays shipping once and keeps both dates', async () => {
+  await buy({ 'book-1': 1, audio: 1 }); const f = asked.form;
+  assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '500'); assert.equal(f['shipping_options[1][shipping_rate_data][type]'], undefined);
+  assert.equal(f['metadata[promised]'], 'Ships by February 14, 2027: One (hardcover). Download link emailed by May 1, 2027: One (audiobook).');
 });
 test('sales tax is asked for only when switched on', async () => {
   shop.sales_tax = true; await buy({ 'book-1': 1 });
   assert.equal(asked.form['automatic_tax[enabled]'], 'true'); assert.equal(asked.form['line_items[0][price_data][tax_behavior]'], 'exclusive');
 });
 test('odd carts are refused before Stripe hears of them', async () => {
-  for (const bad of [{}, { 'book-1': 0 }, { 'book-1': -1 }, { 'book-1': 1.5 }, { 'book-1': '1' }, { 'book-1': 11 }, { 'book-2': 1 }, { 'book-9': 1 }, { __proto__x: 1 }, [1], null, 'not json'])
+  for (const bad of [{}, { 'book-1': 0 }, { 'book-1': -1 }, { 'book-1': 1.5 }, { 'book-1': '1' }, { 'book-1': 11 }, { audio: 2 }, { 'no-price': 1 }, { 'no-date': 1 }, { undecided: 1 }, { 'book-9': 1 }, { __proto__x: 1 }, [1], null, 'not json'])
     assert.equal((await buy(bad)).status, 400, JSON.stringify(bad));
   assert.equal(asked, null);
 });
@@ -78,8 +96,8 @@ test('a Stripe failure stays private', async () => {
 test('an order can be checked, and nothing personal comes back', async () => {
   const check = async id => { const a = await fetch(`${base}/api/checkout?order=${encodeURIComponent(id)}`); return [a.status, await a.json()]; };
   for (const [session, want] of [[{ status: 'complete', payment_status: 'paid' }, 'paid'], [{ status: 'complete', payment_status: 'unpaid' }, 'waiting'], [{ status: 'open', payment_status: 'unpaid' }, 'unpaid']]) {
-    reply = { data: { ...session, customer_details: { email: 'reader@example.com' } } };
-    assert.deepEqual(await check('cs_test_abc'), [200, { status: want }]);
+    reply = { data: { ...session, metadata: { promised: 'Soon.' }, customer_details: { email: 'reader@example.com' } } };
+    assert.deepEqual(await check('cs_test_abc'), [200, { status: want, promised: 'Soon.' }]);
     assert.deepEqual([asked.method, asked.url, asked.key], ['GET', '/v1/checkout/sessions/cs_test_abc', 'Bearer sk_test_x']);
   }
   asked = null; assert.equal((await check('../customers'))[0], 404); assert.equal(asked, null);

@@ -18,14 +18,15 @@ const shop = require('../website/content/shop.json');
 const STRIPE = process.env.STRIPE_API || 'https://api.stripe.com';   // only the tests change this
 const STRIPE_VERSION = '2026-12-16.endive';                          // fixed, so a Stripe update can't change how this behaves
 
-const forSale = shop.books.filter(b => Number.isInteger(b.price_cents) && b.price_cents > 0);
+// An item is for sale once it has a price, a promised date, and we know if it goes by mail or by email.
+const forSale = shop.items.filter(i => Number.isInteger(i.price_cents) && i.price_cents > 0 && i.ready_by && typeof i.mailed === 'boolean');
 
 /* "closed", "test" (pretend cards only) or "live" (real money).
    The public site only ever takes real orders, and only once shop.json says "open": true.
    Vercel's preview copies only ever take pretend ones. */
 function state() {
   const key = process.env.STRIPE_SECRET_KEY || '';
-  const filledIn = forSale.length && Number.isInteger(shop.shipping_cents) && shop.shipping_cents >= 0 && shop.contact_email;
+  const filledIn = forSale.length && shop.contact_email && (Number.isInteger(shop.shipping_cents) && shop.shipping_cents >= 0 || !forSale.some(i => i.mailed));
   if (!filledIn) return 'closed';
   const isPublicSite = process.env.VERCEL_ENV === 'production';
   if (/^(sk|rk)_test_/.test(key)) return isPublicSite ? 'closed' : 'test';
@@ -58,38 +59,55 @@ function readCart(items) {
   if (!items || typeof items !== 'object' || Array.isArray(items)) return null;
   const lines = [];
   for (const [id, count] of Object.entries(items)) {
-    const book = forSale.find(b => b.id === id);
-    if (!book || !Number.isInteger(count) || count < 1 || count > shop.most_per_book) return null;
-    lines.push({ book, count });
+    const item = forSale.find(i => i.id === id);
+    if (!item || !Number.isInteger(count) || count < 1 || count > item.most) return null;
+    lines.push({ item, count });
   }
   return lines.length ? lines : null;
 }
 
 const longDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+const label = item => `${item.name} (${item.format})`;
+const when = item => `${item.mailed ? 'Ships by' : 'Download link emailed by'} ${longDate(item.ready_by)}`;
+
+/* "Ships by March 31, 2027: Genesis of Two Sons (Book One, hardcover)." One sentence for each date. */
+function promised(lines) {
+  const groups = {};
+  for (const { item } of lines) (groups[when(item)] ??= []).push(label(item));
+  return Object.entries(groups).map(([date, names]) => `${date}: ${names.join('; ')}.`).join(' ');
+}
+
 function order(lines, site) {
-  const promise = `This is a pre-order. Your card is charged today and your books ship by ${longDate(shop.ship_by)}. `
-    + `You can cancel for a full refund any time before they ship: ${shop.contact_email}`;
-  // Written on the payment too, so the promised date and the books show beside each order in Stripe.
-  const note = { ship_by: shop.ship_by, books: lines.map(l => `${l.count} x ${l.book.name}`).join(', ') };
+  const promise = `This is a pre-order. Your card is charged today. ${promised(lines)} `
+    + `You can cancel for a full refund any time before an item is sent: ${shop.contact_email}`;
+  // Written on the payment too, so the promised dates and the items show beside each order in Stripe.
+  const note = { promised: promised(lines), items: lines.map(l => `${l.count} x ${label(l.item)}`).join(', ') };
+  const mailed = lines.some(l => l.item.mailed);
   return {
     mode: 'payment',
     payment_method_types: ['card'],                    // cards, Apple Pay and Google Pay: they succeed or fail on the spot
-    line_items: lines.map(({ book, count }) => ({
+    line_items: lines.map(({ item, count }) => ({
       quantity: count,
       price_data: {
         currency: 'usd',
-        unit_amount: book.price_cents,
+        unit_amount: item.price_cents,
         ...(shop.sales_tax && { tax_behavior: 'exclusive' }),
-        product_data: { name: book.name, description: `${book.format}. Pre-order, ships by ${longDate(shop.ship_by)}.`, images: [`${site}/assets/img/${book.id}.webp`] },
+        product_data: {
+          name: item.name, description: `${item.format}. Pre-order. ${when(item)}.`, images: [`${site}/assets/img/${item.picture}`],
+          ...(item.tax_code && { tax_code: item.tax_code }),    // states tax audiobooks differently from printed things
+        },
       },
     })),
-    shipping_address_collection: { allowed_countries: shop.countries },
-    shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', display_name: 'Standard shipping', fixed_amount: { amount: shop.shipping_cents, currency: 'usd' }, ...(shop.sales_tax && { tax_behavior: 'exclusive' }) } }],
+    // Only an order with something to mail asks for a shipping address and pays for shipping.
+    ...(mailed ? {
+      shipping_address_collection: { allowed_countries: shop.countries },
+      shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', display_name: 'Standard shipping', fixed_amount: { amount: shop.shipping_cents, currency: 'usd' }, ...(shop.sales_tax && { tax_behavior: 'exclusive' }) } }],
+    } : { billing_address_collection: 'required' }),   // a download is taxed by where the buyer lives, so we still need to know
     ...(shop.sales_tax && { automatic_tax: { enabled: true } }),
     custom_text: { submit: { message: promise } },
     metadata: note,
-    payment_intent_data: { description: `Pre-order: ${note.books}`, metadata: note },
+    payment_intent_data: { description: `Pre-order: ${note.items}`, metadata: note },
     success_url: `${site}/cart/thanks?order={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/cart`,
   };
@@ -106,7 +124,7 @@ module.exports = async (req, res) => {
       if (now === 'closed' && !process.env.STRIPE_SECRET_KEY) return say(404, { error: 'No such order.' });
       if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return say(404, { error: 'No such order.' });
       const session = await stripe(`/v1/checkout/sessions/${id}`);
-      return say(200, { status: session.payment_status === 'paid' ? 'paid' : session.status === 'complete' ? 'waiting' : 'unpaid' });
+      return say(200, { status: session.payment_status === 'paid' ? 'paid' : session.status === 'complete' ? 'waiting' : 'unpaid', promised: session.metadata?.promised || '' });
     }
     if (req.method !== 'POST') return say(405, { error: 'Not allowed.' });
 

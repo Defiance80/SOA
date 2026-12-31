@@ -4,7 +4,10 @@
 @media(min-width:901px){.purse{order:2;margin-left:0}.top:has(.purse:not([hidden])) nav{margin-left:auto}}
 .on-index .purse{text-shadow:0 1px 6px #000}
 
-.offer{border-top:1px solid #d9b25e66;margin-top:1.4em;padding-top:1.1em}
+.offers{display:flex;flex-wrap:wrap;gap:0 34px}.offers[hidden]{display:none}
+.offer{flex:1 1 200px;border-top:1px solid #d9b25e66;margin-top:1.4em;padding-top:1.1em}
+.offer h3{font-size:24px;margin:0 0 .2em}
+.volume.print[hidden]{display:none}.volume.print img{border:1px solid #d9b25e80}
 .offer .cost{font:700 32px/1.1 Alegreya,serif;font-variant-numeric:lining-nums;color:#fff2cc;margin-bottom:.15em}
 .offer .cost+p{margin-bottom:.9em}
 .offer .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
@@ -20,7 +23,8 @@ button.plaque:disabled{opacity:.55;cursor:default}
 .basket{padding:14px clamp(4px,3vw,34px) 10px;margin-bottom:70px}
 .basket ul{list-style:none;margin:0;padding:0}
 .basket li{display:grid;grid-template-columns:86px 1fr auto;gap:6px 22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--vein)}
-.basket li img{grid-row:span 2;align-self:start}
+.basket .ready{font-size:17px;color:#bccabb}
+.basket li img{height:auto;grid-row:span 2;align-self:start}
 .basket h2{font-size:28px;margin:0}.basket li p{margin:0;line-height:1.35}
 .basket .each{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .basket .line-cost,.basket dd{font-family:Alegreya,serif;font-variant-numeric:lining-nums}
@@ -29,7 +33,7 @@ button.plaque:disabled{opacity:.55;cursor:default}
 .basket .step:disabled{opacity:.4;cursor:default}
 .basket output{min-width:1.6em;text-align:center;font-size:22px}
 .basket .drop{background:none;border:0;padding:12px 6px;color:#cfd6c2;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
-.basket dl{padding:16px 0 10px}.basket dl div{display:flex;justify-content:space-between;gap:20px;font-size:21px}
+.basket dl{padding:16px 0 10px}.basket dl div:not([hidden]){display:flex;justify-content:space-between;gap:20px;font-size:21px}
 .basket .total{font:28px/1.5 Fell,serif}.basket .total dd{color:#fff2cc}
 .basket .plaque{margin-top:6px}
 .basket .wrong{color:#ffc3a3;margin:.6em 0 0}.basket .wrong:empty{display:none}
