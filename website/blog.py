@@ -96,12 +96,6 @@ def trail(post):
     return [("Home", "index"), *above, (post["crumb"], post["id"])]
 
 
-def crumbs(post):
-    *above, (here, _) = trail(post)
-    links = "".join(f'<li><a href="{page}.html">{safe(name)}</a></li>' for name, page in above)
-    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}<li aria-current="page">{safe(here)}</li></ol></nav>'
-
-
 def questions(post):
     """The questions and answers under "Quick answers", as plain text for search engines."""
     words = (HERE / "pages" / "posts" / f'{post["id"]}.html').read_text(encoding="utf-8")
@@ -120,7 +114,7 @@ def body(post):
     contents = "".join(f'<li><a href="#{name}">{head}</a></li>' for head, name in zip(heads, ids))
     start, rest = words.split("</div>", 1)  # the short answer stays first, then the contents
     others = [p for p in posts if p is not post][:3]
-    return f'''{crumbs(post)}<article class="post">
+    return f'''<article class="post">
 <header class="banner"><img src="assets/img/blog/{post["image"]}.webp" srcset="assets/img/blog/{post["image"]}-small.webp 900w, /assets/img/blog/{post["image"]}.webp 1700w" sizes="(max-width:900px) 60vw, 100vw" alt="{safe(post["alt"])}" style="object-position:{post["position"]}"><div class="title"><h1>{safe(post["title"])}</h1><p>{day(post)}</p></div></header>
 <div class="words">
 {start}</div>
@@ -150,12 +144,9 @@ def dress(page, address, post=None, page_address=None):
     link = page_address(post["id"])
     facts = {"@context": "https://schema.org", "@type": "Article" if post.get("top") else "BlogPosting", "headline": post["title"], "description": post["description"],
              "image": picture, "datePublished": post["date"], "url": link, "mainEntityOfPage": link,
-             "author": {"@type": "Person", "name": "Cory Austin"},
+             "author": {"@type": "Person", "@id": address + "/author#cory-austin", "name": "Cory Austin", "url": address + "/author"},
              "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
-    # the trail tells search engines which page this one sits under
-    steps = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": name, "item": page_address(place)} for n, (name, place) in enumerate(trail(post), 1)]}
-    blocks = [facts, steps]
+    blocks = [facts]
     if questions(post):
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": ask, "acceptedAnswer": {"@type": "Answer", "text": answer}} for ask, answer in questions(post)]})

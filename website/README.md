@@ -7,7 +7,7 @@
 
 ## Pacers, weapons, stones and the force field
 
-The Arsenal page is written in `content/arsenal.json`: the five things a visitor can send at the force field ("shots"), the weapons and the stones. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
 
 ## The theme music
 
@@ -26,7 +26,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | Address | What is there |
 |---|---|
 | `/` | Home |
-| `/world`, then `/world/lands`, `/world/houses`, `/world/arsenal`, `/world/lore` | The map, and everything about the world under it |
+| `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/lore` | The map, and everything about the world under it |
 | `/characters`, `/gallery`, `/books` | People, films, books |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
@@ -95,3 +95,10 @@ They are the first lines of `site/assets/site.css`, each with a name.
 ## Credits
 Four house seals are based on drawings from game-icons.net (CC BY 3.0). The credit in the footer has to stay.
 Fonts: IM Fell Double Pica and Alegreya, both under the SIL Open Font License.
+
+## Questions, breadcrumbs, schema and the author page
+
+- **Questions and answers** near the foot of each page live in `content/answers.json`, under the page's short name. Write a link in an answer as `[words](books.html)`. The home page keeps its own, in `content/questions.json`.
+- **Breadcrumbs** (Home / The world / Weapons) and **schema** (a hidden description of the page that search engines and AI assistants read) are made by `build.py` for every page in `MENU`, `MORE` and `LEGAL`. There is nothing to write by hand, so they can't disagree with the page. Google stopped showing question lists in its results in 2026; the questions are here for readers first.
+- **The author page** is `pages/author.html`, at `/author`. It is in `MORE`: linked from the footer, home and books, and left out of the top menu.
+- A film in `content/media.json` needs `uploaded` and `seconds`, which the schema passes on.
