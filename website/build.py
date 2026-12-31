@@ -17,6 +17,8 @@ import json
 import re
 from pathlib import Path
 
+import blog
+
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
 PAGES = HERE / "pages"
@@ -24,7 +26,7 @@ SITE = HERE / "site"
 
 # The site's own address. Search engines and shared links need it written out in full.
 # Change it here when the site moves to a new domain, then run this file again.
-ADDRESS = "https://soa-lilac.vercel.app"
+ADDRESS = "https://shadowsascended.com"
 
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
@@ -50,6 +52,8 @@ MENU = [
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
     ("books", "Books", "Dark fantasy books with Black heroes | Shadows of Ascension",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
+    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
+     "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
 # Where each page lives on the site. In pages and content files, keep writing links the short way,
@@ -62,6 +66,7 @@ PATHS = {
     "listen": "books/listen", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
+PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
 
 # The call to action at the end of each page: a line, then two links (page, words on the button).
 NEXT = {
@@ -76,6 +81,7 @@ NEXT = {
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
     "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
+    "blog": ("Ready to go in?", ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
 # These pages are linked from the footer and from other pages. They stay out of the menu at the top.
@@ -211,6 +217,7 @@ def check_content():
 
 
 check_content()
+blog.check({page[0] for page in MENU + MORE + LEGAL})
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -657,6 +664,7 @@ BLOCKS = {
     "fleet": fleet_list(),
     "flight": flight(),
     "stones": stones(),
+    "post_list": blog.post_list(),
 }
 
 
@@ -682,6 +690,9 @@ def steps_to(name):
 
     /world/houses gives Home, The world, Houses. The last step is the page you are on.
     """
+    post = next((post for post in blog.posts if post["id"] == name), None)
+    if post:
+        return blog.trail(post)
     here = next((page for page in MENU + MORE + LEGAL if page[0] == name), None)
     if not here or name == "index":
         return []
@@ -799,7 +810,7 @@ def full_page(name, title, description, body):
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
              "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
-             "legal_links": foot(LEGAL), "more_links": foot(MORE),
+             "legal_links": foot(LEGAL), "more_links": foot(MORE + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
              "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
@@ -809,8 +820,13 @@ def full_page(name, title, description, body):
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
     finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + MORE + LEGAL}
+    finished["blog"] = blog.dress(finished["blog"], ADDRESS)
+    for post in blog.posts:
+        page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
+        finished[post["id"]] = blog.dress(page, ADDRESS, post, page_address)
     finished = {name: finish(page) for name, page in finished.items()}
     check_links(finished)
+    blog.clear_old(SITE)
     for name, page in finished.items():
         # /world/houses is saved as world/houses/index.html. Every web server shows a folder's index.html
         # without naming it, and that is what keeps the address clean.
