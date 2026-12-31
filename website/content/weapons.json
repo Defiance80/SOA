@@ -34,7 +34,7 @@
   "own": [
     {
       "id": "own-aesir",
-      "name": "Two matched short swords",
+      "name": "Radiance Edge",
       "tag": "Aesir",
       "light": "#d8452f",
       "image": "own-aesir",
@@ -43,7 +43,7 @@
         648
       ],
       "alt": "Two crossed short swords with hawk guards and blue lightning running along the blades",
-      "text": "Accronium, light in the hand and made as a pair. When lightning runs down them, a force field is no help at all.",
+      "text": "Two matched short swords of Accronium, light in the hand. When lightning runs down them, a force field is no help at all.",
       "who": "aesir"
     },
     {
