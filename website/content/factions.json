@@ -1,0 +1,31 @@
+[
+  {
+    "group": "The empire",
+    "items": [
+      "Solward, the",
+      "Spire, the",
+      "Chancery, the",
+      "Academy, the",
+      "Lyceum, the",
+      "Sovereign Purists"
+    ]
+  },
+  {
+    "group": "Beneath the law",
+    "items": [
+      "Three Kings, the",
+      "Kindled, the",
+      "Starborn, the",
+      "Almonry of the Ninth"
+    ]
+  },
+  {
+    "group": "Beyond the walls",
+    "items": [
+      "Veils of Lumina",
+      "Volkhorra",
+      "Eliants",
+      "Indextos"
+    ]
+  }
+]

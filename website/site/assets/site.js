@@ -1,0 +1,260 @@
+/* Shadows of Ascension. Each block below looks for its own part of the page
+   and does nothing on pages that don't have it. */
+document.documentElement.classList.add('js');
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Menu button on phones ---------- */
+{
+  const b = $('.burger'), nav = $('#nav');
+  const set = open => { nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open); };
+  b.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('click', () => set(false));
+}
+
+/* ---------- Characters: pick one from the row ---------- */
+if ($('.stage')) {
+  const people = $$('.person'), links = $$('.roster a');
+  const show = (id, focus) => {
+    const i = people.findIndex(p => p.id === id);
+    if (i < 0) return false;
+    people.forEach((p, n) => p.classList.toggle('on', n === i));
+    links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const li = links[i].parentElement, ul = li.parentElement;
+    ul.scrollLeft = li.offsetLeft - ul.clientWidth / 2 + li.clientWidth / 2;
+    return true;
+  };
+  const fromAddress = () => show(location.hash.slice(1));
+  if (!fromAddress()) show(people[0].id);
+  addEventListener('hashchange', fromAddress);
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    show(id);
+    history.replaceState(null, '', '#' + id);
+    if (innerWidth <= 900) $('.stage').scrollIntoView();
+  }));
+  addEventListener('keydown', e => {
+    if (e.target.matches('input') || !$('.stage').offsetParent || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    const now = people.findIndex(p => p.classList.contains('on'));
+    const next = (now + (e.key === 'ArrowRight' ? 1 : people.length - 1)) % people.length;
+    links[next].click(); links[next].focus({ preventScroll: true });
+  });
+}
+
+/* ---------- Map: drag, zoom, choose a place ---------- */
+if ($('.map')) {
+  const map = $('.map'), sheet = $('.sheet'), W = 1462, H = 2200;
+  let x = 0, y = 0, k = 1;                         // position and zoom of the sheet
+  const least = () => Math.min(map.clientWidth / W, map.clientHeight / H);
+  const draw = () => {
+    k = Math.min(2.4, Math.max(least(), k));
+    const slack = (size, box) => size < box ? [(box - size) / 2, (box - size) / 2] : [box - size, 0];
+    const [ax, bx] = slack(W * k, map.clientWidth), [ay, by] = slack(H * k, map.clientHeight);
+    x = Math.min(bx, Math.max(ax, x)); y = Math.min(by, Math.max(ay, y));
+    sheet.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+  };
+  const zoom = (f, cx = map.clientWidth / 2, cy = map.clientHeight / 2) => {
+    const n = Math.min(2.4, Math.max(least(), k * f));
+    x = cx - (cx - x) * n / k; y = cy - (cy - y) * n / k; k = n; draw();
+  };
+  const glide = on => sheet.classList.toggle('glide', on);
+  const home = () => {                              // open on Quandrum, close enough to read
+    k = Math.max(map.clientWidth / W, least(), .62);
+    x = map.clientWidth / 2 - W * k * (innerWidth > 900 ? .5 : .64); y = map.clientHeight / 2 - H * k * .31; draw();
+  };
+
+  const touches = new Map(); let moved = 0;
+  map.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom')) return;
+    glide(false); touches.set(e.pointerId, e); if (touches.size === 1) moved = 0;
+  });
+  addEventListener('pointermove', e => {
+    const was = touches.get(e.pointerId); if (!was) return;
+    const box = map.getBoundingClientRect();
+    if (touches.size === 2) {                       // two fingers: pinch
+      const other = [...touches.values()].find(t => t.pointerId !== e.pointerId);
+      const d = t => Math.hypot(t.clientX - other.clientX, t.clientY - other.clientY);
+      zoom(d(e) / Math.max(1, d(was)), (e.clientX + other.clientX) / 2 - box.left, (e.clientY + other.clientY) / 2 - box.top);
+      moved = 99;
+    } else {
+      x += e.clientX - was.clientX; y += e.clientY - was.clientY;
+      moved += Math.abs(e.clientX - was.clientX) + Math.abs(e.clientY - was.clientY); draw();
+    }
+    touches.set(e.pointerId, e);
+  });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => touches.delete(e.pointerId));
+  map.addEventListener('wheel', e => {
+    e.preventDefault(); glide(false);
+    const box = map.getBoundingClientRect();
+    zoom(Math.exp(-e.deltaY * .0015), e.clientX - box.left, e.clientY - box.top);
+  }, { passive: false });
+  map.addEventListener('keydown', e => {
+    const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+    if (step) { e.preventDefault(); glide(true); x += step[0]; y += step[1]; draw(); }
+    if (e.key === '+' || e.key === '=') { glide(true); zoom(1.3); }
+    if (e.key === '-') { glide(true); zoom(1 / 1.3); }
+  });
+  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    glide(true);
+    if (b.dataset.zoom === 'all') { k = least(); draw(); } else zoom(b.dataset.zoom === 'in' ? 1.4 : 1 / 1.4);
+  }));
+
+  const choose = (id, fly) => {
+    const spot = $(`.spot[data-place="${CSS.escape(id)}"]`); if (!spot) return false;
+    $$('.spot,.place').forEach(el => el.classList.toggle('on', el === spot || el.id === id));
+    if (fly) {
+      glide(true); k = Math.max(k, .95);
+      x = map.clientWidth / 2 - parseFloat(spot.style.left) / 100 * W * k;
+      y = map.clientHeight / 2 - parseFloat(spot.style.top) / 100 * H * k; draw();
+    }
+    return true;
+  };
+  const show = id => {                              // bring the words about a place into view
+    const list = $('.gazetteer'), item = document.getElementById(id);
+    if (innerWidth > 900) list.scrollTo({ top: item.offsetTop - list.offsetTop - 12, behavior: calm ? 'auto' : 'smooth' });
+    else item.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  };
+  const pick = id => { choose(id, true); history.replaceState(null, '', '#' + id); show(id); };
+  $$('.spot').forEach(s => s.addEventListener('click', () => { if (moved <= 8) pick(s.dataset.place); }));
+  $$('.place h2 a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); pick(a.getAttribute('href').slice(1));
+  }));
+  const linked = () => { const id = location.hash.slice(1), found = choose(id, true); if (found) show(id); return found; };
+  const start = () => { home(); if (!linked()) choose('utilta', false); };
+  start(); addEventListener('hashchange', linked);
+  let wide = map.clientWidth;
+  new ResizeObserver(() => { if (!wide && map.clientWidth) start(); else draw(); wide = map.clientWidth; }).observe(map);
+}
+
+/* ---------- Glossary search ---------- */
+if ($('#find')) {
+  const box = $('#find'), entries = $$('.entry');
+  box.addEventListener('input', () => {
+    const q = box.value.trim().toLowerCase(); let n = 0;
+    entries.forEach(e => { const hit = e.textContent.toLowerCase().includes(q); e.hidden = !hit; n += hit; });
+    $$('.part').forEach(p => p.hidden = !$('.entry:not([hidden])', p));
+    $('#found').textContent = !q ? '' : n === 1 ? '1 entry' : n ? `${n} entries` : 'Nothing by that name. The Chancery may have been here first.';
+  });
+}
+
+/* ---------- Title screen: the Starborn chart ----------
+   The chart is one flat picture that stores which way every point of the
+   metal faces. This small program (a "shader") runs on the graphics chip and
+   works out, for each dot on screen, how the light would strike it. That's why
+   the gold answers when the mouse moves. If a browser can't run it, a finished
+   still picture is shown in its place. */
+if ($('.title-screen')) (async () => {
+  const screen = $('.title-screen'), canvas = $('canvas', screen), disc = $('.disc', screen);
+  let lost = false;
+  const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
+  const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  let relief, stone, gl;
+  try {
+    gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) throw 0;
+    [relief, stone] = await Promise.all([picture('relief.webp'), picture('stone.webp')]);
+  } catch { return still(); }
+
+  const vertex = `#version 300 es
+  layout(location = 0) in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+  const fragment = `#version 300 es
+  precision highp float;
+  uniform sampler2D relief, stone; uniform vec2 size, centre, light; uniform float radius, turn[10], lit; out vec4 o;
+  const vec2 HERE = vec2(.8912, -.4536);              // where the fourth world sits on its ring
+  vec2 rot(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c*p.x - s*p.y, s*p.x + c*p.y); }
+  vec3 ramp(float v){
+    vec3 c = mix(vec3(.086,.051,.02), vec3(.29,.18,.055), smoothstep(0.,.18,v));
+    c = mix(c, vec3(.59,.41,.14), smoothstep(.18,.38,v)); c = mix(c, vec3(.83,.64,.29), smoothstep(.38,.58,v));
+    c = mix(c, vec3(.97,.86,.59), smoothstep(.58,.82,v)); return mix(c, vec3(1.,.97,.84), smoothstep(.82,1.05,v)); }
+  void main(){
+    vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y), p = (px - centre)/radius;
+    float r = length(p); int band = 0;
+    float edge[8] = float[8](.2355,.2875,.3525,.42,.49,.56,.63,.6975);
+    for(int i=0;i<8;i++) if(r > edge[i]) band = i+1;
+    float ang = r > .7525 ? 0. : turn[band];
+    if(r > .869 && r < .949) ang = turn[9];
+    vec3 s = texture(stone, (px - centre)/radius*.4925 + .5).rgb;
+    vec3 col = s*1.02;
+    if(r < 1.02){
+      vec4 t = texture(relief, .5 + rot(p, -ang)*.4925);
+      vec2 toward = normalize(light - p + 1e-4);
+      float shade = 0.;
+      for(int i=1;i<4;i++) shade += texture(relief, .5 + rot(p + toward*.0045*float(i), -ang)*.4925).b/3.;
+      col *= 1. - .62*shade;
+      float f = 1.5/radius, q = length(rot(p, -turn[4]) - .455*HERE);
+      float ink = max(1. - smoothstep(.006-f, .006+f, abs(r-.455)), 1. - smoothstep(.025-f, .025+f, q));
+      if(lit > .0 && int(lit) == 4 && band == 4) ink *= .55;
+      col = mix(col, vec3(.02,.035,.03), ink);
+      vec3 n = vec3(rot(t.xy*2.-1.004, ang), 0.); n.z = sqrt(max(0., 1.-dot(n.xy,n.xy)));
+      vec3 L = normalize(vec3(light - p, .85));
+      float d = dot(n, L), spec = pow(clamp(2.*d*n.z - L.z, 0., 1.), 14.);
+      float env = .5 + .5*sin(n.x*3.1 + n.y*4.4 + .8 + light.x*.6);
+      vec3 g = ramp(.34*clamp(d,0.,1.) + .22*env + .62*spec + .04 + (int(lit) == band && r < .7525 ? .3 : 0.));
+      float worn = smoothstep(.36,.62, texture(stone, p*.21+.3).g)*(1.-pow(n.z,3.))*.6;
+      col = mix(col, mix(g, vec3(.17,.5,.38), worn), t.b);
+    }
+    o = vec4(col, 1.);
+  }`;
+  const shader = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vertex)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fragment));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return still(); }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const u = n => gl.getUniformLocation(prog, n);
+  [relief, stone].forEach((img, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'MIRRORED_REPEAT'], ['WRAP_T', 'MIRRORED_REPEAT']])
+      gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]);
+    gl.uniform1i(u(i ? 'stone' : 'relief'), i);
+  });
+  const at = Object.fromEntries(['size', 'centre', 'light', 'radius', 'turn', 'lit'].map(n => [n, u(n)]));
+
+  let C = [0, 0], R = 1, lit = 0, seen = true;
+  const light = [-.7, -.8], aim = [-.7, -.8], turn = new Float32Array(10), goal = new Float32Array(10);
+  const speed = [0, .021, -.017, .014, .011, -.009, .0075, -.006, .005, -.004];   // each ring at its own pace
+  const measure = () => {
+    const q = Math.min(1.5, devicePixelRatio || 1), s = canvas.getBoundingClientRect(), d = disc.getBoundingClientRect();
+    canvas.width = s.width * q; canvas.height = s.height * q;
+    R = d.width / 2 * q * .985; C = [(d.left - s.left + d.width / 2) * q, (d.top - s.top + d.height / 2) * q];
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+  canvas.addEventListener('webglcontextlost', still);   // the graphics chip gave up: show the still picture
+  const paint = () => {
+    if (lost) return;
+    gl.uniform2f(at.size, canvas.width, canvas.height); gl.uniform2f(at.centre, ...C); gl.uniform1f(at.radius, R);
+    gl.uniform2f(at.light, ...light); gl.uniform1fv(at.turn, turn); gl.uniform1f(at.lit, lit);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  screen.addEventListener('pointermove', e => {
+    const d = disc.getBoundingClientRect();
+    aim[0] = (e.clientX - d.left - d.width / 2) / d.width * 2; aim[1] = (e.clientY - d.top - d.height / 2) / d.height * 2;
+    if (calm) { light[0] = aim[0]; light[1] = aim[1]; paint(); }
+  });
+  $$('[data-ring]').forEach(a => {
+    const n = +a.dataset.ring;
+    const on = () => { if (lit !== n) { lit = n; if (!calm) goal[n] += .9; } if (calm) paint(); };
+    const off = () => { lit = 0; if (calm) paint(); };
+    a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
+    a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
+  });
+  measure(); paint();
+  new ResizeObserver(() => { if (screen.offsetParent !== null || screen.clientWidth) { measure(); paint(); } }).observe(screen);
+  if (calm) return;
+  let last = performance.now(), going = false;
+  const frame = now => {
+    going = seen && !lost && !document.hidden; if (!going) return;
+    const t = Math.min(.05, (now - last) / 1000); last = now;
+    for (let i = 0; i < 10; i++) { goal[i] += speed[i] * t; turn[i] += (goal[i] - turn[i]) * Math.min(1, t * 3.5); }
+    for (const i of [0, 1]) light[i] += (aim[i] - light[i]) * Math.min(1, t * 4);
+    paint(); requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!going && seen && !lost && !document.hidden) { going = true; last = performance.now(); requestAnimationFrame(frame); } };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(screen);
+  document.addEventListener('visibilitychange', wake); wake();
+})();
