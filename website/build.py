@@ -3,9 +3,9 @@
 Run it from this folder with:   python build.py
 
 WHY THIS FILE EXISTS
-A website with six pages repeats a lot: the same menu, the same footer, the
+A website with seven pages repeats a lot: the same menu, the same footer, the
 same layout for every character. If you wrote each page by hand, changing one
-menu link would mean editing six files. So the words live in "content", the
+menu link would mean editing seven files. So the words live in "content", the
 page layouts live in "pages", and this script joins them into finished HTML
 in the "site" folder. "site" is the only folder that goes on the internet.
 
@@ -21,20 +21,26 @@ CONTENT = HERE / "content"
 PAGES = HERE / "pages"
 SITE = HERE / "site"
 
+# The site's own address. Search engines and shared links need it written out in full.
+# Change it here when the site moves to a new domain, then run this file again.
+ADDRESS = "https://soa-lilac.vercel.app"
+
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
-    ("index", "", "Shadows of Ascension",
-     "The world of Eloquence, from the dark science-fantasy novels by Cory Austin."),
-    ("world", "The known world", "The known world of Eloquence",
-     "Explore the map of Eloquence: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
-    ("characters", "Characters", "Characters of Shadows of Ascension",
-     "Meet Aesir, Raijeen and the people around them."),
-    ("houses", "Houses and factions", "Houses and factions of Eloquence",
+    ("index", "", "Shadows of Ascension | A dark fantasy book series by Cory Austin",
+     "Two brothers found asleep in a sealed tomb, and an empire built on a lie. Enter Eloquence, the world of the dark fantasy books by Cory Austin."),
+    ("world", "The known world", "Map of Eloquence | Shadows of Ascension",
+     "Explore the map of a dark fantasy world: Utilta, Uwell, Faint, Rindon, Damascus and the sealed south."),
+    ("places", "Lands and cities", "Lands and cities of Eloquence | Shadows of Ascension",
+     "Every country on the map of Eloquence, with its kingdoms, its cities and what is said of them."),
+    ("characters", "Characters", "Characters | Shadows of Ascension, a dark fantasy book series",
+     "Meet Aesir, Raijeen and the people around them in the dark fantasy books by Cory Austin."),
+    ("houses", "Houses and factions", "Houses and factions | Shadows of Ascension",
      "The hawk, the bear, the lion, the cobra and the dragon, and the powers that move between them."),
-    ("lore", "Lore", "Lore of Eloquence",
+    ("lore", "Lore", "Lore of Eloquence | Shadows of Ascension",
      "A short history of Eloquence and a glossary of its peoples, places and powers."),
-    ("books", "The books", "The books of Shadows of Ascension",
-     "Genesis of Two Sons and Parasites & Prophecies, by Cory Austin."),
+    ("books", "The books", "Dark fantasy books by Cory Austin | Shadows of Ascension",
+     "Genesis of Two Sons is the first dark fantasy book in the Shadows of Ascension series. Parasites & Prophecies is the second."),
 ]
 
 
@@ -54,7 +60,8 @@ def paragraphs(lines):
 
 characters = load("characters")
 houses = load("houses")
-places = load("places")
+places = load("places")        # every country, with its cities inside it
+outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
 factions = load("factions")
 questions = load("questions")
@@ -71,16 +78,20 @@ def check_content():
     is written straight into the HTML. So those must be exactly what we expect:
     ids and picture names in small letters, digits and hyphens, positions as numbers.
     """
-    for group in (characters, houses, places, media["films"], media["scenes"]):
+    towns = [town for land in places for town in land["places"]]
+    for group in (characters, houses, places, towns, media["films"], media["scenes"]):
         for item in group:
             for key in ("id", "image"):
                 value = item.get(key, "")
                 if not re.fullmatch(r"[a-z0-9-]+", value) and not (key == "image" and value == ""):
                     raise SystemExit(f'"{value}" cannot be used as the {key} of {item.get("name") or item["title"]}: use small letters, digits and hyphens.')
-    for place in places:
-        for key in "xywh":
-            if type(place[key]) not in (int, float):
-                raise SystemExit(f'The "{key}" of {place["name"]} must be a number without quotes.')
+    names = [item["id"] for item in places + towns]
+    for name in names:
+        if names.count(name) > 1:
+            raise SystemExit(f'places.json uses the id "{name}" twice. A link can only lead to one of them.')
+    for name, shape in outlines.items():
+        if name not in names or not re.fullmatch(r"[MLAZ0-9 ]+", shape):
+            raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape made of M, L, A, Z and numbers.')
     if not media["films"] and not media["scenes"]:
         raise SystemExit("media.json needs at least one film or scene for the home page.")
     known = {c["id"] for c in characters}
@@ -219,19 +230,71 @@ def tidy(term):
     return "The " + term[:-5] if term.endswith(", the") else term
 
 
-def map_spots():
-    return "".join(
-        f'<button class="spot" type="button" data-place="{p["id"]}" aria-label="{safe(p["name"])}" '
-        f'style="left:{p["x"]}%;top:{p["y"]}%;width:{p["w"]}%;height:{p["h"]}%"></button>' for p in places)
+def cities(land):
+    return ", ".join(town["name"] for town in land["places"])
 
 
-def place_list():
+def map_lands():
+    """The invisible shapes that lie over the map picture. Each one is a link to that country's words.
+
+    The shapes are drawn as SVG, a kind of picture made of points instead of dots of color.
+    The browser knows exactly where its edges are, so it can tell which country the mouse is over.
+    """
+    shapes = "".join(
+        f'<a href="places.html#{p["id"]}" data-land="{p["id"]}" data-name="{safe(p["name"])}" data-power="{safe(p["power"])}" data-cities="{safe(cities(p))}" '
+        f'aria-label="{safe(". ".join(filter(None, [p["name"], p["power"], cities(p)])))}"><path d="{outlines[p["id"]]}"/></a>'
+        for p in places if p["id"] in outlines)
+    return f'<svg class="lands" viewBox="0 0 1462 2200" width="1462" height="2200"><path class="dusk" d=""/>{shapes}</svg>'
+
+
+def land_index():
+    """The list beside the map: the same links, in words."""
+    rows = []
+    for p in places:
+        power = f'<i>{safe(p["power"])}</i>' if p["power"] else ""
+        towns = f"<span>{safe(cities(p))}</span>" if p["places"] else ""
+        rows.append(f'<li><a href="places.html#{p["id"]}" data-for="{p["id"]}"><b>{safe(p["name"])}</b>{power}{towns}</a></li>')
+    return f'<ul>{"".join(rows)}</ul>'
+
+
+def map_piece(land):
+    """A cut of the map around one country, with everything else in shadow."""
+    shape = outlines[land["id"]]
+    if "A" in shape:                                # the one round shape: the Sea of Souls
+        left, top, right, bottom = 480, 1470, 896, 1710
+    else:
+        numbers = [int(n) for n in re.findall(r"\d+", shape)]
+        left, right, top, bottom = min(numbers[::2]), max(numbers[::2]), min(numbers[1::2]), max(numbers[1::2])
+    left, top, right, bottom = max(0, left - 40), max(0, top - 40), min(1462, right + 40), min(2200, bottom + 40)
+    return (f'<a class="piece" href="world.html#{land["id"]}"><svg viewBox="{left} {top} {right - left} {bottom - top}" role="img" aria-label="{safe(land["name"])} on the map">'
+            f'<image href="assets/img/map.webp" width="1462" height="2200"/><path class="dusk" d="M0 0H1462V2200H0Z{shape}"/><path class="edge" d="{shape}"/></svg>'
+            f'<span>Find it on the map</span></a>')
+
+
+def land_picture(item, size):
+    if not item["image"]:
+        return ""
+    return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
+
+
+def land_list():
+    """The Lands and cities page. Every country and every city gets an id, so a link can lead straight to it."""
     out = []
     for p in places:
-        picture = f'<img src="assets/img/places/{p["image"]}.webp" alt="{safe(p["alt"])}" loading="lazy">' if p["image"] else ""
-        note = '<p class="note">Known only from the map.</p>' if p["source"] == "map" else ""
-        out.append(f'<article class="place" id="{p["id"]}"><h2><a href="#{p["id"]}">{safe(p["name"])}</a></h2><div>{picture}<p>{safe(p["text"])}</p>{note}</div></article>')
+        piece = map_piece(p) if p["id"] in outlines else ""
+        power = f'<p class="line">{safe(p["power"])}</p>' if p["power"] else ""
+        note = '<p class="note">The books have not gone here yet. This much is written on the map.</p>' if p["source"] == "map" else ""
+        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
+        out.append(f'''
+<section class="land" id="{p["id"]}">
+  <div class="chart">{piece}</div>
+  <div><h2>{safe(p["name"])}</h2>{power}{paragraphs(p["text"])}{note}{land_picture(p, "wide")}{towns}</div>
+</section>''')
     return "".join(out)
+
+
+def land_links():
+    return "".join(f'<a href="#{p["id"]}">{safe(p["name"])}</a>' for p in places)
 
 
 def glossary_list():
@@ -255,8 +318,10 @@ BLOCKS = {
     "character_roster": character_roster(),
     "house_list": house_list(),
     "faction_list": faction_list(),
-    "map_spots": map_spots(),
-    "place_list": place_list(),
+    "map_lands": map_lands(),
+    "land_index": land_index(),
+    "land_links": land_links(),
+    "land_list": land_list(),
     "glossary_list": glossary_list(),
     "seal_row": seal_row(),
 }
@@ -269,12 +334,17 @@ def page_body(name):
     return body
 
 
+def page_address(name):
+    """The full address of one page. The home page is the bare address, with no index.html."""
+    return f"{ADDRESS}/" if name == "index" else f"{ADDRESS}/{name}.html"
+
+
 def full_page(name, title, description, body):
     links = "".join(
         f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
-    parts = {"title": safe(title), "description": safe(description), "links": links, "body": body, "name": name}
+    parts = {"title": safe(title), "description": safe(description), "address": ADDRESS, "url": page_address(name), "links": links, "body": body, "name": name}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
@@ -286,3 +356,7 @@ if __name__ == "__main__":
     for name, page in finished.items():
         (SITE / f"{name}.html").write_text(page, encoding="utf-8")
         print("built", f"site/{name}.html")
+    # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
+    rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name in finished)
+    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}/sitemap.xml\n", encoding="utf-8")

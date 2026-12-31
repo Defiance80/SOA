@@ -67,7 +67,7 @@ if ($('.stage')) {
   });
 }
 
-/* ---------- Map: drag, zoom, choose a place ---------- */
+/* ---------- Map: drag, zoom, light up a country ---------- */
 if ($('.map')) {
   const map = $('.map'), sheet = $('.sheet'), W = 1462, H = 2200;
   let x = 0, y = 0, k = 1;                         // position and zoom of the sheet
@@ -125,29 +125,63 @@ if ($('.map')) {
     if (b.dataset.zoom === 'all') { k = least(); draw(); } else zoom(b.dataset.zoom === 'in' ? 1.4 : 1 / 1.4);
   }));
 
-  const choose = (id, fly) => {
-    const spot = $(`.spot[data-place="${CSS.escape(id)}"]`); if (!spot) return false;
-    $$('.spot,.place').forEach(el => el.classList.toggle('on', el === spot || el.id === id));
-    if (fly) {
-      glide(true); k = Math.max(k, .95);
-      x = map.clientWidth / 2 - parseFloat(spot.style.left) / 100 * W * k;
-      y = map.clientHeight / 2 - parseFloat(spot.style.top) / 100 * H * k; draw();
+  /* Lighting a country. "dusk" is one shape that covers the whole map except the lit country. */
+  const lands = $$('.lands a'), dusk = $('.dusk'), card = $('.card');
+  let lit = null, before = null, finger = false;
+  const light = (a, dock) => {
+    if (!a) { map.classList.remove('lighting'); lit?.classList.remove('lit'); card.hidden = true; lit = null; return; }
+    if (a !== lit) {
+      lit?.classList.remove('lit'); lit = a; a.classList.add('lit'); map.classList.add('lighting');
+      dusk.setAttribute('d', `M0 0H${W}V${H}H0Z` + $('path', a).getAttribute('d'));
+      $('h2', card).textContent = a.dataset.name; $('.line', card).textContent = a.dataset.power;
+      $('.cities', card).textContent = a.dataset.cities; $('.go', card).href = a.getAttribute('href');
+      $$('.gazetteer a').forEach(l => l.classList.toggle('on', l.dataset.for === a.dataset.land));
     }
-    return true;
+    card.hidden = false; card.classList.toggle('dock', !!dock);
+    if (dock) card.style.transform = '';
   };
-  const show = id => {                              // bring the words about a place into view
-    const list = $('.gazetteer'), item = document.getElementById(id);
-    if (innerWidth > 900) list.scrollTo({ top: item.offsetTop - list.offsetTop - 12, behavior: calm ? 'auto' : 'smooth' });
-    else item.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  const follow = e => {                             // keep the card beside the mouse and inside the map
+    const box = map.getBoundingClientRect(), mx = e.clientX - box.left, my = e.clientY - box.top;
+    const cx = mx + 26 + card.offsetWidth > box.width ? mx - 26 - card.offsetWidth : mx + 26;
+    card.style.transform = `translate(${Math.max(8, cx)}px,${Math.max(8, Math.min(my - 30, box.height - card.offsetHeight - 8))}px)`;
   };
-  const pick = id => { choose(id, true); history.replaceState(null, '', '#' + id); show(id); };
-  $$('.spot').forEach(s => s.addEventListener('click', () => { if (moved <= 8) pick(s.dataset.place); }));
-  $$('.place h2 a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); pick(a.getAttribute('href').slice(1));
-  }));
-  const linked = () => { const id = location.hash.slice(1), found = choose(id, true); if (found) show(id); return found; };
-  const start = () => { home(); if (!linked()) choose('utilta', false); };
+  const fly = a => {                                // bring a country to the middle, large enough to read
+    const b = $('path', a).getBBox();
+    if (!b.width || !map.clientWidth) return;       // the map isn't on screen yet
+    glide(true); k = Math.min(1.1, .8 * map.clientWidth / b.width, .8 * map.clientHeight / b.height);
+    x = map.clientWidth / 2 - (b.x + b.width / 2) * k; y = map.clientHeight / 2 - (b.y + b.height / 2) * k; draw();
+  };
+  map.addEventListener('pointerdown', e => { before = lit; finger = e.pointerType !== 'mouse'; }, true);
+  map.addEventListener('dragstart', e => e.preventDefault());
+  map.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || touches.size) return;
+    const a = e.target.closest('.lands a');
+    light(a); if (a) follow(e);
+  });
+  map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touches.size) light(null); });
+  map.addEventListener('click', e => {
+    if (e.target.closest('.zoom')) return;
+    const a = e.target.closest('.lands a');
+    if (moved > 8 && e.detail) { e.preventDefault(); return; }       // that was a drag (a key press has detail 0)
+    if (finger && e.detail && a !== before) { e.preventDefault(); light(a, true); }  // first tap lights, second opens
+    else if (!a) light(null);
+  });
+  lands.forEach(a => {
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { fly(a); light(a, true); } });
+    a.addEventListener('blur', () => { if (lit === a && !finger) light(null); });
+  });
+  $$('.gazetteer a').forEach(l => {                 // the list lights the map too
+    const a = lands.find(n => n.dataset.land === l.dataset.for); if (!a) return;
+    const on = () => { if (innerWidth > 900) { fly(a); light(a, true); } };
+    let wait;                                       // a short pause, so crossing the list doesn't send the map flying
+    l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(on, 140); });
+    l.addEventListener('pointerleave', () => clearTimeout(wait));
+    l.addEventListener('focus', () => { if (l.matches(':focus-visible')) on(); });
+  });
+  const linked = () => { const a = lands.find(n => n.dataset.land === location.hash.slice(1)); if (a) { fly(a); light(a, true); } return a; };
+  const start = () => { home(); linked(); };
   start(); addEventListener('hashchange', linked);
+  addEventListener('pageshow', e => { if (e.persisted) light(null); });   // coming back with the Back button
   let wide = map.clientWidth;
   new ResizeObserver(() => { if (!wide && map.clientWidth) start(); else draw(); wide = map.clientWidth; }).observe(map);
 }

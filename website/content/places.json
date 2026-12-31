@@ -2,253 +2,484 @@
   {
     "id": "quandrum",
     "name": "Quandrum",
-    "x": 60.02,
-    "y": 24.35,
-    "w": 15.05,
-    "h": 2.5,
-    "text": "The country ruled from Utilta. The two names are often used as one. Utilta sits on its western coast, where the land gives out into the sea.",
+    "power": "The empire ruled from Utilta",
+    "text": [
+      "The country ruled from Utilta. The two names are often used as one. The old houses still say Utilta when they mean the whole country. Newer provincial cities say Quandrum, and mean that they are not Utilta’s.",
+      "The capital sits on the western coast, where the land gives out into the sea. East of it lies a desert, and beyond the desert the mountains."
+    ],
     "image": "",
     "alt": "",
-    "source": "book"
-  },
-  {
-    "id": "utilta",
-    "name": "Utilta",
-    "x": 62.9,
-    "y": 28.75,
-    "w": 15.2,
-    "h": 5,
-    "text": "The vast, ancient, walled capital of Quandrum, closed to the outside world since the War of the Black Queen. Its poorest wards lie stacked beneath the white towers, and the deepest of them is the Ninth.",
-    "image": "utilta",
-    "alt": "The white towers of Utilta above a desert road",
-    "source": "book"
-  },
-  {
-    "id": "solspire",
-    "name": "Solspire",
-    "x": 55.36,
-    "y": 34.6,
-    "w": 5.27,
-    "h": 2.5,
-    "text": "The palace and seat of the Emperor in Utilta.",
-    "image": "lower-city",
-    "alt": "Lit towers above the great wall, with the low wards in shadow beneath",
-    "source": "book"
-  },
-  {
-    "id": "nirarch",
-    "name": "The Nirarch",
-    "x": 83.12,
-    "y": 23.5,
-    "w": 8.28,
-    "h": 7.0,
-    "text": "The range beyond the Sahrin Waste, east of Utilta, where the Ruins of the Sleeping Gods lie.",
-    "image": "nirarch",
-    "alt": "An armored hand on a carving of robed figures and horned beasts",
-    "source": "book"
-  },
-  {
-    "id": "astal-coil",
-    "name": "Astal Coil",
-    "x": 58.59,
-    "y": 19.9,
-    "w": 6.77,
-    "h": 1.5,
-    "text": "A port on the north coast of Quandrum. Its harbor is built in a spiral, so one storm can never take the whole fleet.",
-    "image": "northsea",
-    "alt": "A frozen northern sea under a pale sun",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "utilta",
+        "name": "Utilta",
+        "text": "The vast, ancient, walled capital, closed to the outside world since the War of the Black Queen. It rises white out of the desert sand, mile upon mile of pale towers and tiered districts. Rail and road serve the city lavishly, then end against its walls.",
+        "image": "utilta",
+        "alt": "The white towers of Utilta above a desert road"
+      },
+      {
+        "id": "solspire",
+        "name": "Solspire",
+        "text": "The palace and seat of the Emperor, set apart at the city’s crown. A single guarded road climbs to its gates, and every petitioner, lord and returning soldier walks the last of it alone.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "lower-city",
+        "name": "The Lower City",
+        "text": "The low wards of Utilta, where the poor and most Eliants live stacked beneath the white towers.",
+        "image": "lower-city",
+        "alt": "Lit towers above the great wall, with the low wards in shadow beneath"
+      },
+      {
+        "id": "ninth",
+        "name": "The Ninth",
+        "text": "The deepest ward of the Lower City: fighting pits, lit doorways, noodle steam and the Orma trade. The maps draw it small.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "sahrin",
+        "name": "The Sahrin Waste",
+        "text": "The scorched desert east of Utilta. In Crown season its heat breathes on the city.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "nirarch",
+        "name": "The Nirarch Mountains",
+        "text": "The range beyond the Sahrin Waste, where the Ruins of the Sleeping Gods lie. Robed figures and horned beasts are cut into its cliffs, and nobody agrees what they remember.",
+        "image": "nirarch",
+        "alt": "An armored hand on a carving of robed figures and horned beasts"
+      },
+      {
+        "id": "astal-coil",
+        "name": "Astal Coil",
+        "text": "A port on the north coast. Its harbor is built in a spiral, so one storm can never take the whole fleet.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "kethra",
+        "name": "Kethra",
+        "text": "East of Astal Coil, the last warm anchorage before the frozen lakes. It is a city of grey stone on three terraced hills, with the border wall along the highest ridge behind it.",
+        "image": "northsea",
+        "alt": "A frozen northern sea under a pale sun"
+      },
+      {
+        "id": "lumnais-ford",
+        "name": "Lumnais Ford",
+        "text": "A river city. Every grain barge in the country passes under its bridge, and the city taxes each one twice, coming and going.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "dhalmora",
+        "name": "Dhalmora",
+        "text": "The last real city before the jungle, in the south of the country. They mine copper there, and ring a bell at dusk to count who came back from the tree line.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "uwell",
     "name": "Uwell",
-    "x": 63.41,
-    "y": 39.25,
-    "w": 11.29,
-    "h": 5.5,
-    "text": "A nation driven underground, whose cities lie beneath the earth southeast of Utilta, counted by number rather than name. The surface above is the Cursed Lands, poisoned and ash-covered, left by the war that took the top off a country.",
+    "power": "The buried kingdom, ruled by House Aisech",
+    "text": [
+      "A nation driven underground, whose cities lie beneath the earth southeast of Utilta. Hundreds of lesser settlements gather around a handful of great cities.",
+      "Each city has a name at home and a number for outsiders, because a number is harder to put on a map."
+    ],
     "image": "uwell",
     "alt": "An underground city of bridges and blue-green light",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "shadewalk",
+        "name": "Shadewalk",
+        "text": "City Two, the seat of rule, known to outsiders only by its number. House Aisech keeps its throne here.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "khalderis",
+        "name": "Khalderis",
+        "text": "City One, the mother city, sealed and uncounted since the War of the Black Queen.",
+        "image": "khalderis",
+        "alt": "Two armored figures before the towering doors of a dark, abandoned library"
+      },
+      {
+        "id": "luminara",
+        "name": "Luminara",
+        "text": "City Five, the highest and most affluent. Crystal chandeliers light its avenues, silver bridges cross its canals, and fountains spend clear water for beauty in a country where the lower districts measure it by the cup.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "caterbrook",
+        "name": "Caterbrook",
+        "text": "City Six, the merchant city. Its market is loud and crowded. Eliants walk through it openly, and no one stares.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "cindralis",
+        "name": "Cindralis",
+        "text": "The City of Shadows, which keeps the deep mines. Glowstones cast an amber haze over crooked streets and stacked homes.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "cursed-lands",
+        "name": "The Cursed Lands",
+        "text": "The poisoned, ash-covered surface above Uwell, left by the war that took the top off a country.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "faint",
     "name": "Faint",
-    "x": 50.99,
-    "y": 12.75,
-    "w": 9.78,
-    "h": 3.5,
-    "text": "The cold land north across the sea, home of the war-kingdom of Volkhorra. Volkhorra’s alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
+    "power": "The war-kingdom of Volkhorra",
+    "text": [
+      "The cold land north across the sea."
+    ],
     "image": "faint",
     "alt": "A harbor market in Faint",
-    "source": "book"
-  },
-  {
-    "id": "rindon",
-    "name": "Rindon",
-    "x": 18.79,
-    "y": 46.25,
-    "w": 8.28,
-    "h": 3.0,
-    "text": "A nation that lives largely in the sky. Its capital, Aetheris, floats, and its air-warships are the finest ever built.",
-    "image": "",
-    "alt": "",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "volkhorra",
+        "name": "Volkhorra",
+        "text": "The war-kingdom of Faint, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "damascus",
     "name": "Damascus",
-    "x": 25.79,
-    "y": 61.25,
-    "w": 12.79,
-    "h": 8.5,
-    "text": "A distant power across the sea whose capital, Karkadann, sits atop the world’s oldest and most exhausted forge.",
+    "power": "The iron power across the sea",
+    "text": [
+      "A distant power across the western sea. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks."
+    ],
     "image": "",
     "alt": "",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "karkadann",
+        "name": "Karkadann",
+        "text": "The iron capital. It sits atop the world’s oldest and most exhausted forge, and the mines beneath its Iron Court have been worked for eleven hundred years.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
-    "id": "ari-sapeia",
-    "name": "Ari-Sapeia",
-    "x": 49.26,
-    "y": 85.15,
-    "w": 12.79,
-    "h": 3.0,
-    "text": "The far south of the world, shut behind a storm that never breaks. Everyone knows the name. No one has been.",
+    "id": "rindon",
+    "name": "Rindon",
+    "power": "The nation in the sky",
+    "text": [
+      "A nation that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built."
+    ],
     "image": "",
     "alt": "",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "aetheris",
+        "name": "Aetheris",
+        "text": "The floating capital, and home of a high academy.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "narch",
+        "name": "Narch",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "vador",
+        "name": "Vador",
+        "text": "A city marked on the map, in the far southwest.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "profront",
     "name": "Profront",
-    "x": 15.63,
-    "y": 86.75,
-    "w": 9.78,
-    "h": 4.5,
-    "text": "The homeland the Eliants lost. Its jewel was Klemnar, a city said to have built with thought where others build with hands. It fell in the Eliant Wars, and three histories disagree about how.",
+    "power": "The lost homeland of the Eliants",
+    "text": [
+      "From here the Eliants raised a civilization that every nation measured itself against. The Eliant Wars left it a poisoned waste."
+    ],
     "image": "",
     "alt": "",
-    "source": "book"
+    "source": "book",
+    "places": [
+      {
+        "id": "klemnar",
+        "name": "Klemnar",
+        "text": "The jewel of Profront, built on a coast the color of slate. It was said to have built with thought where others build with hands, with machines that were grown and not forged. It fell in the Eliant Wars, and three histories disagree about how.",
+        "image": "klemnar",
+        "alt": "A woman carries a sleeping child out of a burning city of crystal towers"
+      }
+    ]
   },
   {
-    "id": "sea-of-souls",
-    "name": "Sea of Souls",
-    "x": 47.08,
-    "y": 72.0,
-    "w": 24.83,
-    "h": 9.0,
-    "text": "Cursed, restless, unforgiving. Sailors say the souls of the drowned wander here, bound to whirlpools and wrath. Few who enter ever return.",
+    "id": "ari-sapeia",
+    "name": "Ari-Sapeia",
+    "power": "The sealed south",
+    "text": [
+      "The far south of the world, shut behind a storm that never breaks. Everyone knows the name. No one has been."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "book",
+    "places": [
+      {
+        "id": "ivro",
+        "name": "Ivro",
+        "text": "A city marked on the map, in the west.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "stonehearth",
+        "name": "Stonehearth",
+        "text": "A city marked on the map, in the east.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "anki",
     "name": "Anki",
-    "x": 41.21,
-    "y": 45.5,
-    "w": 9.78,
-    "h": 7.5,
-    "text": "The Land of Eternal Dawn. The ancient Zanak Vaults are marked here, above the city of Hollow Dune.",
+    "power": "The Land of Eternal Dawn",
+    "text": [
+      "An island far to the west. Nobody goes there by water. The straits around it are the breeding ground of the Leviathans, sea serpents the length of a harbor mole."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "book",
+    "places": [
+      {
+        "id": "zanak-vaults",
+        "name": "The Zanak Vaults",
+        "text": "Ancient vaults, kept by a brotherhood that has never needed a wall. It has the sea.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "hollow-dune",
+        "name": "Hollow Dune",
+        "text": "A city marked on the map, below the vaults.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "amunel",
     "name": "Amunel",
-    "x": 80.56,
-    "y": 43.0,
-    "w": 9.03,
-    "h": 7.5,
-    "text": "Its capital is Nivathis. The Fletch Facility here is the largest distributor of biotech in the world.",
+    "power": "",
+    "text": [
+      "A land known for biotech. Its licensed engineers keep a trade-house in Uwell, and are hired far from home."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
-  },
-  {
-    "id": "station",
-    "name": "Station",
-    "x": 79.96,
-    "y": 64.25,
-    "w": 9.03,
-    "h": 8.5,
-    "text": "The crossroads. A black market with free trade, where a buyer finds what is hard to find.",
-    "image": "",
-    "alt": "",
-    "source": "map"
+    "source": "book",
+    "places": [
+      {
+        "id": "nivathis",
+        "name": "Nivathis",
+        "text": "The capital. Its merchants have bought Uwell’s blue Orma for a generation.",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "id": "fletch",
+        "name": "The Fletch Facility",
+        "text": "The largest distributor of biotech in the world.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "sect",
     "name": "Sect",
-    "x": 77.33,
-    "y": 76.0,
-    "w": 9.03,
-    "h": 4.5,
-    "text": "A prison colony in the southern waters.",
+    "power": "The prison colony",
+    "text": [
+      "A prison colony, half a world south of Uwell. Its prisoners work the mines, and what leaves Sect leaves under guard. Some of it still reaches the north, with traders who take the crooked way."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "book",
+    "places": []
+  },
+  {
+    "id": "station",
+    "name": "Station",
+    "power": "The crossroads",
+    "text": [
+      "A crossroads and a black market with free trade, where a buyer finds what is hard to find."
+    ],
+    "image": "",
+    "alt": "",
+    "source": "map",
+    "places": []
   },
   {
     "id": "perus",
     "name": "Perus",
-    "x": 23.15,
-    "y": 31.5,
-    "w": 8.28,
-    "h": 4.5,
-    "text": "North of Rindon on the western landmass. Its marked city is Cadris.",
+    "power": "",
+    "text": [
+      "The mountain country north of Rindon."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "map",
+    "places": [
+      {
+        "id": "cadris",
+        "name": "Cadris",
+        "text": "A city marked on the map, in the north.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "puten",
     "name": "Puten",
-    "x": 33.24,
-    "y": 8.6,
-    "w": 8.28,
-    "h": 3.5,
-    "text": "The far northwest. Its marked city is Red Basin.",
+    "power": "",
+    "text": [
+      "The far northwest, across a neck of land from Jolzer and Faint."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "map",
+    "places": [
+      {
+        "id": "red-basin",
+        "name": "Red Basin",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "jolzer",
     "name": "Jolzer",
-    "x": 49.11,
-    "y": 7.75,
-    "w": 6.77,
-    "h": 3.0,
-    "text": "North of Faint. Its marked city is Stoneway.",
+    "power": "",
+    "text": [
+      "The land north of Faint."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "map",
+    "places": [
+      {
+        "id": "stoneway",
+        "name": "Stoneway",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "oblique",
     "name": "Oblique",
-    "x": 73.86,
-    "y": 52.0,
-    "w": 9.78,
-    "h": 3.5,
-    "text": "South of Uwell. Its marked city is Val Serra.",
+    "power": "",
+    "text": [
+      "The land south of Uwell and Amunel."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "map",
+    "places": [
+      {
+        "id": "val-serra",
+        "name": "Val Serra",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "kame",
-    "name": "Kame and Anuci",
-    "x": 66.04,
-    "y": 61.5,
-    "w": 8.28,
-    "h": 7.5,
-    "text": "Two lands on one island in the Central Sea, with the cities of Talars and Balandar’s Rest.",
+    "name": "Kame",
+    "power": "",
+    "text": [
+      "The northern half of an island in the Central Sea, shared with Anuci."
+    ],
     "image": "",
     "alt": "",
-    "source": "map"
+    "source": "map",
+    "places": [
+      {
+        "id": "talars",
+        "name": "Talars",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "id": "anuci",
+    "name": "Anuci",
+    "power": "",
+    "text": [
+      "The southern half of the island it shares with Kame."
+    ],
+    "image": "",
+    "alt": "",
+    "source": "map",
+    "places": [
+      {
+        "id": "balandars-rest",
+        "name": "Balandar’s Rest",
+        "text": "A city marked on the map.",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "id": "sea-of-souls",
+    "name": "Sea of Souls",
+    "power": "The cursed water",
+    "text": [
+      "Cursed, restless, unforgiving. The souls of the drowned are said to wander here, bound to whirlpools and wrath. Few who enter ever return."
+    ],
+    "image": "",
+    "alt": "",
+    "source": "map",
+    "places": []
+  },
+  {
+    "id": "fame",
+    "name": "Fame",
+    "power": "",
+    "text": [
+      "A land north of Quandrum, behind harsh winters and frozen lakes, from which many Eliants escaped to Utilta. It is not marked on this map."
+    ],
+    "image": "",
+    "alt": "",
+    "source": "book",
+    "places": []
   }
 ]
