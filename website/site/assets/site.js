@@ -49,6 +49,10 @@ if ($('.stage')) {
     ul.scrollLeft = li.offsetLeft - ul.clientWidth / 2 + li.clientWidth / 2;
     return true;
   };
+  $$('.nearer').forEach(b => b.addEventListener('click', () => {
+    const near = b.parentElement.classList.toggle('near');
+    b.textContent = near ? 'Step back' : 'Look closer';
+  }));
   const fromAddress = () => show(location.hash.slice(1));
   if (!fromAddress()) show(people[0].id);
   addEventListener('hashchange', () => { if (fromAddress()) $('.stage').scrollIntoView(); });
@@ -199,11 +203,36 @@ if ($('#find')) {
   });
 }
 
+/* ---------- Home: the sealed door ---------- */
+if (document.documentElement.classList.contains('shut')) {
+  const page = document.documentElement, gate = $('.gate');
+  const others = [...$$('body > *'), ...$$('main > *')].filter(n => !n.contains(gate) && n.tagName !== 'SCRIPT');
+  const hush = on => others.forEach(n => { n.inert = on; });      // while the door is shut, the keyboard stays on it
+  let going = false;
+  const open = () => {
+    if (going) return; going = true;
+    try { sessionStorage.opened = 1; } catch {}
+    page.classList.add('opening'); hush(false);
+    setTimeout(() => page.classList.remove('shut'), 2350);
+    setTimeout(() => page.classList.remove('opening'), 4200);
+  };
+  hush(true);
+  gate.addEventListener('click', open);
+  for (const n of ['wheel', 'touchmove']) gate.addEventListener(n, open, { passive: true });
+  addEventListener('keydown', e => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) open(); });
+  setTimeout(open, 9000);                             // it opens by itself, so nobody gets stuck outside
+}
+
 /* ---------- Home: the opening film ---------- */
 if ($('.hero')) {
   const film = $('.hero video'), b = $('.hero .still');
   const label = () => { b.textContent = film.paused ? 'Play the film' : 'Pause the film'; };
   const play = () => film.play().catch(() => {});      // some phones refuse until the visitor taps
+  const pair = $('.brothers');
+  if (!calm && matchMedia('(hover:hover) and (min-width:901px)').matches) $('.hero').addEventListener('pointermove', e => {
+    pair.style.setProperty('--mx', (e.clientX / innerWidth - .5) * -26 + 'px');      // the brothers shift a little
+    pair.style.setProperty('--my', (e.clientY / innerHeight - .5) * -12 + 'px');     // with the mouse, like layers of a stage
+  });
   let halted = calm;                                  // visitors who asked for less motion get the still picture
   if (calm) film.pause();
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
@@ -261,6 +290,8 @@ if ($('.orbit')) (async () => {
   let lost = false;
   const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
   const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  // The chart's pictures are heavy, so they wait until the visitor is nearly there.
+  await new Promise(near => { const w = new IntersectionObserver(([e]) => { if (e.isIntersecting) { w.disconnect(); near(); } }, { rootMargin: '900px' }); w.observe(screen); });
   let relief, stone, gl;
   try {
     gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) throw 0;

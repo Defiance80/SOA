@@ -1,6 +1,16 @@
+<script>
+  // The sealed door only shows once per visit, and never to someone who asked their device for less motion.
+  try { if (!sessionStorage.opened && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('shut') } catch {}
+</script>
+<div class="gate"><div class="leaf"></div><div class="leaf right"></div><div class="beam"></div>
+  <div class="lock"><img src="assets/img/gate.webp" alt="" width="900" height="900"></div>
+  <p>This tomb was sealed from the inside.</p>
+  <button class="plaque" type="button">Break the seal</button>
+</div>
 <section class="hero">
   <video muted loop playsinline poster="assets/img/scenes/opening.webp" src="assets/film/opening.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div>
+  <div class="brothers" aria-hidden="true"><img class="r" src="assets/img/figures/poster-raijeen.webp" alt="" width="425" height="1010"><img class="a" src="assets/img/figures/poster-aesir.webp" alt="" width="718" height="1010"></div>
+  <div class="words">
     <h1><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></h1>
     <p>On Eloquence, myth is only history someone needed you to forget.</p>
     <p class="line">A dark fantasy book series by Cory Austin</p>
@@ -71,11 +81,11 @@
 
 <section class="shelf">
   <img class="behind" src="assets/img/scenes/roads.webp" alt="" width="1920" height="1080" loading="lazy">
-  <a href="books.html"><img src="assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
+  <a class="tome" href="books.html"><img src="assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
   <div>
     <h2>Power is forgotten science. Every truth has a price.</h2>
     <p>The saga opens with <i>Genesis of Two Sons</i> and continues in <i>Parasites &amp; Prophecies</i>.</p>
     <a class="plaque" href="books.html">See the books</a>
   </div>
-  <a href="books.html"><img src="assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
+  <a class="tome" href="books.html"><img src="assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
 </section>

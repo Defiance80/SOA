@@ -35,9 +35,19 @@
   <nav id="nav" aria-label="Main"><a href="world.html">The known world</a><a href="places.html">Lands and cities</a><a href="characters.html">Characters</a><a href="houses.html">Houses and factions</a><a href="lore.html">Lore</a><a href="books.html">The books</a></nav>
 </header>
 <main id="main">
+<script>
+  // The sealed door only shows once per visit, and never to someone who asked their device for less motion.
+  try { if (!sessionStorage.opened && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('shut') } catch {}
+</script>
+<div class="gate"><div class="leaf"></div><div class="leaf right"></div><div class="beam"></div>
+  <div class="lock"><img src="assets/img/gate.webp" alt="" width="900" height="900"></div>
+  <p>This tomb was sealed from the inside.</p>
+  <button class="plaque" type="button">Break the seal</button>
+</div>
 <section class="hero">
   <video muted loop playsinline poster="assets/img/scenes/opening.webp" src="assets/film/opening.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div>
+  <div class="brothers" aria-hidden="true"><img class="r" src="assets/img/figures/poster-raijeen.webp" alt="" width="425" height="1010"><img class="a" src="assets/img/figures/poster-aesir.webp" alt="" width="718" height="1010"></div>
+  <div class="words">
     <h1><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></h1>
     <p>On Eloquence, myth is only history someone needed you to forget.</p>
     <p class="line">A dark fantasy book series by Cory Austin</p>
@@ -77,9 +87,9 @@
 
 <section class="party">
   <div class="title"><h2>Choose who to follow</h2></div>
-  <div class="tabs" role="tablist" aria-label="Characters"><button type="button" role="tab" id="tab-aesir" aria-controls="who-aesir"><img src="assets/img/people/aesir.webp" alt=""><span>Aesir</span></button><button type="button" role="tab" id="tab-raijeen" aria-controls="who-raijeen"><img src="assets/img/people/raijeen.webp" alt=""><span>Raijeen</span></button><button type="button" role="tab" id="tab-naska" aria-controls="who-naska"><img src="assets/img/people/naska.webp" alt=""><span>Naska</span></button><button type="button" role="tab" id="tab-askan" aria-controls="who-askan"><img src="assets/img/people/askan.webp" alt=""><span>Askan</span></button><button type="button" role="tab" id="tab-madalene" aria-controls="who-madalene"><img src="assets/img/people/madalene.webp" alt=""><span>Madalene</span></button><button type="button" role="tab" id="tab-khataar" aria-controls="who-khataar"><img src="assets/img/people/khataar.webp" alt=""><span>Kha’Taar</span></button></div>
-<article class="who" role="tabpanel" id="who-aesir" aria-labelledby="tab-aesir">
-  <img class="figure" src="assets/img/people/aesir.webp" alt="Aesir Dakshad, a Black man with long dark red locs, pale grey eyes and a scar over one brow, drawn in a dark anime style">
+  <div class="tabs" role="tablist" aria-label="Characters"><button type="button" role="tab" id="tab-aesir" aria-controls="who-aesir" style="--light:#d8452f"><img class="standing" src="assets/img/figures/aesir.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/aesir.webp" alt="" loading="lazy"><span>Aesir</span></button><button type="button" role="tab" id="tab-raijeen" aria-controls="who-raijeen" style="--light:#9a86ff"><img class="standing" src="assets/img/figures/raijeen.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/raijeen.webp" alt="" loading="lazy"><span>Raijeen</span></button><button type="button" role="tab" id="tab-naska" aria-controls="who-naska" style="--light:#b767ea"><img class="standing" src="assets/img/figures/naska.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/naska.webp" alt="" loading="lazy"><span>Naska</span></button><button type="button" role="tab" id="tab-askan" aria-controls="who-askan" style="--light:#d39250"><img class="standing" src="assets/img/figures/askan.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/askan.webp" alt="" loading="lazy"><span>Askan</span></button><button type="button" role="tab" id="tab-madalene" aria-controls="who-madalene" style="--light:#ef4456"><img class="standing" src="assets/img/figures/madalene.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/madalene.webp" alt="" loading="lazy"><span>Madalene</span></button><button type="button" role="tab" id="tab-khataar" aria-controls="who-khataar" style="--light:#4fd6b4"><img class="standing" src="assets/img/figures/khataar.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/khataar.webp" alt="" loading="lazy"><span>Kha’Taar</span></button></div>
+<article class="who" role="tabpanel" id="who-aesir" aria-labelledby="tab-aesir" style="--light:#d8452f">
+  <img class="figure" src="assets/img/figures/aesir.webp" alt="Aesir Dakshad, a Black man with long dark red locs, pale grey eyes and a scar over one brow, drawn in a dark anime style" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#dakshad"><img src="assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
     <h3>Aesir Dakshad</h3>
@@ -88,8 +98,8 @@
     <p><a class="go" href="characters.html#aesir">More about Aesir</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-raijeen" aria-labelledby="tab-raijeen">
-  <img class="figure" src="assets/img/people/raijeen.webp" alt="Raijeen Dakshad, a young Black man with short blue-black curls, a sharp fade, pale violet eyes and a scar above one brow">
+<article class="who" role="tabpanel" id="who-raijeen" aria-labelledby="tab-raijeen" style="--light:#9a86ff">
+  <img class="figure" src="assets/img/figures/raijeen.webp" alt="Raijeen Dakshad, a young Black man with short blue-black curls, a sharp fade, pale violet eyes and a scar above one brow" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#dakshad"><img src="assets/img/seal-dakshad.webp" alt="House Dakshad, the hawk" width="520" height="520"></a>
     <h3>Raijeen Dakshad</h3>
@@ -98,8 +108,8 @@
     <p><a class="go" href="characters.html#raijeen">More about Raijeen</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-naska" aria-labelledby="tab-naska">
-  <img class="figure" src="assets/img/people/naska.webp" alt="Naska Sulph, a young Black woman with purple-threaded braids, green eyes and a worn leather collar, drawn in a dark anime style">
+<article class="who" role="tabpanel" id="who-naska" aria-labelledby="tab-naska" style="--light:#b767ea">
+  <img class="figure" src="assets/img/figures/naska.webp" alt="Naska Sulph, a young Black woman with purple-threaded braids, green eyes and a worn leather collar, drawn in a dark anime style" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#sulph"><img src="assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
     <h3>Naska Sulph</h3>
@@ -108,8 +118,8 @@
     <p><a class="go" href="characters.html#naska">More about Naska</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-askan" aria-labelledby="tab-askan">
-  <img class="figure" src="assets/img/people/askan.webp" alt="Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat">
+<article class="who" role="tabpanel" id="who-askan" aria-labelledby="tab-askan" style="--light:#d39250">
+  <img class="figure" src="assets/img/figures/askan.webp" alt="Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#sulph"><img src="assets/img/seal-sulph.webp" alt="House Sulph, the bear" width="520" height="520"></a>
     <h3>Askan Sulph</h3>
@@ -118,8 +128,8 @@
     <p><a class="go" href="characters.html#askan">More about Askan</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-madalene" aria-labelledby="tab-madalene">
-  <img class="figure" src="assets/img/people/madalene.webp" alt="Madalene Rolt, a young Black woman with natural curls pinned with gold cuffs, green eyes and a crimson jacket with a gold lion clasp">
+<article class="who" role="tabpanel" id="who-madalene" aria-labelledby="tab-madalene" style="--light:#ef4456">
+  <img class="figure" src="assets/img/figures/madalene.webp" alt="Madalene Rolt, a young Black woman with natural curls pinned with gold cuffs, green eyes and a crimson jacket with a gold lion clasp" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#rolt"><img src="assets/img/seal-rolt.webp" alt="House Rolt, the lion" width="520" height="520"></a>
     <h3>Madalene Rolt</h3>
@@ -128,8 +138,8 @@
     <p><a class="go" href="characters.html#madalene">More about Madalene</a></p>
   </div>
 </article>
-<article class="who" role="tabpanel" id="who-khataar" aria-labelledby="tab-khataar">
-  <img class="figure" src="assets/img/people/khataar.webp" alt="Kha’Taar Aisech, a dark-skinned Black woman with long straight dark hair, amber eyes and a gold collar over green silk">
+<article class="who" role="tabpanel" id="who-khataar" aria-labelledby="tab-khataar" style="--light:#4fd6b4">
+  <img class="figure" src="assets/img/figures/khataar.webp" alt="Kha’Taar Aisech, a dark-skinned Black woman with long straight dark hair, amber eyes and a gold collar over green silk" height="1080" loading="lazy">
   <div class="framed">
     <a class="seal" href="houses.html#aisech"><img src="assets/img/seal-aisech.webp" alt="House Aisech, the cobra" width="520" height="520"></a>
     <h3>Kha’Taar Aisech</h3>
@@ -171,13 +181,13 @@
 
 <section class="shelf">
   <img class="behind" src="assets/img/scenes/roads.webp" alt="" width="1920" height="1080" loading="lazy">
-  <a href="books.html"><img src="assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
+  <a class="tome" href="books.html"><img src="assets/img/book-1.webp" alt="Book cover of Genesis of Two Sons, with a red-haired swordsman and a young soldier under a huge moon" width="760" height="1147" loading="lazy"></a>
   <div>
     <h2>Power is forgotten science. Every truth has a price.</h2>
     <p>The saga opens with <i>Genesis of Two Sons</i> and continues in <i>Parasites &amp; Prophecies</i>.</p>
     <a class="plaque" href="books.html">See the books</a>
   </div>
-  <a href="books.html"><img src="assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
+  <a class="tome" href="books.html"><img src="assets/img/book-2.webp" alt="Book cover of Parasites and Prophecies, with a black serpent coiled around a golden shield" width="760" height="1147" loading="lazy"></a>
 </section>
 
 </main>

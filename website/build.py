@@ -140,8 +140,12 @@ def character_stage():
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         out.append(f'''
-<article class="person" id="{c["id"]}" tabindex="-1">
-  <div class="portrait"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}"></div>
+<article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
+  <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="" loading="lazy">
+  <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
+  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" loading="lazy">
+    <img class="close" src="assets/img/people/{c["id"]}.webp" alt="" loading="lazy">
+    <button class="nearer" type="button">Look closer</button></div>
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
@@ -158,11 +162,12 @@ def party():
     """Home page: six portraits to press, and one large figure at a time."""
     chosen = [next(c for c in characters if c["id"] == name) for name in PARTY]
     tabs = "".join(
-        f'<button type="button" role="tab" id="tab-{c["id"]}" aria-controls="who-{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="">'
+        f'<button type="button" role="tab" id="tab-{c["id"]}" aria-controls="who-{c["id"]}" style="--light:{c["light"]}">'
+        f'<img class="standing" src="assets/img/figures/{c["id"]}.webp" alt="" height="1080" loading="lazy"><img class="face" src="assets/img/people/{c["id"]}.webp" alt="" loading="lazy">'
         f'<span>{safe(c["name"].split()[0])}</span></button>' for c in chosen)
     panels = "".join(f'''
-<article class="who" role="tabpanel" id="who-{c["id"]}" aria-labelledby="tab-{c["id"]}">
-  <img class="figure" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}">
+<article class="who" role="tabpanel" id="who-{c["id"]}" aria-labelledby="tab-{c["id"]}" style="--light:{c["light"]}">
+  <img class="figure" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" loading="lazy">
   <div class="framed">
     {seal_of(house_by_id.get(c["house"]))}
     <h3>{safe(c["name"])}</h3>
@@ -216,13 +221,14 @@ def house_list():
     out = []
     for h in houses:
         members = [c for c in characters if c["house"] == h["id"]]
-        links = "".join(f'<a href="characters.html#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="">{safe(c["name"].split()[0])}</a>' for c in members)
+        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]}"><img src="assets/img/figures/{c["id"]}.webp" alt="" height="1080" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c in members)
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
-<section class="house" id="{h["id"]}">
+<section class="house" id="{h["id"]}" style="--light:{h["light"]}">
   <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["beast"].lower())}" width="520" height="520">
   <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}</div>
-  <div class="kin">{words}<div class="members">{links}</div></div>
+  <div class="kin">{words}</div>
+  <div class="members">{links}</div>
 </section>''')
     return "".join(out)
 
