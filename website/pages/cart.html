@@ -1,0 +1,21 @@
+<section class="till">
+  <div class="title"><h1>Your cart</h1></div>
+  <p class="trial" hidden>This is a practice copy of the shop. No real cards, no real orders.</p>
+  <p class="notice" role="status">Opening the cart…</p>
+  <noscript><p>The cart needs JavaScript, which is turned off in this browser.</p></noscript>
+  <form class="basket framed" hidden>
+    <ul>{{cart_rows}}</ul>
+    <dl><div><dt>Items</dt><dd data-sum="items"></dd></div><div class="post"><dt>Shipping</dt><dd data-sum="shipping" data-cents="{{shipping_cents}}"></dd></div><div class="total"><dt>Total{{tax_note}}</dt><dd data-sum="total"></dd></div></dl>
+    <p>Your card is charged today. The date for each item is beside it above.</p>
+    <button class="plaque" type="submit">Go to payment</button>
+    <p class="wrong" role="alert"></p>
+    <p class="fine">You’ll pay on a secure page run by Stripe. This site never sees your card number.</p>
+  </form>
+  <div class="answers" hidden>
+    <h2>Before you pre-order</h2>
+    <details><summary>When will my order arrive?</summary><div><p>Your cart shows the date for each item. If a date changes, you’ll get an email with the new one and the choice to wait or cancel for a full refund.</p></div></details>
+    <details><summary>When am I charged?</summary><div><p>When you place the pre-order. The total, with shipping, is shown before you pay.</p></div></details>
+    <details><summary>Can I cancel?</summary><div><p>Yes, for a full refund, any time before we send the item. {{cancel_line}}</p></div></details>
+    {{audio_answer}}<details><summary>Where do you ship?</summary><div><p>{{ship_where}}</p></div></details>
+  </div>
+</section>

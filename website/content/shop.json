@@ -1,0 +1,14 @@
+{
+  "open": false,
+  "contact_email": null,
+  "shipping_cents": null,
+  "countries": ["US"],
+  "sales_tax": false,
+  "items": [
+    {"id": "book-1", "name": "Genesis of Two Sons", "format": "Book One, hardcover", "price_cents": 4999, "mailed": true, "ready_by": "2027-03-31", "most": 10, "picture": "book-1.webp"},
+    {"id": "book-2", "name": "Parasites & Prophecies", "format": "Book Two, hardcover", "price_cents": 4999, "mailed": true, "ready_by": "2027-03-31", "most": 10, "picture": "book-2.webp"},
+    {"id": "book-1-audio", "name": "Genesis of Two Sons", "format": "Book One, audiobook", "price_cents": 1999, "mailed": false, "ready_by": null, "most": 1, "picture": "book-1.webp", "tax_code": "txcd_10301000"},
+    {"id": "book-2-audio", "name": "Parasites & Prophecies", "format": "Book Two, audiobook", "price_cents": 1999, "mailed": false, "ready_by": null, "most": 1, "picture": "book-2.webp", "tax_code": "txcd_10301000"},
+    {"id": "map", "name": "Map of Eloquence", "format": "The known world", "price_cents": 2999, "mailed": null, "ready_by": null, "most": 10, "picture": "map.webp"}
+  ]
+}

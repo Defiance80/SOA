@@ -1,6 +1,7 @@
 # Shadows of Ascension website
 
 - `content/` holds the characters, houses, factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
+- `content/shop.json` holds the prices, the ship date and the switch that opens the shop.
 - `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
 - `site/` is the finished website, and the only folder to upload.
@@ -68,6 +69,33 @@ The first film in the list is the one framed on the home page. All of them are i
 
 A scene needs only the two pictures, an `"id"`, a `"title"` and an `"alt"` (a description for people who can't see it), in the `"scenes"` list.
 The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and loops.
+
+## The pre-order shop
+How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
+
+Everything you would change is in `content/shop.json`:
+- `items`: everything for sale. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
+  - `price_cents`: whole cents, so $20.00 is `2000`.
+  - `ready_by`: the date you promise, as year-month-day. It must be a date you have good reason to believe.
+  - `mailed`: `true` for a parcel. `false` for a download: no shipping charge, no shipping address, and you email the link.
+  - `most`: the most copies in one order.
+  - `tax_code`: how Stripe Tax files it. `txcd_10301000` is an audiobook.
+- `shipping_cents`: one flat amount per order that has something to mail. `0` means free.
+- `contact_email`: the public address for cancellations. Put the same one in `content/site.json`.
+- `sales_tax`: `true` makes Stripe add tax. Register with the state and set up Stripe Tax first. Many states tax downloads, some differently from printed books.
+- `open`: `true` opens the shop on the public site. Set it to `false` to stop orders.
+
+Run `build.py` after any change.
+
+**The secret key never goes in this repository.** It goes in Vercel, under Settings, Environment Variables, named `STRIPE_SECRET_KEY`:
+- Preview: a key that starts with `rk_test_` or `sk_test_`. Preview copies of the site then take pretend cards only.
+- Production: a key that starts with `rk_live_`. The public site ignores test keys, and takes orders only when `open` is `true`.
+
+A restricted key (`rk_`) with only "Checkout Sessions: Write" is enough, and does the least harm if it ever leaks.
+Before opening, add a rate limit for `/api/checkout` in Vercel under Firewall, so a bot can't flood it.
+Vercel reads a new or changed key on the next deployment, not right away.
+
+Test the till with `node --test api-tests/checkout.test.js` from the top of the repository.
 
 ## Newsletter, contact address and legal pages
 `content/site.json` holds these. Change it, then run `build.py`.

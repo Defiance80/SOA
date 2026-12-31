@@ -26,11 +26,13 @@
 <link rel="icon" href="assets/img/seal-dakshad.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
 {{trail}}<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/shop.css">
 </head>
 <body class="on-{{name}}">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <a class="home" href="index.html"><img src="assets/img/logo-small.webp" alt="Shadows of Ascension, home page" width="320" height="103"></a>
+  <a class="purse" href="cart.html" hidden>Cart</a>
   <button class="sound" type="button" aria-pressed="false" aria-label="Theme music" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">{{links}}</nav>
@@ -52,5 +54,6 @@
   <div><button type="button" data-choice="needed">Only what’s needed</button><button type="button" data-choice="all">Accept all</button></div>
 </section>
 {{newsletter_window}}<script src="assets/site.js"></script>
+<script src="assets/shop.js"></script>
 </body>
 </html>
