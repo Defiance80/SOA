@@ -13,6 +13,30 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   nav.addEventListener('click', () => set(false));
 }
 
+/* ---------- Embers and ash drifting up the screen ---------- */
+if (!calm && !$('.map')) {
+  const c = document.body.appendChild(document.createElement('canvas')), g = c.getContext('2d');
+  c.className = 'embers'; c.setAttribute('aria-hidden', 'true');
+  const size = () => { c.width = innerWidth; c.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  const born = low => ({ x: Math.random(), y: low ? 1.03 : Math.random(), r: .6 + Math.random() * 1.5, up: .012 + Math.random() * .035,
+    sway: Math.random() * 6.3, hot: Math.random() < .55 });
+  const bits = Array.from({ length: innerWidth > 900 ? 46 : 22 }, () => born(false));
+  let last = 0;
+  const step = now => {
+    const t = Math.min(.05, (now - last) / 1000); last = now;
+    g.clearRect(0, 0, c.width, c.height);
+    bits.forEach((b, i) => {
+      b.y -= b.up * t; b.sway += t * .7; if (b.y < -.03) bits[i] = b = born(true);
+      g.globalAlpha = (b.hot ? .45 + .4 * Math.sin(b.sway * 3) : .28) * Math.min(1, (1.03 - b.y) * 5);
+      g.fillStyle = b.hot ? '#ffb45a' : '#aebdb2';
+      g.beginPath(); g.arc((b.x + Math.sin(b.sway) * .012) * c.width, b.y * c.height, b.r, 0, 7); g.fill();
+    });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 /* ---------- Characters: pick one from the row ---------- */
 if ($('.stage')) {
   const people = $$('.person'), links = $$('.roster a');
@@ -139,14 +163,65 @@ if ($('#find')) {
   });
 }
 
-/* ---------- Title screen: the Starborn chart ----------
+/* ---------- Home: the opening film ---------- */
+if ($('.hero')) {
+  const film = $('.hero video'), b = $('.hero .still');
+  const label = () => { b.textContent = film.paused ? 'Play the film' : 'Pause the film'; };
+  const play = () => film.play().catch(() => {});      // some phones refuse until the visitor taps
+  let halted = calm;                                  // visitors who asked for less motion get the still picture
+  if (calm) { film.removeAttribute('autoplay'); film.pause(); }
+  film.addEventListener('play', label); film.addEventListener('pause', label); label();
+  b.addEventListener('click', () => { halted = !film.paused; halted ? film.pause() : play(); });
+  new IntersectionObserver(([e]) => {
+    document.body.classList.toggle('past-hero', e.intersectionRatio < .25 && $('.hero').clientHeight > 0);
+    if (!halted) e.isIntersecting ? play() : film.pause();
+  }, { threshold: [0, .25] }).observe($('.hero'));
+}
+
+/* ---------- Home: choose who to follow ---------- */
+if ($('.party')) {
+  const tabs = $$('.party [role=tab]'), who = $$('.who');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    who.forEach((w, n) => w.classList.toggle('on', n === i));
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+  show(0);
+}
+
+/* ---------- Home: films and scenes ---------- */
+if ($('.theatre')) {
+  const film = $('.player video'), scene = $('.player img'), now = $('.now'), all = $$('.reels button');
+  const mark = b => all.forEach(x => x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+  all.forEach(b => b.addEventListener('click', () => {
+    const { film: f, scene: s, title, text = '', alt = '' } = b.dataset;
+    mark(b); $('b', now).textContent = title; $('span', now).textContent = text;
+    film.pause(); film.hidden = !f; scene.hidden = !!f;
+    if (f) {
+      film.poster = `assets/img/scenes/${f}.webp`; film.src = `assets/film/${f}.mp4`;
+      film.setAttribute('aria-label', title); film.play().catch(() => {});
+    } else { scene.src = `assets/img/scenes/${s}.webp`; scene.alt = alt; }
+    const top = $('.player').getBoundingClientRect().top;
+    if (top < 60 || top > innerHeight * .6) $('.player').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }));
+  mark(all[0]); if (all[0].dataset.scene) { film.hidden = true; scene.hidden = false; }
+}
+
+/* ---------- Home: the Starborn chart ----------
    The chart is one flat picture that stores which way every point of the
    metal faces. This small program (a "shader") runs on the graphics chip and
    works out, for each dot on screen, how the light would strike it. That's why
    the gold answers when the mouse moves. If a browser can't run it, a finished
    still picture is shown in its place. */
-if ($('.title-screen')) (async () => {
-  const screen = $('.title-screen'), canvas = $('canvas', screen), disc = $('.disc', screen);
+if ($('.orbit')) (async () => {
+  const screen = $('.orbit'), canvas = $('canvas', screen), disc = $('.disc', screen);
   let lost = false;
   const still = () => { lost = true; canvas.remove(); disc.classList.add('still'); };
   const picture = async name => createImageBitmap(await (await fetch('assets/img/' + name, { signal: AbortSignal.timeout(15000) })).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
@@ -175,7 +250,7 @@ if ($('.title-screen')) (async () => {
     float ang = r > .7525 ? 0. : turn[band];
     if(r > .869 && r < .949) ang = turn[9];
     vec3 s = texture(stone, (px - centre)/radius*.4925 + .5).rgb;
-    vec3 col = s*1.02;
+    vec3 col = pow(s, vec3(1.35))*.5;
     if(r < 1.02){
       vec4 t = texture(relief, .5 + rot(p, -ang)*.4925);
       vec2 toward = normalize(light - p + 1e-4);
@@ -194,7 +269,8 @@ if ($('.title-screen')) (async () => {
       float worn = smoothstep(.36,.62, texture(stone, p*.21+.3).g)*(1.-pow(n.z,3.))*.6;
       col = mix(col, mix(g, vec3(.17,.5,.38), worn), t.b);
     }
-    o = vec4(col, 1.);
+    vec3 dark = vec3(.0196,.0431,.0353);
+    o = vec4(mix(col, dark, smoothstep(.988, 1.002, r)), 1.);
   }`;
   const shader = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; };
   const prog = gl.createProgram();

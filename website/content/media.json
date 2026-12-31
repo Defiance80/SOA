@@ -1,0 +1,11 @@
+{
+  "films": [],
+  "scenes": [
+    {"id": "coast", "title": "The coastal line", "alt": "A rail line crossing a waterfall on forested sea cliffs under a storm"},
+    {"id": "klemnar-falls", "title": "Klemnar burning", "alt": "A woman carries a sleeping child out of a burning city of crystal towers"},
+    {"id": "klemnar-after", "title": "What was left of Klemnar", "alt": "A woman with one hand on a carved stone face, before a drowned and ruined city in moonlight"},
+    {"id": "lesson", "title": "Aelayla’s library", "alt": "Aelayla and a boy reading an old picture book by candlelight"},
+    {"id": "roads", "title": "Every road not taken", "alt": "Golden threads of light branching across a city, half of it alive and half in ruins"},
+    {"id": "wren", "title": "The Wren", "alt": "A four-masted airship over a cold grey sea"}
+  ]
+}

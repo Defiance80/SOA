@@ -1,64 +1,80 @@
-<section class="title-screen">
-  <canvas aria-hidden="true"></canvas>
-  <div class="disc" aria-hidden="true"></div>
-  <div class="menu">
+<section class="hero">
+  <video autoplay muted loop playsinline poster="assets/img/scenes/opening.webp" src="assets/film/opening.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div>
     <h1><img src="assets/img/logo.webp" alt="Shadows of Ascension" width="845" height="272"></h1>
     <p>On Eloquence, myth is only history someone needed you to forget.</p>
-    <nav aria-label="Explore">
+    <nav aria-label="Start here"><a class="plaque" href="characters.html">Meet the characters</a><a class="plaque" href="books.html">See the books</a></nav>
+  </div>
+  <button class="still" type="button">Pause the film</button>
+</section>
+
+<section class="fall" id="story">
+  <img src="assets/img/scenes/klemnar-falls.webp" alt="A woman carries a sleeping child out of a burning city of crystal towers" width="1920" height="1084">
+  <div class="title">
+    <h2>The world had been quiet for five hundred years</h2>
+  </div>
+  <div class="tale">
+    <p>Like most quiet, it was the silence that follows a wound. Before it, a people called the Eliants held the center of the world, born with light in their eyes and power in their minds. Admiration became envy, envy became fear, and fear became a hundred years of war.</p>
+    <p>Now their homeland is a poisoned waste, and the city of Utilta keeps its gates shut. Then a Lord General opens a tomb that was sealed from the inside, and finds two boys asleep in it.</p>
+  </div>
+</section>
+
+<section class="chart">
+  <div class="title"><h2>Where will you go first?</h2></div>
+  <div class="orbit">
+    <canvas aria-hidden="true"></canvas>
+    <nav aria-label="Explore the world">
       <a href="world.html" data-ring="7"><b>The known world</b><span>One map, two suns, and a south no one has seen</span></a>
       <a href="characters.html" data-ring="6"><b>Characters</b><span>Two brothers, and everyone who wants them</span></a>
       <a href="houses.html" data-ring="5"><b>Houses and factions</b><span>Hawk, bear, lion, cobra, dragon</span></a>
+    </nav>
+    <div class="disc" aria-hidden="true"></div>
+    <nav aria-label="Explore the story">
       <a href="lore.html" data-ring="4"><b>Lore</b><span>The wars, the faiths, and what was struck from the record</span></a>
       <a href="books.html" data-ring="3"><b>The books</b><span>Genesis of Two Sons, Parasites &amp; Prophecies</span></a>
+      <a href="#scenes" data-ring="2"><b>Scenes</b><span>Klemnar burning, and what was left of it</span></a>
     </nav>
   </div>
 </section>
 
-<section class="vellum opening">
-  <div class="wrap">
-    <h2>The world had been quiet for five hundred years.</h2>
-    <div class="cols">
-      <p class="cap">Like most quiet, it was the silence that follows a wound. Before it, a people called the Eliants held the center of the world, born with light in their eyes and power in their minds. Admiration became envy, envy became fear, and fear became a hundred years of war.</p>
-      <p>Now their homeland is a poisoned waste, and the city of Utilta keeps its gates shut. Beneath its white towers, power is a mineral sold by the bottle. Beyond its walls lie ruins that no map holds.</p>
-      <p>Then a Lord General opens a tomb that was sealed from the inside, and finds two boys asleep in it.</p>
-    </div>
-    <p><a class="go" href="lore.html">Read the history of Eloquence</a></p>
-  </div>
+<section class="party">
+  <div class="title"><h2>Choose who to follow</h2></div>
+  {{party}}
+  <p class="center"><a class="plaque" href="characters.html">See every character</a></p>
 </section>
 
-<section class="brothers">
-  <a href="characters.html#aesir"><img src="assets/img/people/aesir.webp" alt="Aesir, with long red locs" loading="lazy"><span><b>Aesir</b>Trusts nothing he hasn’t taken apart</span></a>
-  <div>
-    <h2>Two sons</h2>
-    <p>No one knows who hid them, or how long they slept. Mandu Dakshad carries them home and gives them his name.</p>
-    <p>One learns with his hands and the other with his books. The city around them has spent centuries burying the question they are the answer to.</p>
-    <p><a class="go" href="characters.html">Choose a character</a></p>
-  </div>
-  <a href="characters.html#raijeen"><img src="assets/img/people/raijeen.webp" alt="Raijeen, with short blue-black hair" loading="lazy"><span><b>Raijeen</b>Remembers everything he reads</span></a>
-</section>
-
-<section class="to-map">
-  <a href="world.html" aria-label="Open the map of Eloquence"><img src="assets/img/map.webp" alt="The known world of Eloquence, a drawn map with sea serpents and storm" loading="lazy"></a>
-  <div>
+<section class="vista">
+  <img src="assets/img/scenes/coast.webp" alt="A rail line crossing a waterfall on forested sea cliffs under a storm" width="1920" height="1086" loading="lazy">
+  <div class="framed">
     <h2>The maps endure, and so does memory</h2>
-    <p>Utilta teaches its children the names of other countries and nothing past them. Here is what it leaves out.</p>
-    <p><a class="go" href="world.html">Open the map</a></p>
+    <p>Utilta teaches its children the names of other countries and nothing past them. Here is what it leaves out: a kingdom that makes monsters, a capital that floats, a nation living under poisoned ground, and a southern storm that has never once broken.</p>
+    <a class="plaque" href="world.html">Open the map</a>
   </div>
 </section>
 
-<section class="to-houses">
-  <h2>Five seals to know</h2>
+<section class="crests">
+  <img class="behind" src="assets/img/scenes/opening.webp" alt="" width="1280" height="720" loading="lazy">
+  <div class="title"><h2>Five seals to know</h2><p>Twelve houses hold twelve votes over an empty throne. These five leave the deepest marks.</p></div>
   <div class="seals">{{seal_row}}</div>
 </section>
 
-<section class="vellum shelf">
-  <div class="wrap">
-    <a href="books.html"><img src="assets/img/book-1.webp" alt="Cover of Genesis of Two Sons" width="760" height="1147" loading="lazy"></a>
-    <a href="books.html"><img src="assets/img/book-2.webp" alt="Cover of Parasites and Prophecies" width="760" height="1147" loading="lazy"></a>
-    <div>
-      <h2>Power is forgotten science. Every truth has a price.</h2>
-      <p>The saga opens with <i>Genesis of Two Sons</i> and continues in <i>Parasites &amp; Prophecies</i>.</p>
-      <p><a class="go" href="books.html">See the books</a></p>
-    </div>
+<section class="theatre" id="scenes">
+  <div class="title"><h2>Scenes from Eloquence</h2></div>
+  {{theatre}}
+</section>
+
+<section class="asks">
+  <div class="title"><h2>What a stranger should know</h2></div>
+  <div class="answers">{{question_list}}</div>
+</section>
+
+<section class="shelf">
+  <img class="behind" src="assets/img/scenes/roads.webp" alt="" width="1920" height="1080" loading="lazy">
+  <a href="books.html"><img src="assets/img/book-1.webp" alt="Cover of Genesis of Two Sons" width="760" height="1147" loading="lazy"></a>
+  <div>
+    <h2>Power is forgotten science. Every truth has a price.</h2>
+    <p>The saga opens with <i>Genesis of Two Sons</i> and continues in <i>Parasites &amp; Prophecies</i>.</p>
+    <a class="plaque" href="books.html">See the books</a>
   </div>
+  <a href="books.html"><img src="assets/img/book-2.webp" alt="Cover of Parasites and Prophecies" width="760" height="1147" loading="lazy"></a>
 </section>
