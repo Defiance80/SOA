@@ -633,6 +633,7 @@ def stature(c):
 
 # Sizes in a family tree, in pixels: the space each person gets, and the round picture at the top of it.
 TREE_STEP, TREE_DROP, TREE_FACE = 184, 226, 92
+TREE_LEAD = 128      # the larger picture of someone marked "lead" in trees.json
 
 
 def family_tree(house):
@@ -673,8 +674,10 @@ def family_tree(house):
         else:
             face = f'<i class="{"wax" if p.get("sealed") else "blank"}" aria-hidden="true"></i>'
         inside = f'{face}<b>{safe(title)}</b><small>{safe(p["note"])}</small>'
-        place = f'style="left:{x - step // 2}px;top:{y - TREE_FACE // 2}px{"" if step == TREE_STEP else f";width:{step}px"}"'
-        boxes.append(f'<a class="soul" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul" {place}>{inside}</div>')
+        lead = p.get("lead") and "<img" in face      # an outline stays small until its picture exists
+        size = TREE_LEAD if lead else TREE_FACE
+        place = f'style="left:{x - step // 2}px;top:{y - size // 2}px{"" if step == TREE_STEP else f";width:{step}px"}"'
+        boxes.append(f'<a class="soul{" lead" if lead else ""}" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul{" lead" if lead else ""}" {place}>{inside}</div>')
         rows.append(f'<div><dt>{safe(title)}</dt><dd>{safe(p["text"])}</dd></div>')
     key = "".join(f'<li><svg viewBox="0 0 44 10" aria-hidden="true"><path class="{tie}" d="M0 5H44"/></svg>{safe(TIES[tie])}</li>' for tie in TIES if tie in used)
     key = f'<ul class="key" aria-label="What the lines mean">{key}</ul>' if key else ""
