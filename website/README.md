@@ -163,6 +163,7 @@ Fonts: IM Fell Double Pica and Alegreya, both under the SIL Open Font License.
 ## Questions, breadcrumbs, schema and the author page
 
 - **What a character says** under their name is `"quote"` in `content/characters.json`, word for word from the books, without the quotation marks (the build adds them). `"line"` is the short description the guide uses. `"faith"` is the Belief row, and a person without one has no such row: only write what the books say.
+- **How names are said** is `content/say.json`. `"files"` lists the full names it goes beside in the guide and on the characters page. Use only sounds the books print.
 - **The faiths page** is written in `content/faiths.json`, one entry per belief: its picture, two paragraphs, a `"quote"` (or a `"verse"`, one line per entry), who said it (`"by"`), and the question at the end (`"ask"`). The words around the list are in `pages/faiths.html`.
 - **A city with nothing written about it** keeps an empty `"text"` in `content/places.json`, and joins the line "Drawn on the map" under its country.
 - **Questions and answers** near the foot of each page live in `content/answers.json`, under the page's short name. Write a link in an answer as `[words](books.html)`. The home page keeps its own, in `content/questions.json`.

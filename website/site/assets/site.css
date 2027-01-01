@@ -660,3 +660,10 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
 .beast blockquote{margin:1.6em 0 0;padding-left:20px;border-left:2px solid var(--gold)}.beast cite{display:block;margin-top:.5em}
 @media(max-width:900px){.beast>img{height:74vw}.beast .wrap{grid-template-columns:1fr}.beast>img+.wrap{margin-top:-6vw}}
 .unwritten{margin-top:26px;color:#d8cfae}.unwritten b{font-weight:400;color:var(--gold);scroll-margin-top:150px}
+/* How the names are said: a row at the top of the guide, and a small line beside a name */
+.aloud{padding:clamp(40px,5vw,68px) var(--gutter);background:var(--void);border-top:1px solid #d9b25e80}.aloud p{margin:.3em 0 22px}
+.aloud dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.aloud dl div{border-top:1px solid var(--gold);padding-top:14px}
+.aloud dt{font:400 30px/1.2 Fell,serif}.aloud dd{margin:4px 0 0;font-size:21px;color:var(--pale)}
+.said{display:block;font:italic 400 19px/1.4 Fell,serif;color:#d9c79a}
+@media(max-width:900px){.aloud dl{grid-template-columns:1fr 1fr}.aloud dt{font-size:26px}.aloud dd{font-size:19px}}
+.about .said{text-align:center;margin:-4px 0 6px}
