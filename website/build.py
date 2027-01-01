@@ -163,6 +163,7 @@ def paragraphs(lines):
 
 characters = load("characters")
 houses = load("houses")
+other_houses = load("other_houses")     # the smaller houses, shown in one row under the five great ones
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
@@ -201,7 +202,7 @@ def check_content():
     ids and picture names in small letters, digits and hyphens, positions as numbers.
     """
     towns = [town for land in places for town in land["places"]]
-    for group in (characters, houses, places, towns, media["films"], media["scenes"]):
+    for group in (characters, houses, other_houses, places, towns, media["films"], media["scenes"]):
         for item in group:
             for key in ("id", "image"):
                 value = item.get(key, "")
@@ -284,6 +285,11 @@ def check_content():
         for name in group["items"]:
             if name not in terms:
                 raise SystemExit(f'factions.json lists "{name}", but glossary.json has no entry with exactly that name.')
+    for c in characters:
+        for key in ("stands", "fills"):
+            number = c.get(key, 1 if key == "fills" else None)
+            if isinstance(number, bool) or not isinstance(number, (int, float)) or not 0 < number < 1000:
+                raise SystemExit(f'characters.json: "{key}" for {c["name"]} must be a number above 0, without quotes')
 
 
 def for_sale():
@@ -536,6 +542,19 @@ def house_list():
     return "".join(out)
 
 
+def other_house_list():
+    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row."""
+    out = []
+    for h in other_houses:
+        words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
+        out.append(f'''
+<section id="{h["id"]}" style="--light:{h["light"]}">
+  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["mark"].lower())}" width="520" height="520" loading="lazy">
+  <h3>{safe(h["name"])}</h3><p class="line">{safe(h["mark"])}</p>{paragraphs(h["text"])}{words}
+</section>''')
+    return "".join(out)
+
+
 def faction_list():
     words = {e["term"]: e["text"] for part in glossary for e in part["entries"]}
     out = []
@@ -640,7 +659,7 @@ def guide_entries():
     so a change in any of those files shows up here the next time the site is built.
     """
     rows = [("People", c["name"], c["line"] + ". " + c["bio"][0], f'characters.html#{c["id"]}') for c in characters]
-    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses]
+    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
         rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + t["text"], f'places.html#{t["id"]}') for t in land["places"]]
@@ -863,6 +882,7 @@ BLOCKS = {
     "character_stage": character_stage(),
     "character_roster": character_roster(),
     "house_list": house_list(),
+    "other_house_list": other_house_list(),
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),

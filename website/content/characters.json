@@ -219,9 +219,9 @@
   {
     "id": "remo",
     "stands": 77,
-    "name": "Remo",
+    "name": "Remo Voland",
     "line": "A name with no file",
-    "alt": "Remo, a tall, powerfully built Black man with a shaved head, a full dark beard and a thin scar through one eyebrow, in dark plate armor",
+    "alt": "Remo Voland, a tall, powerfully built Black man with a shaved head, a full dark beard and a thin scar through one eyebrow, in dark plate armor",
     "light": "#c3cfdd",
     "backdrop": "scenes/roads",
     "house": "",
@@ -237,9 +237,9 @@
   {
     "id": "kama",
     "stands": 74,
-    "name": "Kama",
+    "name": "Kama Voland",
     "line": "A stranger with good manners",
-    "alt": "Kama, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in layered bronze armor with two swords",
+    "alt": "Kama Voland, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in layered bronze armor with two swords",
     "light": "#8fc6ff",
     "backdrop": "places/nirarch",
     "house": "",
