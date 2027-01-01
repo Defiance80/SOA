@@ -6,6 +6,7 @@
   "outputDirectory": "website/site",
   "cleanUrls": true,
   "trailingSlash": false,
+  "git": {"deploymentEnabled": {"claude/*": false}},
   "redirects": [
     {
       "source": "/:path*",

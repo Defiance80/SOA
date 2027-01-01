@@ -78,7 +78,8 @@ PATHS = {
     "index": "",
     "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "bestiary": "world/bestiary", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
     "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
-    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
+    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "film-silk-roads": "gallery/silk-roads-doused-by-flames", "film-whisper": "gallery/the-whisper-before-the-siege",
+    "film-patience": "gallery/patience-chase", "film-crown": "gallery/the-crown-unmade-by-thunder", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
 PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
@@ -91,27 +92,27 @@ NEXT = {
     "places": ("A border post is the last place a country admits that it ends.", "Zahra Vasari, Notes Toward an Honest Map",
                ("faiths", "See what each land believes"), ("houses", "See the houses")),
     "characters": ("Blood decides only who a soul begins its life beside; it has never once decided who that soul will die for.", "Ysolde Marran, Elder of the Eliant Enclave",
-                   ("gallery", "Watch Episode 1"), ("books", "See the books")),
+                   ("gallery", "Watch Episode 1"), ("books", "Get the Books")),
     "houses": ("Every alliance is a marriage, and every marriage contract has a clause about the children.", "Lord Cassian Rolt, on the Founders’ Compact",
                ("characters", "Meet the characters"), ("lore", "Read the history")),
     "weapons": ("Temper two blades in one fire; they will still take two different edges.", "Sefu Adaka, Cradle-Master of the Eliant Enclave",
                 ("characters", "See who carries them"), ("vehicles", "See the vehicles")),
     "vehicles": ("A carriage at night is a confessional with wheels.", "Ezzar, keeper of the East Line",
-                 ("gallery", "Watch Episode 1"), ("books", "See the books")),
+                 ("gallery", "Watch Episode 1"), ("books", "Get the Books")),
     "bestiary": ("Off the path, the forest stops being a place and becomes an appetite.", "Cut into the leaning waystone at the forest’s edge",
                  ("vehicles", "See what flies above them"), ("places", "Read about every land")),
     "lore": ("Burn a library and you have only taught its readers to memorize.", "Abeni Rho, Lantern-Scribe of Profront",
-             ("books", "See the books"), ("faiths", "Meet the faiths")),
+             ("books", "Get the Books"), ("faiths", "Meet the faiths")),
     "faiths": ("Polk made his Apostles, and his Apostles made the world safe. No scripture says from what.", "Note in the margin of a Polkist primer, hand unknown",
-               ("books", "See the books"), ("lore", "Read the history")),
+               ("books", "Get the Books"), ("lore", "Read the history")),
     "guide": ("What a clerk never writes down, no one born after him can grieve.", "Pell Arro, copyist of the Chancery records",
               ("books", "Start with Book One"), ("faiths", "Meet the faiths")),
     "gallery": ("Watch where the lamp-glow slides away, and you will have found what the lamp has no name for.", "Hesper Ondo, Optics Master of the Utiltan Lyceum",
-                ("books", "See the books"), ("characters", "Meet the characters")),
+                ("books", "Get the Books"), ("characters", "Meet the characters")),
     "listen": ("A library is a city that agreed to remember.", "Catalogue of the Great Library of Khalderis",
-               ("books", "See the books"), ("gallery", "Watch Episode 1")),
+               ("books", "Get the Books"), ("gallery", "Watch Episode 1")),
     "author": ("Plant a fig for your grandchildren, the terraces say. You will only ever sit in shade by the grace of whoever planted yours.", "Gardeners’ proverb of the western terraces",
-               ("books", "See the books"), ("characters", "Meet the characters")),
+               ("books", "Get the Books"), ("characters", "Meet the characters")),
     "genesis": ("A tomb shut from without keeps the living out. A tomb shut from within was keeping a promise.", "Archivist Temi Ossa, on a rubbing taken in the Nirarch",
                 ("listen", "Hear scenes from Book One"), ("characters", "Meet the characters")),
     "parasites": ("Whatever you feed in the dark will learn your footsteps. Be careful what learns them.", "Nursery saying of the lower districts, Shadewalk",
@@ -120,10 +121,18 @@ NEXT = {
                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
     "film-thought": ("Lay the rope straight and you can see where it began. Gather it in your hand and every year is touching.", "Master Tavrel Ossane, to a nine-year-old Madalene",
                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-silk-roads": ("A city that breathes only its own breath sickens on it.", "Old Eliant saying, carried out of Klemnar",
+                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-whisper": ("A city that hides its water hides its history in the same dark, and the dark keeps better books than any archive.", "Dorun Takai, last engineer of the Lower Waterworks",
+                     ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-patience": ("What walks north by daylight walks into the Book.", "Painted on the milestones of the old East Line",
+                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-crown": ("The brighter a crown is polished, the more it was polished to hide.", "Hadras Ulle, of the Solspire Scriptorium",
+                   ("parasites", "See the book it came from"), ("gallery", "See more films")),
     "books": ("Every empire keeps two archives: the one it shows its children, and the one it shows no one.", "Carved above the Chancery’s lower stacks, Solspire",
               ("characters", "Meet the characters"), ("listen", "Hear scenes read aloud")),
     "blog": ("Up the hill they ask whose son you are. Down the hill they ask what you can carry.", "Saying of Utilta’s Lower City",
-             ("characters", "Meet the characters"), ("books", "See the books")),
+             ("characters", "Meet the characters"), ("books", "Get the Books")),
 }
 
 # The menu at the top: a heading, then the pages that drop down under it. No heading means a plain link.
@@ -153,11 +162,19 @@ MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and the cure for sale is a poison. No spoilers."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Sky-ships, cold seas, wild beasts, and faiths far older than the empire’s."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
      "Watch a two-minute dark fantasy film on the deck of an airship: Madalene, Aesir and Raijeen, from Shadows of Ascension by Cory Austin."),
+    ("film-silk-roads", "Silk Roads Doused by Flames", "Silk Roads Doused by Flames, a fantasy lore short film",
+     "Watch a one-minute dark fantasy film about Klemnar, the lost city of the Eliants, told by Aelayla. From Shadows of Ascension by Cory Austin."),
+    ("film-whisper", "The Whisper Before the Siege", "The Whisper Before the Siege, a dark fantasy film",
+     "Watch a one-minute dark anime fantasy film set in the buried kingdom of Uwell, with Aesir and Kha’Taar. From Shadows of Ascension by Cory Austin."),
+    ("film-patience", "Patience Chase", "Patience Chase, a dark anime fantasy short film",
+     "Watch a one-minute chase along the sea cliffs: an old rail engine, hovering mounts and laser fire. From Shadows of Ascension by Cory Austin."),
+    ("film-crown", "The Crown Unmade By Thunder", "The Crown Unmade By Thunder, a fantasy film",
+     "Watch a one-minute dark anime fantasy film with Aesir, his two short swords and the lightning in them. From Shadows of Ascension by Cory Austin."),
     ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
      "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("faiths", "Faiths", "The faiths of Eloquence | Shadows of Ascension",
@@ -188,7 +205,7 @@ SHARE = {
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
     "vehicles": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Nothing here needs a road",
     "bestiary": "A Falbear, a huge winged beast with a hooked beak and shaggy fur, landing in a forest at sunset, with the Shadows of Ascension title in gold",
-    "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
+    "weapons": "Aesir, a Black swordsman in a torn red cape and black and gold armor, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
     "listen": "A gold play dial beside Naska, a Black woman with purple-threaded braids, and the words Hear the books",
@@ -636,6 +653,7 @@ def stature(c):
 
 # Sizes in a family tree, in pixels: the space each person gets, and the round picture at the top of it.
 TREE_STEP, TREE_DROP, TREE_FACE = 184, 226, 92
+TREE_LEAD = 128      # the larger picture of someone marked "lead" in trees.json
 
 
 def family_tree(house):
@@ -672,12 +690,14 @@ def family_tree(house):
         if person:
             face = f'<img src="assets/img/people/{person["id"]}-small.webp" alt="{safe(title)}" width="92" height="92" loading="lazy">'
         elif not p.get("sealed") and (SITE / f'assets/img/family/{house["id"]}-{name}.webp').exists():
-            face = f'<img class="old" src="assets/img/family/{house["id"]}-{name}.webp" alt="Old photograph: {safe(title)}" width="92" height="92" loading="lazy">'
+            face = f'<img src="assets/img/family/{house["id"]}-{name}.webp" alt="{safe(title)}" width="92" height="92" loading="lazy">'
         else:
             face = f'<i class="{"wax" if p.get("sealed") else "blank"}" aria-hidden="true"></i>'
         inside = f'{face}<b>{safe(title)}</b><small>{safe(p["note"])}</small>'
-        place = f'style="left:{x - step // 2}px;top:{y - TREE_FACE // 2}px{"" if step == TREE_STEP else f";width:{step}px"}"'
-        boxes.append(f'<a class="soul" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul" {place}>{inside}</div>')
+        lead = p.get("lead") and "<img" in face      # an outline stays small until its picture exists
+        size = TREE_LEAD if lead else TREE_FACE
+        place = f'style="left:{x - step // 2}px;top:{y - size // 2}px{"" if step == TREE_STEP else f";width:{step}px"}"'
+        boxes.append(f'<a class="soul{" lead" if lead else ""}" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul{" lead" if lead else ""}" {place}>{inside}</div>')
         rows.append(f'<div><dt>{safe(title)}</dt><dd>{safe(p["text"])}</dd></div>')
     key = "".join(f'<li><svg viewBox="0 0 44 10" aria-hidden="true"><path class="{tie}" d="M0 5H44"/></svg>{safe(TIES[tie])}</li>' for tie in TIES if tie in used)
     key = f'<ul class="key" aria-label="What the lines mean">{key}</ul>' if key else ""
@@ -774,13 +794,28 @@ def map_lands():
 
 
 def land_index():
-    """The list beside the map: the same links, in words."""
+    """The list beside the map. Each country is a <details> element: its name is the <summary>, and a click opens the rest.
+
+    The browser does the opening and closing by itself, so the list works even without JavaScript.
+    """
     rows = []
     for p in places:
         power = f'<i>{safe(p["power"])}</i>' if p["power"] else ""
-        towns = f"<span>{safe(cities(p))}</span>" if p["places"] else ""
-        rows.append(f'<li><a href="places.html#{p["id"]}" data-for="{p["id"]}"><b>{safe(p["name"])}</b>{power}{towns}</a></li>')
-    return f'<ul>{"".join(rows)}</ul>'
+        towns = "".join(f'<li><a href="places.html#{t["id"]}">{safe(t["name"])}</a>{badge(t)}</li>' for t in p["places"])
+        towns = f"<ul>{towns}</ul>" if towns else ""
+        show = f'<a class="show" href="#{p["id"]}">Show it on the map</a>' if p["id"] in outlines else ""
+        rows.append(f'''
+<details data-for="{p["id"]}"><summary><span><b>{safe(p["name"])}</b>{power}</span></summary>
+<div>{paragraphs(p["text"][:1])}{towns}<p class="ways"><a href="places.html#{p["id"]}">Read its lore</a>{show}</p></div></details>''')
+    return "".join(rows)
+
+
+def host():
+    """Aelayla, who presents the list. Her picture appears by itself once the file is in the figures folder."""
+    name = "assets/img/figures/aelayla-welcome.webp"
+    if not (SITE / name).exists():
+        return ""
+    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="840" height="1046">'
 
 
 def map_piece(land):
@@ -805,10 +840,9 @@ def land_picture(item, size):
     return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
 
 
-# What a visitor is told about a country, by its "source" in places.json: "book", "map" or "author".
+# What a visitor is told about a country, by its "source" in places.json: "map" adds a note, and "book" and "author" add nothing.
 NOTES = {
-    "map": '<p class="note">The books have not gone here yet. This much is written on the map.</p>',
-    "author": '<p class="note">The books have not gone here yet.</p>',
+    "map": '<p class="note">This much is written on the map.</p>',
 }
 
 
@@ -824,7 +858,7 @@ def land_list():
         towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"] if t["text"])
         # A city with no text yet is only a name on the map. Those share one line, and each keeps its id so links still work.
         unwritten = ", ".join(f'<b id="{t["id"]}">{safe(t["name"])}</b>' for t in p["places"] if not t["text"])
-        towns += f'<p class="unwritten">Drawn on the map, and not yet visited in the books: {unwritten}.</p>' if unwritten else ""
+        towns += f'<p class="unwritten">Also drawn on the map: {unwritten}.</p>' if unwritten else ""
         out.append(f'''
 <section class="land{"" if mapped else " unmapped"}" id="{p["id"]}">
   <div class="chart">{map_piece(p) if mapped else picture}</div>
@@ -902,7 +936,7 @@ def guide_entries():
     rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
-        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "The map has its name. The books have not reached it yet."), f'places.html#{t["id"]}') for t in land["places"]]
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "Find it on the map."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
     rows += [("Beasts", b["name"], f'{b["facts"][0][1]}. {b["text"][0]}', f'bestiary.html#{b["id"]}') for b in beasts["named"]]
@@ -1041,6 +1075,12 @@ def hardcover(book):
             f'<p><a class="plaque lit" href="{sold["link"]}">Buy the hardcover</a></p></div></div>')
 
 
+def buy_now():
+    """The two buy buttons at the top of the books page, so "Get the Books" opens on a way to get them."""
+    sold = [(name, shop["book_patch"][book]) for book, name in (("book-1", "Book One"), ("book-2", "Book Two")) if shop["book_patch"][book]]
+    return f'<p class="buy">{"".join(f"""<a class="plaque lit" href="{b["link"]}">Buy {name}, {money(b["price_cents"])}</a>""" for name, b in sold)}</p>' if sold else ""
+
+
 def map_for_sale():
     """The map's own part of the books page. Left out until the map can be ordered."""
     if not offers("map"):
@@ -1116,9 +1156,15 @@ BLOCKS = {
     "theatre": theatre(),
     "watch_khalderis": watch(film_on("film-khalderis")),
     "watch_thought": watch(film_on("film-thought")),
-    "cast_genesis": cast("aesir", "raijeen", "mandu", "aelayla", "naska", "askan"),
-    "cast_parasites": cast("aesir", "raijeen", "madalene", "khataar", "nidus", "borum"),
+    "watch_silk_roads": watch(film_on("film-silk-roads")),
+    "watch_whisper": watch(film_on("film-whisper")),
+    "watch_patience": watch(film_on("film-patience")),
+    "watch_crown": watch(film_on("film-crown")),
     "cast_khalderis": cast("aesir", "khataar"),
+    "cast_silk_roads": cast("aelayla"),
+    "cast_whisper": cast("aesir", "khataar"),
+    "cast_patience": cast("aesir", "raijeen", "remo", "kama"),
+    "cast_crown": cast("aesir"),
     "cast_thought": cast("madalene", "aesir", "raijeen"),
     "scenes_to_hear": scenes_to_hear(),
     "gallery_row": gallery_row(),
@@ -1131,6 +1177,7 @@ BLOCKS = {
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
+    "host": host(),
     "land_links": land_links(),
     "land_list": land_list(),
     "faith_links": faith_links(),
@@ -1138,6 +1185,7 @@ BLOCKS = {
     "guide": guide(),
     "story_steps": story_steps(),
     "seal_row": seal_row(),
+    "buy_now": buy_now(),
     "offer_1": hardcover("book-1") + offers("book-1-audio"),
     "offer_2": hardcover("book-2") + offers("book-2-audio"),
     "map_for_sale": map_for_sale(),
@@ -1148,7 +1196,7 @@ BLOCKS = {
     "tax_note": " before tax" if shop["sales_tax"] else "",
     "cancel_line": cancel_line(),
     "ship_where": ship_where(),
-    "books_call": "Pre-order the books" if shop["open"] else "See the books",
+    "books_call": "Get the Books",
     "shots": shots(),
     "own_weapons": own_weapons(),
     "blades": rack(armory["blades"]),
@@ -1318,7 +1366,7 @@ def finish(page):
 
     Links and files start with "/", which means "from the top of the site". Without it, a page
     inside /world would look for its pictures in /world/assets and find nothing.
-    The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
+    The style sheets, scripts, pictures and recordings also get a stamp made from their contents (?v=...). Browsers
     keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
     page = re.sub(r'(<(?:a|div) class="tome"[^>]*>)(<img src="assets/img/book-(\d)\.webp"[^>]*>)', hardback, page)
@@ -1326,7 +1374,7 @@ def finish(page):
 
     def stamp(m):
         file = m[0].lstrip("/")
-        if file.endswith((".css", ".js", *PICTURES)) and (SITE / file).exists():
+        if file.endswith((".css", ".js", ".mp3", *PICTURES)) and (SITE / file).exists():
             file += fingerprint(SITE / file)
         return "/" + file
     page = re.sub(re.escape(ADDRESS) + r'/(assets/[^"?\s]+)(?=")', lambda m: ADDRESS + stamp([m[1]]), page)      # share pictures

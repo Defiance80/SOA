@@ -1,9 +1,17 @@
 {
   "films": [
     {"id": "black-queen", "page": "film-khalderis", "vimeo": "1258876481", "uploaded": "2026-12-30T20:22:12-05:00", "seconds": 481, "title": "Khalderis: The Black Queen", "label": "Episode 1", "alt": "Aesir, a Black man with long burgundy locs, holds blue light in his palm beside Kha’Taar, a Black woman in gold and green armor",
-      "text": "Aesir and Kha’Taar go down into the city Uwell sealed and never counted. Something there has been waiting.", "note": "Horror, with strong language."},
+      "text": "A horror film set in Khalderis, the city Uwell sealed and never counted, with Aesir and Kha’Taar.", "note": "Horror, with strong language."},
     {"id": "thought", "page": "film-thought", "vimeo": "1258841608", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 112, "title": "Where Thought Becomes Reality", "label": "Short film", "alt": "Raijeen, Madalene and Aesir, all Black, sit at a table on the deck of an airship, looking down at a knife",
-      "text": "High above a cold sea, Madalene tells two brothers what a thought can do to the world. A scene from Parasites & Prophecies.", "note": ""}
+      "text": "A conversation about the power of thought on the deck of an airship, with Madalene, Aesir and Raijeen. From Parasites & Prophecies.", "note": ""},
+    {"id": "silk-roads", "page": "film-silk-roads", "vimeo": "1258841609", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 67, "title": "Silk Roads Doused by Flames", "label": "Short film", "alt": "Klemnar in its golden age: white domes, crystal towers and waterfalls around a great tree in the middle of the water",
+      "text": "Aelayla opens an old picture book by candlelight and tells of Klemnar, the city that built with thought.", "note": ""},
+    {"id": "whisper", "page": "film-whisper", "vimeo": "1258841606", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 56, "title": "The Whisper Before the Siege", "label": "Short film", "alt": "Aesir, a Black man with burgundy locs, looks over his shoulder in a dark stone hall with two swords on his back",
+      "text": "A voice in the dark, under the stone of Uwell. With Aesir and Kha’Taar. From Genesis of Two Sons.", "note": "Scenes of fighting."},
+    {"id": "patience", "page": "film-patience", "vimeo": "1258841607", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 56, "title": "Patience Chase", "label": "Short film", "alt": "An iron carriage train runs along a glowing rail on a forested sea cliff, into the spray of a waterfall",
+      "text": "An old engine named Patience, a rail along the sea cliffs, and riders at full speed. With Aesir, Raijeen, Remo and Kama. From Parasites & Prophecies.", "note": "Scenes of fighting."},
+    {"id": "crown", "page": "film-crown", "vimeo": "1258848722", "uploaded": "2026-12-30T16:43:23-05:00", "seconds": 64, "title": "The Crown Unmade By Thunder", "label": "Short film", "alt": "Aesir, a Black man with burgundy locs and glowing blue eyes, stands before a storm as lightning splits the sky",
+      "text": "Aesir, two short swords, and the lightning that runs in them. From Parasites & Prophecies.", "note": "Scenes of fighting."}
   ],
   "scenes": [
     {"id": "coast", "title": "The coastal line", "alt": "A rail line curving past waterfalls on forested sea cliffs under a storm"},

@@ -4,7 +4,7 @@
     "stands": 71.5,
     "name": "Aesir Dakshad",
     "line": "The elder brother",
-    "alt": "Aesir Dakshad, a Black man with long dark red locs, pale blue-lit eyes and a scar over one brow, blue light branching up his neck, drawn in a dark anime style",
+    "alt": "Aesir Dakshad, a Black man with long dark red locs, glowing blue eyes and a scar over one brow, in a torn red cape over dark leather and black and gold plate armor, with two swords on his back and blue light branching up his neck and forearm, drawn in a dark anime style",
     "light": "#d8452f",
     "backdrop": "places/lower-city",
     "house": "dakshad",
@@ -20,7 +20,7 @@
       "Aesir trusts nothing he hasn’t taken apart with his own hands. He would argue with a theorem, pick a lock or start a fight to learn how it works, and the pits of the Ninth know him as Aesir the Red."
     ],
     "quote": "Do you ever feel like everything they taught us is a map with half its roads painted over?",
-    "faith": "Asked if he had become a man of the order in Uwell, he said no. Then he explained its Veil better than a priest could"
+    "faith": "Raised between Polk and Volshe, and he argues with both"
   },
   {
     "id": "raijeen",
@@ -57,7 +57,6 @@
     "carries": "Unwritten, a sword of telekinetic force, and a battle mask of dark metal",
     "age": "24",
     "country": "Karkadann, Damascus",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Abilities",
     "gift": "Psychoport and, deeper than that, Astral Projection",
     "bio": [
@@ -68,22 +67,21 @@
   },
   {
     "id": "kama",
-    "stands": 74,
+    "stands": 77,
     "name": "Kama Voland",
     "line": "A stranger with good manners",
-    "alt": "Kama Voland, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in almost black metal armor covered in small spikes, with a torn dark blue cape over one shoulder, a long blade at his gauntlet and white light in his skin",
+    "alt": "Kama Voland, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, glaring, in heavy, almost black plate armor set with spikes, with a high spiked collar, a short armored skirt, a torn dark blue cape over one shoulder, a single long blade reaching past his right fist, thorn spikes on his left and white light in his skin",
     "light": "#8fc6ff",
     "backdrop": "places/nirarch",
     "house": "",
     "carries": "Please and Thank You, a long blade in one gauntlet and thorn spikes in the other, and perfect manners",
     "age": "21",
     "country": "Karkadann, Damascus",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Ability",
     "gift": "Bio Projection",
     "bio": [
       "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
-      "Who he is, and who sent him, is a question for the second book."
+      "The blade in one gauntlet and the thorn spikes in the other are called Please and Thank You. He means both."
     ],
     "quote": "Then maybe gods were doctors once. Or doctors were gods, to the people they mended."
   },
@@ -105,9 +103,9 @@
     "gift": "Sword Master",
     "bio": [
       "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
-      "What he found there he told to the Emperor alone."
+      "At home he is a husband and a father. In the field he is the man other soldiers look for when the noise starts."
     ],
-    "quote": "Someone meant for them to be found by another hand, in another hour. We were neither.",
+    "quote": "Keep yourself on the far side of trouble, son. Trouble looks for someone to carry it home.",
     "faith": "The word of Polk, spoken over his dead"
   },
   {
@@ -150,7 +148,7 @@
     "gift_kind": "Skill",
     "gift": "Archery",
     "bio": [
-      "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
+      "She has an opinion ready before you finish your sentence. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
       "She fights with a bow, stands her ground, and seldom lets a foolish sentence finish."
     ],
     "quote": "A man being laughed at goes one of two ways. He keeps shouting, or he starts counting."
@@ -161,11 +159,11 @@
     "fills": 0.924,
     "name": "Askan Sulph",
     "line": "The elder twin",
-    "alt": "Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat, holding a glaive with a curved silver blade",
+    "alt": "Askan Sulph, a handsome, muscular young Black man with black locs tied back and a short beard, in an officer’s long charcoal leather coat with steel plates, a bear paw on the chest and a navy sash, carrying a ledger, a map and a compass and holding a glaive with a curved silver blade",
     "light": "#d39250",
     "backdrop": "places/utilta",
     "house": "sulph",
-    "carries": "Quarter Hour, a glaive, and a ledger",
+    "carries": "Quarter Hour, a glaive, with a ledger, a map and a compass at his belt",
     "age": "22",
     "country": "Quandrum (Utiltan)",
     "title": "Elder son of House Sulph",
@@ -176,7 +174,7 @@
       "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
       "He is Raijeen’s closest friend, and the only person who tells him when he has misread a room."
     ],
-    "quote": "I will have to choose between the plan and you. I already know what I will choose, and other people may die for it.",
+    "quote": "Let’s see how the equation feels with the numbers put right.",
     "faith": "Polk, learned the way a boy learns to stand when a general enters"
   },
   {
@@ -184,7 +182,7 @@
     "stands": 76,
     "name": "Bandar Sulph",
     "line": "General",
-    "alt": "Bandar Sulph, a broad, powerfully built Black man with dark grey locs and a full beard, in a general’s black coat trimmed in gold, holding a great gold-inlaid glaive",
+    "alt": "Bandar Sulph, a broad, powerfully built Black man with dark grey locs and a full beard, in steel and gold armor with roaring bear heads on the shoulders and chest and a long bear-fur cloak, holding a great gold-inlaid glaive",
     "light": "#d9b25e",
     "backdrop": "scenes/wren",
     "house": "sulph",
@@ -236,7 +234,6 @@
     "backdrop": "places/utilta",
     "house": "rolt",
     "carries": "A crown that was never meant to be kept",
-    "age": "Not yet revealed",
     "country": "Quandrum (Utiltan)",
     "title": "Fenice Rolt III, Emperor of Utilta",
     "allegiance": "The throne of Utilta",
@@ -290,9 +287,9 @@
     "gift": "Strategy, played over decades",
     "bio": [
       "Madam Nidus holds a country the surface believes is dead. Her throne is black basalt wound with silver serpents, and she fills the hall before she speaks.",
-      "House Aisech has carried Uwell’s rule for generations. She knows what that has cost, and who is still owed."
+      "House Aisech has carried Uwell’s rule for generations. She rules by patience, and she plans in decades."
     ],
-    "quote": "I have buried two hundred and six of you. I know every one of your mothers’ names. Shall I begin saying them?",
+    "quote": "In Uwell, my dear, even family must sleep with one eye open.",
     "faith": "Kept to herself. In anger she has sworn by “every buried god”"
   },
   {
@@ -335,8 +332,8 @@
     "gift_kind": "Skill",
     "gift": "Brute strength, helped along by biotech",
     "bio": [
-      "Master Guardsman to Madam Nidus, and the man she trusts to keep Uwell safe. He is six foot eight, and the center of every room he drinks in.",
-      "His men love him, and he has seen to it. The laughter is a performance, and it can stop in an instant."
+      "Master Guardsman to Madam Nidus, and the head of her guard. He is six foot eight, and the center of every room he drinks in.",
+      "He laughs loudly, drinks with his men and carries a blade most people could not lift."
     ],
     "quote": "If you heard the rumors, they’re probably true."
   },
@@ -345,12 +342,11 @@
     "stands": 71,
     "name": "Veskar Altheron",
     "line": "Minister of spies",
-    "alt": "Veskar Altheron, a dark-skinned Black man, his face half lost in the shadow of a grey hood",
+    "alt": "Veskar Altheron, a dark-skinned Black man with a slight, sinister smile under a dark hood, in a long black coat and thin plated gloves, with a curved sword in one hand and a pendant hanging from the other, which glows pale green",
     "light": "#9a9c8f",
     "backdrop": "scenes/khalderis",
     "house": "altheron",
-    "carries": "Other people’s secrets",
-    "age": "Not yet revealed",
+    "carries": "A curved sword, a pendant, and other people’s secrets",
     "country": "Damascus",
     "title": "Minister of spies",
     "allegiance": "Lord Ramstock",
@@ -359,7 +355,7 @@
     "bio": [
       "Born in the black fortress above Karkadann, to a great name with no friends left. His grandmother Lysira raised him there, looking down on the city that had shamed his family, and taught him that a fallen house is never loved again. It can only be needed.",
       "So he made himself needed. He has a plain face that nobody can describe an hour later, a low voice, and endless patience. He collects what people want hidden and sells it back to them slowly. The men who run Utilta’s underworld check who is listening before they say his name.",
-      "He is as good with a blade as he is with a secret, and he would rather you never found out. He has a weakness for pears. He has been looking for something for a long time, and he is close."
+      "He is as good with a blade as he is with a secret, and he would rather you never found out. He has a weakness for pears."
     ],
     "quote": "Strength is common. Give me enough coin and I can purchase a thousand strong men."
   },
@@ -373,7 +369,6 @@
     "backdrop": "scenes/klemnar-after",
     "house": "",
     "carries": "The Second Offer, a greatsword",
-    "age": "Not yet revealed",
     "country": "Unknown. Rules from Damascus",
     "title": "Warlord of the western sea",
     "allegiance": "Damascus",
@@ -383,7 +378,7 @@
       "He folds free cities into one hand, and he has not lost a war he started. He prefers not to start them. Money is quieter.",
       "His soldiers are made to read his Doctrine from end to end. The ram on the cover is the only picture in it."
     ],
-    "quote": "I don’t make soldiers, Dakshad. Soldiers are cheap. I make what soldiers pray to."
+    "quote": "Never send an army where a purse would serve."
   },
   {
     "id": "corvis",
@@ -396,10 +391,8 @@
     "backdrop": "places/northsea",
     "house": "",
     "carries": "Two grey stones, bound in silver wire",
-    "age": "Not yet revealed",
     "country": "Somewhere foreign",
     "title": "Magistrate",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Skill",
     "gift": "Alchemy",
     "bio": [
@@ -418,15 +411,12 @@
     "backdrop": "places/lower-city",
     "house": "",
     "carries": "No weapon anyone has ever seen",
-    "age": "Not yet revealed",
-    "country": "Not yet revealed",
     "title": "Benefactor of the Academy",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Skill",
     "gift": "Influence, bought quietly",
     "bio": [
-      "Half the Academy rests on her gifts, and nobody can name one person she owes a favor. Mandu has never trusted wealth that quiet.",
-      "She pays to have gifted children found early. Ask yourself what for."
+      "Half the Academy rests on her gifts, and nobody can name one person she owes a favor.",
+      "Money is her only weapon, and she spends it quietly."
     ],
     "quote": "Men who pay perfectly and are never seen aren’t being generous. They’re keeping accounts we haven’t been shown."
   }

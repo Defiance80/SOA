@@ -8,6 +8,8 @@
 
 ## Pacers, weapons, stones and the force field
 
+The force field scene on the Weapons page is drawn by `site/assets/field.js`, over the painting `site/assets/img/scenes/avenue.webp` (`avenue-small.webp` on phones).
+
 The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: a saying from the books, who said it, and two links per page. Keep every saying word for word as the books have it.
 
 ## The Bestiary
@@ -39,7 +41,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/characters`, `/gallery`, `/books` | People, films, books |
 | `/books/genesis-of-two-sons`, `/books/parasites-and-prophecies` | One page for each book |
 | `/books/listen` | Scenes from the books, read aloud |
-| `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality` | One page for each film, with the player on it |
+| `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality`, `/gallery/silk-roads-doused-by-flames`, `/gallery/the-whisper-before-the-siege`, `/gallery/patience-chase`, `/gallery/the-crown-unmade-by-thunder` | One page for each film, with the player on it |
 | `/black-anime`, then `/girls` under it | The two Black anime pages |
 | `/author`, `/contact` | About Cory, and the contact form |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
@@ -66,9 +68,10 @@ Pressing a seal on the houses page opens a window with the history of that house
 
 - `"history"`: the paragraphs at the top. `"words"` and `"by"` add a quote (leave both out for none).
 - `"people"`: one entry each. `"at": [1, 2]` means one place from the left and two rows down, and halves are allowed. `"note"` is the line under the picture, and `"text"` is the line in the list below the tree.
-- Someone with a page on the site has `"who"`, their id in `characters.json`: the tree then uses their picture and links to them. Everybody else has a `"name"`. They get an old photograph if there is one in `site/assets/img/family/`, named after the house and their id (`rolt-tavin.webp`, 276 by 276 pixels), and a plain outline if there isn't.
+- Someone with a page on the site has `"who"`, their id in `characters.json`: the tree then uses their picture and links to them. Everybody else has a `"name"`. They get a drawn portrait if there is one in `site/assets/img/family/`, named after the house and their id (`rolt-tavin.webp`, 276 by 276 pixels), and a plain outline if there isn't.
 - `"from"` lists the parents and draws the line down. `"wed"` joins two people side by side. `"near"` is for a cousin whose exact link isn't known.
 - `"tie"` changes the kind of line: `chosen` (adopted), `distant` (names or steps missing) or `sealed` (a secret). Without it, the line means parent and child.
+- `"lead": true` makes that person's picture larger, for the few who should stand out.
 - `"sealed": true` shows a red wax seal. **Never write the real name of a sealed person in this file, not even as a note: the repository can be read by anyone.**
 
 A link such as `/world/houses#altheron-tree` opens that tree directly.

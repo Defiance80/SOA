@@ -349,7 +349,7 @@
   {
     "id": "amunel",
     "name": "Amunel",
-    "power": "",
+    "power": "The makers of biotech",
     "text": [
       "It began as a mining colony on ground rich in minerals. Now it is known for biotech, and its licensed engineers are hired far from home. Its capital is Nivathis."
     ],
@@ -428,7 +428,7 @@
   {
     "id": "perus",
     "name": "Perus",
-    "power": "",
+    "power": "The mountains that take no side",
     "text": [
       "The mountain country north of Rindon. It takes no side in anyone’s war, and the mountains help it keep that promise. Its capital, Glyndor, is hidden among them."
     ],
@@ -456,7 +456,7 @@
   {
     "id": "puten",
     "name": "Puten",
-    "power": "",
+    "power": "The far corner of the northwest",
     "text": [
       "The far northwest, across a neck of land from Jolzer and Faint."
     ],
@@ -476,7 +476,7 @@
   {
     "id": "jolzer",
     "name": "Jolzer",
-    "power": "",
+    "power": "The land beyond Faint",
     "text": [
       "The land north of Faint."
     ],
@@ -524,7 +524,7 @@
   {
     "id": "kame",
     "name": "Kame",
-    "power": "",
+    "power": "The island’s northern shore",
     "text": [
       "The northern half of an island in the Central Sea, shared with Anuci."
     ],
@@ -544,7 +544,7 @@
   {
     "id": "anuci",
     "name": "Anuci",
-    "power": "",
+    "power": "The island’s southern shore",
     "text": [
       "The southern half of the island it shares with Kame."
     ],
@@ -576,7 +576,7 @@
   {
     "id": "fame",
     "name": "Fame",
-    "power": "",
+    "power": "The land across the frozen lakes",
     "text": [
       "A land north of Quandrum, behind harsh winters and frozen lakes, from which many Eliants escaped to Utilta. It grew rich on trade with Utilta, and it watches its border with Faint. Its capital is Silvaea. It is not marked on the map."
     ],
