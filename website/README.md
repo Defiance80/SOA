@@ -8,6 +8,8 @@
 
 ## Pacers, weapons, stones and the force field
 
+The force field scene on the Weapons page is drawn by `site/assets/field.js`, over the painting `site/assets/img/scenes/avenue.webp` (`avenue-small.webp` on phones).
+
 The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: a saying from the books, who said it, and two links per page. Keep every saying word for word as the books have it.
 
 ## The Bestiary
