@@ -39,7 +39,7 @@ MENU = [
     ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
     ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
-     "Meet nineteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+     "Meet Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
     ("houses", "Houses", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
     ("weapons", "Weapons", "Sci-fi fantasy weapons, laser swords | Shadows of Ascension",
@@ -122,10 +122,14 @@ NEXT = {
              ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
-# These pages stay out of the menu at the top. The ones named in FOOTER are linked at the foot of every page,
+# The foot of every page has three short lists. Pages named in FOOT_BOOKS and FOOT_MORE go under those two headings.
+# Every other page in the menu goes under "The world" by itself, along with the ones named in FOOT_WORLD.
+FOOT_WORLD = ("faiths",)
+FOOT_BOOKS = ("genesis", "parasites", "listen", "gallery")
+FOOT_MORE = ("author", "blog")
+# These pages stay out of the menu at the top. Some are linked at the foot of every page,
 # and the rest from the page they sit under: each film from the gallery, for example.
 # The menu marks the page they sit under instead, so /books/listen marks Books.
-FOOTER = ("genesis", "parasites", "listen", "faiths", "author")
 MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
@@ -1293,10 +1297,14 @@ def full_page(name, title, description, body):
         f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>'
         for file, label, *_ in MENU if label)
     foot = lambda pages: "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in pages)
+    pages = {page[0]: page for page in MENU + MORE if page[1]}
+    world = [page for page in MENU if page[1] and page[0] not in (*FOOT_BOOKS, *FOOT_MORE, "books")] + [pages[file] for file in FOOT_WORLD]
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
              "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
-             "legal_links": foot(LEGAL), "more_links": foot([page for page in MORE if page[0] in FOOTER] + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
+             "foot_world": foot(world), "foot_books": foot([pages[file] for file in FOOT_BOOKS]),
+             "foot_more": foot([pages[file] for file in FOOT_MORE] + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
+             "legal_links": foot([(file, label.split(" and ")[0].replace(" policy", "")) for file, label, *_ in LEGAL]),
              "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer(),
              "robots": '<meta name="robots" content="noindex">\n' if name in HIDDEN else ""}
     for word, value in parts.items():
