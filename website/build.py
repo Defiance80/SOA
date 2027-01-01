@@ -1047,6 +1047,34 @@ def facts(name, title, description):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
 
 
+def hardback(m):
+    """Turn a flat cover into a hardback: the empty <i> tags are its other sides, and site.css folds them into a box.
+
+    The cover stays one ordinary picture. The spine comes from the printed cover (spine-1.webp, spine-2.webp).
+    """
+    sides = "".join(f'<i class="{side}"></i>' for side in ("back", "leaves", "head", "lid"))
+    return (f'{m[1]}<span class="hull book-{m[3]}" style="--spine:url(assets/img/spine-{m[3]}.webp)">{sides}'
+            f'<i class="spine"></i><span class="board">{m[2]}</span></span>')
+
+
+PICTURES = (".webp", ".png", ".jpg", ".svg")
+
+
+def fingerprint(file):
+    """A short stamp made from a file's contents. Change one dot of a picture and the stamp changes too."""
+    return "?v=" + hashlib.sha256(file.read_bytes()).hexdigest()[:8]
+
+
+def stamp_style_sheet():
+    """Give the pictures named inside site.css the same stamps. This runs before the pages are built,
+    because the style sheet's own stamp is made from what is in it."""
+    sheet = SITE / "assets/site.css"
+    old = sheet.read_text(encoding="utf-8")
+    new = re.sub(r"url\((img/[^)?]+)(?:\?v=\w+)?\)", lambda m: f"url({m[1]}{fingerprint(sheet.parent / m[1])})", old)
+    if new != old:
+        sheet.write_text(new, encoding="utf-8")
+
+
 def finish(page):
     """The last step for every page: short links become full addresses.
 
@@ -1055,13 +1083,15 @@ def finish(page):
     The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
     keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
+    page = re.sub(r'(<(?:a|div) class="tome"[^>]*>)(<img src="assets/img/book-(\d)\.webp"[^>]*>)', hardback, page)
     page = re.sub(r'(href=")([a-z0-9-]+)\.html(?=["#?])', lambda m: m[1] + path_of(m[2]), page)
 
     def stamp(m):
         file = m[0].lstrip("/")
-        if file.endswith((".css", ".js", ".webp")) and (SITE / file).exists():
-            file += "?v=" + hashlib.sha256((SITE / file).read_bytes()).hexdigest()[:8]
+        if file.endswith((".css", ".js", *PICTURES)) and (SITE / file).exists():
+            file += fingerprint(SITE / file)
         return "/" + file
+    page = re.sub(re.escape(ADDRESS) + r'/(assets/[^"?\s]+)(?=")', lambda m: ADDRESS + stamp([m[1]]), page)      # share pictures
     return re.sub(r'(?:(?<=[="\'(])|(?<=w, )/)assets/[^"\')\s]+', stamp, page)
 
 
@@ -1129,6 +1159,7 @@ if __name__ == "__main__":
     for post in blog.posts:
         page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
         finished[post["id"]] = blog.dress(page, ADDRESS, post, page_address)
+    stamp_style_sheet()
     finished = {name: finish(page) for name, page in finished.items()}
     check_links(finished)
     blog.clear_old(SITE)
