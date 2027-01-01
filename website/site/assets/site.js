@@ -210,7 +210,7 @@ if ($('.map')) {
       dusk.setAttribute('d', `M0 0H${W}V${H}H0Z` + $('path', a).getAttribute('d'));
       $('h2', card).textContent = a.dataset.name; $('.line', card).textContent = a.dataset.power;
       $('.cities', card).textContent = a.dataset.cities; $('.go', card).href = a.getAttribute('href');
-      $$('.gazetteer a').forEach(l => l.classList.toggle('on', l.dataset.for === a.dataset.land));
+      $$('.index details').forEach(l => l.classList.toggle('on', l.dataset.for === a.dataset.land));
     }
     card.hidden = false; card.classList.toggle('dock', !!dock);
     if (dock) card.style.transform = '';
@@ -246,15 +246,23 @@ if ($('.map')) {
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { fly(a); light(a, true); } });
     a.addEventListener('blur', () => { if (lit === a && !finger) light(null); });
   });
-  $$('.gazetteer a').forEach(l => {                 // the list lights the map too
-    const a = lands.find(n => n.dataset.land === l.dataset.for); if (!a) return;
+  $$('.index details').forEach(d => {               // the list lights the map too
+    const l = $('summary', d), a = lands.find(n => n.dataset.land === d.dataset.for); if (!a) return;
     const on = () => { if (innerWidth > 900) { fly(a); light(a, true); } };
     let wait;                                       // a short pause, so crossing the list doesn't send the map flying
     l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(on, 140); });
     l.addEventListener('pointerleave', () => clearTimeout(wait));
     l.addEventListener('focus', () => { if (l.matches(':focus-visible')) on(); });
+    l.addEventListener('click', () => { clearTimeout(wait); if (!d.open) on(); });
+    $('.show', d)?.addEventListener('click', e => {  // on a phone the map is further up, so go there first
+      e.preventDefault(); fly(a); light(a, true); map.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    });
   });
-  const linked = () => { const a = lands.find(n => n.dataset.land === location.hash.slice(1)); if (a) { fly(a); light(a, true); } return a; };
+  const linked = () => {
+    const a = lands.find(n => n.dataset.land === location.hash.slice(1));
+    if (a) { fly(a); light(a, true); const d = $(`.index [data-for="${a.dataset.land}"]`); if (d) d.open = true; }
+    return a;
+  };
   const start = () => { home(); linked(); };
   start(); addEventListener('hashchange', linked);
   addEventListener('pageshow', e => { if (e.persisted && !linked()) light(null); });   // coming back with the Back button
@@ -609,73 +617,6 @@ if ($('.orbit')) (async () => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(screen);
   document.addEventListener('visibilitychange', wake); wake();
 })();
-
-/* ---------- The force field on the weapons page: send something at it ---------- */
-if ($('.range')) {
-  const box = $('.range'), c = $('canvas', box), g = c.getContext('2d'), W = c.width, H = c.height;
-  const X = 850, Y = 262, R = 205, START = 60;          // the middle of the field, its size, and where shots begin
-  const guard = new Image(); guard.src = ROOT + 'img/tech/guard.webp';
-  const kind = {
-    bullet: { color: '#ffd08a', time: .55 }, steel: { color: '#cfd8dc', time: .8 },
-    laser: { color: '#ff3b30', time: .12 }, plasma: { color: '#4aaeff', time: .6 }, arrow: { color: '#57f0b4', time: .7 }
-  };
-  // the field is a wall of six-sided cells, kept as a list of middles
-  const cells = [];
-  for (let y = -11; y <= 11; y++) for (let x = -11; x <= 11; x++) {
-    const px = (x + (y & 1) / 2) * 25, py = y * 21.6, d = Math.hypot(px, py);
-    if (d < R - 8) cells.push([px, py, d]);
-  }
-  let shot = 'bullet', since = 99, last = 0, going = false, seen = false;
-  const cell = (x, y, r) => { g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(x + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), y + r * Math.sin(Math.PI / 6 + i * Math.PI / 3)); g.closePath(); };
-  const glow = (color, size) => { g.shadowColor = color; g.shadowBlur = size; };
-  // each thing that flies, drawn with its point at x
-  const draw = {
-    bullet(x) { glow('#ffb347', 14); g.fillStyle = '#e8b770'; g.beginPath(); g.moveTo(x, Y); g.quadraticCurveTo(x - 8, Y - 6, x - 24, Y - 6); g.lineTo(x - 24, Y + 6); g.quadraticCurveTo(x - 8, Y + 6, x, Y); g.fill(); g.fillStyle = '#ffd08a33'; g.fillRect(x - 170, Y - 2, 146, 4); },
-    steel(x) { glow('#cfd8dc', 6); g.fillStyle = '#aab6bb'; g.beginPath(); g.moveTo(x, Y); g.lineTo(x - 26, Y - 9); g.lineTo(x - 170, Y - 9); g.lineTo(x - 170, Y + 9); g.lineTo(x - 26, Y + 9); g.fill(); g.fillStyle = '#eef3f4'; g.fillRect(x - 170, Y - 2, 150, 3); g.fillStyle = '#b98c3c'; g.fillRect(x - 180, Y - 30, 11, 60); g.fillStyle = '#4a2c1c'; g.fillRect(x - 232, Y - 6, 52, 12); },
-    plasma(x) { glow('#2f8dff', 44); g.fillStyle = '#bfe4ff'; g.beginPath(); g.ellipse(x - 22, Y, 26, 15, 0, 0, 7); g.fill(); g.fillStyle = '#4aaeff66'; g.beginPath(); g.moveTo(x - 20, Y - 14); g.lineTo(x - 190, Y); g.lineTo(x - 20, Y + 14); g.fill(); },
-    arrow(x) { glow('#2be8a0', 26); g.fillStyle = '#d6ffec'; g.beginPath(); g.moveTo(x, Y); g.lineTo(x - 26, Y - 9); g.lineTo(x - 18, Y); g.lineTo(x - 26, Y + 9); g.fill(); g.fillStyle = '#c9a26a'; g.fillRect(x - 150, Y - 2, 132, 4); g.fillStyle = '#57f0b4'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x - 118, Y); g.lineTo(x - 158, Y + 13 * s); g.lineTo(x - 146, Y); g.fill(); } }
-  };
-  const paint = () => {
-    const k = kind[shot], stops = $(`[data-shot=${shot}]`, box).dataset.end === 'stopped';
-    const wall = X - R, body = X - 42, f = Math.min(1, since / k.time), hitAt = shot === 'laser' ? 0 : k.time * (wall - START) / ((stops ? wall : body) - START), after = since - hitAt;
-    g.shadowBlur = 0; g.globalAlpha = 1; g.fillStyle = '#030807'; g.fillRect(0, 0, W, H);
-    const floor = g.createLinearGradient(0, H - 70, 0, H); floor.addColorStop(0, '#0d2a2000'); floor.addColorStop(1, '#0d2a20'); g.fillStyle = floor; g.fillRect(0, H - 70, W, 70);
-    if (guard.complete && guard.naturalWidth) { const h = 410, w = h * guard.naturalWidth / guard.naturalHeight; g.globalAlpha = 1; g.drawImage(guard, X - w / 2, H - h - 14, w, h); }
-    const struck = !stops && since > k.time;
-    if (struck) { const e = Math.max(0, 1 - (since - k.time) / 1.4); g.globalAlpha = .25 + .75 * e; const size = 40 + 110 * e, burst = g.createRadialGradient(body + 14, Y, 0, body + 14, Y, size); burst.addColorStop(0, '#ffffff'); burst.addColorStop(.12, k.color); burst.addColorStop(1, k.color + '00'); g.fillStyle = burst; g.fillRect(body + 14 - size, Y - size, size * 2, size * 2); g.globalAlpha = 1; g.shadowBlur = 0; }
-    // the field: faint at rest, bright in a ring that spreads from the place it was hit
-    for (const [px, py, d] of cells) {
-      const far = Math.hypot(px + R, py), ring = after > 0 ? Math.exp(-(((far - after * 420) / 46) ** 2)) * Math.max(0, 1 - after / 1.3) : 0;
-      const hole = !stops && after > 0 && far < 46;
-      const a = Math.min(1, .05 + .3 * (d / R) ** 5 + ring * (stops ? .95 : .4));
-      if (hole) continue;
-      cell(X + px, Y + py, 12.6); g.strokeStyle = `rgba(${stops ? '255,217,138' : '87,240,180'},${a})`; g.lineWidth = 1.4; g.stroke();
-      if (ring > .12 && stops) { g.fillStyle = `rgba(255,217,138,${ring * .3})`; g.fill(); }
-    }
-    if (shot === 'laser') {
-      const e = since < 1.1 ? 1 : Math.max(0, 1 - (since - 1.1) / .5);
-      if (e) { g.globalAlpha = e; glow('#ff2a1c', 24); g.fillStyle = '#ff8d84'; g.fillRect(START, Y - 1.5, (body - START) * Math.min(1, since / .12), 3); }
-    } else if (stops && after > 0) {
-      // what is left of it: scraps of metal falling at the foot of the field
-      glow(k.color, 8); g.fillStyle = k.color;
-      for (let i = 0; i < 9; i++) { const t = Math.min(after, 1.2), a = i * 2.4, px = wall - 6 - (30 + 60 * Math.abs(Math.sin(a * 3))) * t, py = Math.min(H - 26, Y + Math.sin(a) * 70 * t + 260 * t * t); g.save(); g.translate(px, py); g.rotate(a + t * 5); const s = shot === 'steel' ? 15 : 5; g.fillRect(-s, -2, s * 2, 4); g.restore(); }
-    } else if (f < 1 || !stops && since < k.time + .05) {
-      draw[shot](START + ((stops ? wall : body) - START) * f);
-    }
-    g.globalAlpha = 1; g.shadowBlur = 0;
-    if (since > k.time + .1) { g.font = '800 92px Street, sans-serif'; g.textBaseline = 'top'; g.fillStyle = stops ? '#ff9a86' : '#8fd6b4'; g.fillText(stops ? 'STOPPED' : 'THROUGH', 300, 40); }
-  };
-  const frame = now => { since += Math.min(.05, (now - last) / 1000); last = now; paint(); going = since < 3.2 && seen; if (going) requestAnimationFrame(frame); };
-  const fire = id => {
-    shot = id; $$('[data-shot]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.shot === id));
-    if (calm) { since = 1.2; paint(); return; }
-    since = 0; last = performance.now(); if (!going) { going = true; requestAnimationFrame(frame); }
-  };
-  $$('[data-shot]', box).forEach(b => b.addEventListener('click', () => fire(b.dataset.shot)));
-  guard.onload = paint;
-  new IntersectionObserver(([e]) => { const first = e.isIntersecting && !seen; seen = e.isIntersecting; if (first) fire(shot); }, { threshold: .35 }).observe(c);
-  fire('bullet');
-}
 
 // vehicles: the arrows, the small pictures and the height gauge all follow the row of painted scenes
 const scenes = $('.scenes');

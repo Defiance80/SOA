@@ -78,7 +78,8 @@ PATHS = {
     "index": "",
     "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "bestiary": "world/bestiary", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
     "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
-    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
+    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "film-silk-roads": "gallery/silk-roads-doused-by-flames", "film-whisper": "gallery/the-whisper-before-the-siege",
+    "film-patience": "gallery/patience-chase", "film-crown": "gallery/the-crown-unmade-by-thunder", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
 PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
@@ -120,6 +121,14 @@ NEXT = {
                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
     "film-thought": ("Lay the rope straight and you can see where it began. Gather it in your hand and every year is touching.", "Master Tavrel Ossane, to a nine-year-old Madalene",
                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-silk-roads": ("A city that breathes only its own breath sickens on it.", "Old Eliant saying, carried out of Klemnar",
+                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-whisper": ("A city that hides its water hides its history in the same dark, and the dark keeps better books than any archive.", "Dorun Takai, last engineer of the Lower Waterworks",
+                     ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-patience": ("What walks north by daylight walks into the Book.", "Painted on the milestones of the old East Line",
+                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-crown": ("The brighter a crown is polished, the more it was polished to hide.", "Hadras Ulle, of the Solspire Scriptorium",
+                   ("parasites", "See the book it came from"), ("gallery", "See more films")),
     "books": ("Every empire keeps two archives: the one it shows its children, and the one it shows no one.", "Carved above the Chancery’s lower stacks, Solspire",
               ("characters", "Meet the characters"), ("listen", "Hear scenes read aloud")),
     "blog": ("Up the hill they ask whose son you are. Down the hill they ask what you can carry.", "Saying of Utilta’s Lower City",
@@ -153,11 +162,19 @@ MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. See who is in it, what kind of book it is, and what to read first."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Sky-ships, cold seas, wild beasts, and faiths far older than the empire’s."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
      "Watch a two-minute dark fantasy film on the deck of an airship: Madalene, Aesir and Raijeen, from Shadows of Ascension by Cory Austin."),
+    ("film-silk-roads", "Silk Roads Doused by Flames", "Silk Roads Doused by Flames, a fantasy lore short film",
+     "Watch a one-minute dark fantasy film about Klemnar, the lost city of the Eliants, told by Aelayla. From Shadows of Ascension by Cory Austin."),
+    ("film-whisper", "The Whisper Before the Siege", "The Whisper Before the Siege, a dark fantasy film",
+     "Watch a one-minute dark anime fantasy film set in the buried kingdom of Uwell, with Aesir and Kha’Taar. From Shadows of Ascension by Cory Austin."),
+    ("film-patience", "Patience Chase", "Patience Chase, a dark anime fantasy short film",
+     "Watch a one-minute chase along the sea cliffs: an old rail engine, hovering mounts and laser fire. From Shadows of Ascension by Cory Austin."),
+    ("film-crown", "The Crown Unmade By Thunder", "The Crown Unmade By Thunder, a fantasy film",
+     "Watch a one-minute dark anime fantasy film with Aesir, his two short swords and the lightning in them. From Shadows of Ascension by Cory Austin."),
     ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
      "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("faiths", "Faiths", "The faiths of Eloquence | Shadows of Ascension",
@@ -774,13 +791,28 @@ def map_lands():
 
 
 def land_index():
-    """The list beside the map: the same links, in words."""
+    """The list beside the map. Each country is a <details> element: its name is the <summary>, and a click opens the rest.
+
+    The browser does the opening and closing by itself, so the list works even without JavaScript.
+    """
     rows = []
     for p in places:
         power = f'<i>{safe(p["power"])}</i>' if p["power"] else ""
-        towns = f"<span>{safe(cities(p))}</span>" if p["places"] else ""
-        rows.append(f'<li><a href="places.html#{p["id"]}" data-for="{p["id"]}"><b>{safe(p["name"])}</b>{power}{towns}</a></li>')
-    return f'<ul>{"".join(rows)}</ul>'
+        towns = "".join(f'<li><a href="places.html#{t["id"]}">{safe(t["name"])}</a>{badge(t)}</li>' for t in p["places"])
+        towns = f"<ul>{towns}</ul>" if towns else ""
+        show = f'<a class="show" href="#{p["id"]}">Show it on the map</a>' if p["id"] in outlines else ""
+        rows.append(f'''
+<details data-for="{p["id"]}"><summary><span><b>{safe(p["name"])}</b>{power}</span></summary>
+<div>{paragraphs(p["text"][:1])}{towns}<p class="ways"><a href="places.html#{p["id"]}">Read its lore</a>{show}</p></div></details>''')
+    return "".join(rows)
+
+
+def host():
+    """Aelayla, who presents the list. Her picture appears by itself once the file is in the figures folder."""
+    name = "assets/img/figures/aelayla-welcome.webp"
+    if not (SITE / name).exists():
+        return ""
+    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="840" height="1046">'
 
 
 def map_piece(land):
@@ -805,10 +837,9 @@ def land_picture(item, size):
     return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
 
 
-# What a visitor is told about a country, by its "source" in places.json: "book", "map" or "author".
+# What a visitor is told about a country, by its "source" in places.json: "map" adds a note, and "book" and "author" add nothing.
 NOTES = {
-    "map": '<p class="note">The books have not gone here yet. This much is written on the map.</p>',
-    "author": '<p class="note">The books have not gone here yet.</p>',
+    "map": '<p class="note">This much is written on the map.</p>',
 }
 
 
@@ -824,7 +855,7 @@ def land_list():
         towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"] if t["text"])
         # A city with no text yet is only a name on the map. Those share one line, and each keeps its id so links still work.
         unwritten = ", ".join(f'<b id="{t["id"]}">{safe(t["name"])}</b>' for t in p["places"] if not t["text"])
-        towns += f'<p class="unwritten">Drawn on the map, and not yet visited in the books: {unwritten}.</p>' if unwritten else ""
+        towns += f'<p class="unwritten">Also drawn on the map: {unwritten}.</p>' if unwritten else ""
         out.append(f'''
 <section class="land{"" if mapped else " unmapped"}" id="{p["id"]}">
   <div class="chart">{map_piece(p) if mapped else picture}</div>
@@ -902,7 +933,7 @@ def guide_entries():
     rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
-        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "The map has its name. The books have not reached it yet."), f'places.html#{t["id"]}') for t in land["places"]]
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "Find it on the map."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
     rows += [("Beasts", b["name"], f'{b["facts"][0][1]}. {b["text"][0]}', f'bestiary.html#{b["id"]}') for b in beasts["named"]]
@@ -1121,7 +1152,15 @@ BLOCKS = {
     "theatre": theatre(),
     "watch_khalderis": watch(film_on("film-khalderis")),
     "watch_thought": watch(film_on("film-thought")),
+    "watch_silk_roads": watch(film_on("film-silk-roads")),
+    "watch_whisper": watch(film_on("film-whisper")),
+    "watch_patience": watch(film_on("film-patience")),
+    "watch_crown": watch(film_on("film-crown")),
     "cast_khalderis": cast("aesir", "khataar"),
+    "cast_silk_roads": cast("aelayla"),
+    "cast_whisper": cast("aesir", "khataar"),
+    "cast_patience": cast("aesir", "raijeen", "remo", "kama"),
+    "cast_crown": cast("aesir"),
     "cast_thought": cast("madalene", "aesir", "raijeen"),
     "scenes_to_hear": scenes_to_hear(),
     "gallery_row": gallery_row(),
@@ -1134,6 +1173,7 @@ BLOCKS = {
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
+    "host": host(),
     "land_links": land_links(),
     "land_list": land_list(),
     "faith_links": faith_links(),
