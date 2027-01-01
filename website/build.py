@@ -47,7 +47,7 @@ MENU = [
     ("vehicles", "Vehicles", "Sci-fi fantasy airships and hover vehicles | Shadows of Ascension",
      "Hovering pacers, Terrocs, airships and huge Skyships. See how people travel, trade and go to war in the dark fantasy world of Shadows of Ascension."),
     ("bestiary", "Beasts", "Fantasy bestiary, the beasts of Eloquence | Shadows of Ascension",
-     "Four wild beasts of a dark fantasy world: the Ogreanusapes, the CattaRhines, the Falbears and the Leviathans. How big they are, and how people stay alive."),
+     "Four wild beasts of a dark fantasy world: the Orgonusapes, the CattaRhines, the Falbears and the Leviathans. How big they are, and how people stay alive."),
     ("lore", "Lore", "Lore and history of Eloquence | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history of the Black fantasy world of Shadows of Ascension."),
     ("guide", "Guide", "World guide, index and glossary | Shadows of Ascension",
