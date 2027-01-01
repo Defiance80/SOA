@@ -1,5 +1,8 @@
 {
-  "book_patch": {"book-1": "https://thebp.net/439077", "book-2": "https://thebp.net/439074"},
+  "book_patch": {
+    "book-1": {"link": "https://thebp.net/439077", "price_cents": 6999},
+    "book-2": {"link": "https://thebp.net/439074", "price_cents": 6999}
+  },
   "open": false,
   "contact_email": null,
   "shipping_cents": null,
