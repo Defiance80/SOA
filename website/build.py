@@ -323,7 +323,7 @@ def character_facts(c):
     from the file (Remo and Kama have no "title") is simply left off the page.
     """
     rows = [("Age", "age"), ("Country of origin", "country"), ("Title", "title"),
-            ("Allegiance", "allegiance"), (c["gift_kind"], "gift"), ("Carries", "carries")]
+            ("Allegiance", "allegiance"), (safe(c.get("gift_kind", "Skill")), "gift"), ("Carries", "carries")]
     # A long answer, such as Ramstock's two abilities, gets the full width of the box instead of half.
     return "".join(f'<div{" class=whole-row" if len(c[key]) > 60 else ""}><dt>{label}</dt><dd>{safe(c[key])}</dd></div>' for label, key in rows if c.get(key))
 
