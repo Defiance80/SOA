@@ -249,8 +249,8 @@ def check_content():
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
     for link in shop["book_patch"].values():
-        if link and not link.startswith("https://"):
-            raise SystemExit(f'"{link}" under "book_patch" in shop.json must be null or a full address that starts with https://')
+        if link and not re.fullmatch(r"https://thebp\.net/\d+", link):
+            raise SystemExit(f'"{link}" under "book_patch" in shop.json must be null or a Book Patch link like https://thebp.net/439077')
     ids = [item["id"] for item in shop["items"]]
     if len(set(ids)) != len(ids):
         raise SystemExit("Two items in shop.json share an id, so the cart could not tell them apart.")
