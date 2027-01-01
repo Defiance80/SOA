@@ -186,7 +186,7 @@ SHARE = {
     "lore": "A Black woman with pointed ears before a drowned city in moonlight, with the Shadows of Ascension title in gold",
     "vehicles": "A hooded rider firing a red laser rifle from a hovering war-pacer, with the words Nothing here needs a road",
     "bestiary": "A Falbear, a huge winged beast with a hooked beak and shaggy fur, landing in a forest at sunset, with the Shadows of Ascension title in gold",
-    "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
+    "weapons": "Aesir, a Black swordsman in a torn red cape and black and gold armor, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
     "listen": "A gold play dial beside Naska, a Black woman with purple-threaded braids, and the words Hear the books",
