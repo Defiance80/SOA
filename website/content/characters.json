@@ -9,7 +9,12 @@
     "backdrop": "places/lower-city",
     "house": "dakshad",
     "carries": "Radiance Edge, two matched short swords of Accronium",
-    "home": "Utilta",
+    "age": "22",
+    "country": "Unknown. Raised in Utilta",
+    "title": "Elder son of House Dakshad",
+    "allegiance": "House Dakshad and the Order of Veyrath",
+    "gift_kind": "Ability",
+    "gift": "Cosmic Light",
     "bio": [
       "Found asleep in a ruin no map held, and raised as the elder son of a Lord General. He was about ten then, and nobody could tell him what came before.",
       "Aesir trusts nothing he hasn’t taken apart with his own hands. He would argue with a theorem, pick a lock or start a fight to learn how it works, and the pits of the Ninth know him as Aesir the Red."
@@ -27,12 +32,61 @@
     "backdrop": "places/utilta",
     "house": "dakshad",
     "carries": "Violet Reckoning, a longsword, and a ledger",
-    "home": "Utilta",
+    "age": "19",
+    "country": "Unknown. Raised in Utilta",
+    "title": "Officer of the Solward Vanguard",
+    "allegiance": "The Solward Vanguard and the Order of Veyrath",
+    "gift_kind": "Ability",
+    "gift": "Dark Matter Kinesis",
     "bio": [
       "Three years younger than Aesir and found beside him. Where his brother reaches for the lock, Raijeen reaches for the shelf, and he remembers all of it.",
       "He is courteous, exact and very hard to surprise. In a sealed city, books were his only window, and he has read enough of them to know how much is missing."
     ],
     "quote": "A city keeps its peace two ways, brother. It keeps the outside out, and it keeps the bottom down.",
+    "quote_by": ""
+  },
+  {
+    "id": "remo",
+    "stands": 77,
+    "name": "Remo Voland",
+    "line": "A name with no file",
+    "alt": "Remo Voland, a tall, powerfully built Black man with a shaved head, a full dark beard and a thin scar through one eyebrow, in dark plate armor",
+    "light": "#c3cfdd",
+    "backdrop": "scenes/roads",
+    "house": "",
+    "carries": "Unwritten, one long sword",
+    "age": "24",
+    "country": "Not yet revealed",
+    "allegiance": "Not yet revealed",
+    "gift_kind": "Abilities",
+    "gift": "Psychoport and, deeper than that, Astral Projection",
+    "bio": [
+      "The Chancery keeps a file on everybody. It has nothing on him. He speaks quietly, he is never in a hurry, and he looks at a street the way a farmer looks at a field.",
+      "The scar is old. Ask him about it and he will change the subject so politely that you may not notice."
+    ],
+    "quote": "Not you, archer.",
+    "quote_by": ""
+  },
+  {
+    "id": "kama",
+    "stands": 74,
+    "name": "Kama Voland",
+    "line": "A stranger with good manners",
+    "alt": "Kama Voland, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in layered bronze armor with two swords",
+    "light": "#8fc6ff",
+    "backdrop": "places/nirarch",
+    "house": "",
+    "carries": "Please and Thank You, two swords, and perfect manners",
+    "age": "21",
+    "country": "Not yet revealed",
+    "allegiance": "Not yet revealed",
+    "gift_kind": "Ability",
+    "gift": "Bio Projection",
+    "bio": [
+      "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
+      "Who he is, and who sent him, is a question for the second book."
+    ],
+    "quote": "Lady, I don’t wish to…",
     "quote_by": ""
   },
   {
@@ -45,7 +99,12 @@
     "backdrop": "places/nirarch",
     "house": "dakshad",
     "carries": "Remembered Debt, a soldier’s sword",
-    "home": "Utilta",
+    "age": "58",
+    "country": "Quandrum (Utiltan)",
+    "title": "Lord General of the 24th Garrison, Utiltan Army",
+    "allegiance": "The Utiltan Army",
+    "gift_kind": "Skill",
+    "gift": "Sword Master",
     "bio": [
       "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
       "What he found there he told to the Emperor alone."
@@ -63,7 +122,12 @@
     "backdrop": "scenes/lesson",
     "house": "dakshad",
     "carries": "The Telling, a copper-shod staff, and books the Chancery would burn",
-    "home": "Born in Fame",
+    "age": "About 50",
+    "country": "Fame",
+    "title": "Lady of House Dakshad, scholar of the Lyceum",
+    "allegiance": "House Dakshad, and House Vasari by birth",
+    "gift_kind": "Ability",
+    "gift": "Telekinesis",
     "bio": [
       "An Eliant, carried across the frozen lakes at three years old. She teaches philosophy and quantum biology to a city that fears what she is.",
       "Her library holds the histories Utilta would rather forget. Her sons learned to read the world there, and to ask who wrote it down."
@@ -81,7 +145,12 @@
     "backdrop": "places/lower-city",
     "house": "sulph",
     "carries": "Last Word, a longbow",
-    "home": "Utilta",
+    "age": "22",
+    "country": "Quandrum (Utiltan)",
+    "title": "Daughter of House Sulph",
+    "allegiance": "House Sulph",
+    "gift_kind": "Skill",
+    "gift": "Archery",
     "bio": [
       "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
       "She fights with a bow, stands her ground, and seldom lets a foolish sentence finish."
@@ -100,7 +169,12 @@
     "backdrop": "places/utilta",
     "house": "sulph",
     "carries": "Quarter Hour, a glaive, and a ledger",
-    "home": "Utilta",
+    "age": "22",
+    "country": "Quandrum (Utiltan)",
+    "title": "Elder son of House Sulph",
+    "allegiance": "House Sulph",
+    "gift_kind": "Skills",
+    "gift": "The glaive, and strategy",
     "bio": [
       "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
       "He is Raijeen’s closest friend, and the only person who tells him when he has misread a room."
@@ -118,7 +192,12 @@
     "backdrop": "scenes/wren",
     "house": "sulph",
     "carries": "Grandmother’s Rhyme, a glaive",
-    "home": "Utilta",
+    "age": "Early 50s",
+    "country": "Quandrum (Utiltan)",
+    "title": "General, Master of War to the 23rd Platoon, Utiltan Army",
+    "allegiance": "The Utiltan Army",
+    "gift_kind": "Skill",
+    "gift": "Warrior strength",
     "bio": [
       "Father of the twins, and Mandu’s oldest comrade in arms. The two of them have fought side by side for most of their lives.",
       "Soldiers obey him before the echo of his voice has died. He was raised on his grandmother’s rhyme about gods who only lay down to rest."
@@ -136,7 +215,12 @@
     "backdrop": "places/utilta",
     "house": "rolt",
     "carries": "Lion’s Temper, a longsword",
-    "home": "Solspire",
+    "age": "19",
+    "country": "Quandrum (Utiltan)",
+    "title": "Princess of Utilta",
+    "allegiance": "House Rolt",
+    "gift_kind": "Skill",
+    "gift": "Swordsmanship, taught by the priests of Volshe",
     "bio": [
       "Raised in the palace and taught to handle a blade there. She has the sharpest tongue in Solspire and very little patience for its manners.",
       "People who take her for an ornament make that mistake once."
@@ -154,7 +238,12 @@
     "backdrop": "places/utilta",
     "house": "rolt",
     "carries": "A crown that was never meant to be kept",
-    "home": "Solspire",
+    "age": "Not yet revealed",
+    "country": "Quandrum (Utiltan)",
+    "title": "Fenice Rolt III, Emperor of Utilta",
+    "allegiance": "The throne of Utilta",
+    "gift_kind": "Skills",
+    "gift": "Soldiering and statecraft",
     "bio": [
       "He was a soldier before he was an emperor. He once hauled Mandu out of a flooded trench by the collar, with a great deal of cursing, and the two have been friends ever since.",
       "The Founders’ Compact says twelve houses share an empty throne. He sits in it anyway, and weighs every sentence he says there."
@@ -172,7 +261,12 @@
     "backdrop": "places/utilta",
     "house": "rolt",
     "carries": "Her composure, and very little else",
-    "home": "Solspire",
+    "age": "About 50",
+    "country": "Quandrum (Utiltan)",
+    "title": "Empress of Utilta",
+    "allegiance": "House Rolt",
+    "gift_kind": "Skill",
+    "gift": "The politics of a royal court",
     "bio": [
       "Madalene’s mother, and half Eliant, which is a thing the court prefers not to mention. She was raised in the temple schools and knows exactly how low to bow, and to whom.",
       "Her voice is low and even. The court fears it more than shouting."
@@ -190,7 +284,12 @@
     "backdrop": "places/uwell",
     "house": "aisech",
     "carries": "The rule of an underground nation",
-    "home": "Shadewalk",
+    "age": "50",
+    "country": "Uwell",
+    "title": "Matriarch of Uwell",
+    "allegiance": "Uwell and House Aisech",
+    "gift_kind": "Skill",
+    "gift": "Strategy, played over decades",
     "bio": [
       "Madam Nidus holds a country the surface believes is dead. Her throne is black basalt wound with silver serpents, and she fills the hall before she speaks.",
       "House Aisech has carried Uwell’s rule for generations. She knows what that has cost, and who is still owed."
@@ -208,7 +307,12 @@
     "backdrop": "places/uwell",
     "house": "aisech",
     "carries": "Long Winter, her bow; Still Water, two daggers; and frost",
-    "home": "Shadewalk",
+    "age": "27",
+    "country": "Uwell",
+    "title": "Heir of House Aisech",
+    "allegiance": "The Veil of Lumina",
+    "gift_kind": "Ability",
+    "gift": "Ice, drawn through her biotech",
     "bio": [
       "Nidus’s only child, and the one she sends when a matter can’t go wrong. Kha’Taar grew up under miles of rock, in cities that count every breath of air.",
       "She gives trust slowly. Frost answers when she calls it."
@@ -226,7 +330,12 @@
     "backdrop": "places/uwell",
     "house": "",
     "carries": "Last Round, a heavy blade, and Uwell’s biotech",
-    "home": "Uwell",
+    "age": "Early 30s",
+    "country": "Uwell",
+    "title": "Master Guardsman of Uwell",
+    "allegiance": "Madam Nidus’s guard",
+    "gift_kind": "Skill",
+    "gift": "Brute strength, helped along by biotech",
     "bio": [
       "Master Guardsman to Madam Nidus, and the man she trusts to keep Uwell safe. He is six foot eight, and the center of every room he drinks in.",
       "His men love him, and he has seen to it. The laughter is a performance, and it can stop in an instant."
@@ -244,7 +353,12 @@
     "backdrop": "scenes/khalderis",
     "house": "altheron",
     "carries": "Other people’s secrets",
-    "home": "Unknown",
+    "age": "Not yet revealed",
+    "country": "Damascus",
+    "title": "Minister of spies",
+    "allegiance": "Lord Ramstock",
+    "gift_kind": "Skill",
+    "gift": "Espionage",
     "bio": [
       "A plain man with a forgettable face, and he prefers it that way. The people who run Utilta’s underworld check who is listening before they say his name.",
       "He is patient and exact, and he has been looking for something for a long time."
@@ -262,7 +376,12 @@
     "backdrop": "scenes/klemnar-after",
     "house": "",
     "carries": "The Second Offer, a greatsword",
-    "home": "Karkadann",
+    "age": "Not yet revealed",
+    "country": "Unknown. Rules from Damascus",
+    "title": "Warlord of the western sea",
+    "allegiance": "Damascus",
+    "gift_kind": "Abilities",
+    "gift": "Body Adjustment: his cells heal wounds and purge poison at speed. Tower of Iron Will: a fortress of the mind that shields those near him from psychic attack",
     "bio": [
       "He folds free cities into one hand, and he has not lost a war he started. He prefers not to start them. Money is quieter.",
       "His soldiers are made to read his Doctrine from end to end. The ram on the cover is the only picture in it."
@@ -281,7 +400,12 @@
     "backdrop": "places/northsea",
     "house": "",
     "carries": "Two grey stones, bound in silver wire",
-    "home": "Somewhere foreign",
+    "age": "Not yet revealed",
+    "country": "Somewhere foreign",
+    "title": "Magistrate",
+    "allegiance": "Not yet revealed",
+    "gift_kind": "Skill",
+    "gift": "Alchemy",
     "bio": [
       "He turns up wherever information changes hands, and nobody can describe him afterward. Mandu has only a name, at the edge of other men’s reports.",
       "He is always polite. His coat is always clean. Neither one should comfort you."
@@ -299,48 +423,17 @@
     "backdrop": "places/lower-city",
     "house": "",
     "carries": "No weapon anyone has ever seen",
-    "home": "Utilta",
+    "age": "Not yet revealed",
+    "country": "Not yet revealed",
+    "title": "Benefactor of the Academy",
+    "allegiance": "Not yet revealed",
+    "gift_kind": "Skill",
+    "gift": "Influence, bought quietly",
     "bio": [
       "Half the Academy rests on her gifts, and nobody can name one person she owes a favor. Mandu has never trusted wealth that quiet.",
       "She pays to have gifted children found early. Ask yourself what for."
     ],
     "quote": "When she smiles she is counting. When she stops smiling, she has finished.",
     "quote_by": "Said of her in the Lower City"
-  },
-  {
-    "id": "remo",
-    "stands": 77,
-    "name": "Remo Voland",
-    "line": "A name with no file",
-    "alt": "Remo Voland, a tall, powerfully built Black man with a shaved head, a full dark beard and a thin scar through one eyebrow, in dark plate armor",
-    "light": "#c3cfdd",
-    "backdrop": "scenes/roads",
-    "house": "",
-    "carries": "Unwritten, one long sword",
-    "home": "Unrecorded",
-    "bio": [
-      "The Chancery keeps a file on everybody. It has nothing on him. He speaks quietly, he is never in a hurry, and he looks at a street the way a farmer looks at a field.",
-      "The scar is old. Ask him about it and he will change the subject so politely that you may not notice."
-    ],
-    "quote": "Not you, archer.",
-    "quote_by": ""
-  },
-  {
-    "id": "kama",
-    "stands": 74,
-    "name": "Kama Voland",
-    "line": "A stranger with good manners",
-    "alt": "Kama Voland, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in layered bronze armor with two swords",
-    "light": "#8fc6ff",
-    "backdrop": "places/nirarch",
-    "house": "",
-    "carries": "Please and Thank You, two swords, and perfect manners",
-    "home": "Unrecorded",
-    "bio": [
-      "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
-      "Who he is, and who sent him, is a question for the second book."
-    ],
-    "quote": "Lady, I don’t wish to…",
-    "quote_by": ""
   }
 ]

@@ -286,11 +286,10 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .about .seal{width:104px;margin-top:-84px;margin-bottom:6px}
 .about h2{font-size:clamp(36px,4vw,60px);margin-bottom:.1em;text-align:center}.about .line{margin:0 auto .6em;text-align:center}
 .about p{margin-bottom:.6em}.about blockquote{margin:.4em 0 .7em}
-.about dl{display:flex;flex-wrap:wrap;gap:8px 34px;border-top:1px solid var(--vein);padding-top:10px;line-height:1.35}
+.about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;border-top:1px solid var(--vein);padding-top:10px;line-height:1.3}.about dl dt{font-size:.86em}.about dl .whole-row,.about dl div:last-child:nth-child(odd){grid-column:1/-1}.about dl dd{overflow-wrap:break-word}
 @media(min-width:901px) and (max-height:900px){.about p{font-size:18px;line-height:1.42}.about .seal{width:88px;margin-top:-74px}.about{margin:70px 0 14px}.about blockquote{font-size:23px}}
 .roster{background:var(--void);padding:16px var(--gutter) 0;border-top:1px solid #d9b25e80}
-.roster ul{list-style:none;margin:0 auto;padding:4px;max-width:1340px;display:flex;gap:8px;overflow-x:auto}
-.roster li{flex:1 0 74px}
+.roster ul{list-style:none;margin:0 auto;padding:4px;max-width:1340px;display:grid;grid-template-columns:repeat(10,1fr);gap:12px 8px}
 .roster a,.roster li>div{display:block;text-align:center;text-decoration:none;color:var(--pale);font-size:16px;line-height:1.2}
 .roster img{width:100%;height:92px;object-fit:cover;object-position:50% 0;background:var(--green);border:2px solid var(--vein)}
 .roster a:hover img{border-color:var(--gold)}.roster a[aria-current] img{border-color:#ffdf8c;background:#1b5a43}
@@ -536,7 +535,7 @@ footer .fine{gap:2px 24px;margin-bottom:12px}footer .fine a,footer .fine button{
   .place{height:80svh}.ghost{top:6px;font-size:34vw}.portrait{height:76svh}.portrait img{height:97%}.portrait .close{width:100%;height:auto}
   .nearer{position:absolute;right:0;bottom:120px;margin:0;font-size:18px;padding:12px 14px}.flip{bottom:180px}
   .about,.about:not(:has(.seal)){margin:-60px 0 24px}.about .seal{width:92px;margin-top:-72px}
-  .roster{position:sticky;bottom:0;z-index:3;padding:10px 10px 6px}.roster img{height:66px}.roster li{flex:0 0 64px}.roster a,.roster li>div{font-size:14px}
+  .roster{position:sticky;bottom:0;z-index:3;padding:10px 10px 6px}.roster img{height:66px}.roster ul{display:flex;gap:8px;overflow-x:auto}.roster li{flex:0 0 64px}.roster a,.roster li>div{font-size:14px}
   .banner{min-height:78svh}.on-lore .banner>img,[data-page=lore] .banner>img{--x:27%}
   .house{grid-template-columns:96px 1fr;gap:0 18px;min-height:0}.house .coin{grid-row:1;align-self:start;margin-top:4px}.house>div:nth-child(2) p:not(.line){margin-left:-114px}.kin,.members{grid-column:1/-1;grid-row:auto}.kin{padding:8px 0 0}
   .house::before{background:radial-gradient(90% 50% at 50% 84%,color-mix(in srgb,var(--light) 46%,#0000),#0000 80%),linear-gradient(#050b09e6,#050b0999),url(img/stone.webp?v=515d6f86) center/900px}
