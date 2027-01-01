@@ -14,6 +14,7 @@
   },
   {
     "id": "sulph",
+    "lineup": ["bandar", "naska", "askan"],
     "light": "#a86f4a",
     "name": "House Sulph",
     "beast": "The bear",

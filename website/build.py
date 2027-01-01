@@ -669,9 +669,14 @@ def house_list():
     out = []
     for h in houses:
         members = [(c, *stature(c)) for c in characters if c["house"] == h["id"]]
+        order = h.get("lineup", [])     # who stands where, left to right, when the usual order makes weapons cross
+        members.sort(key=lambda m: order.index(m[0]["id"]) if m[0]["id"] in order else len(order))
         most = max((tall for _, tall, _, _ in members), default=1)
-        row = sum(tall / most * w / t for _, tall, w, t in members) - .08 * (len(members) - 1)     # neighbours overlap a little, as in a group photo
-        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]};--tall:{tall / most:.3f};--shape:{w}/{t}"><img src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" width="{w}" height="{t}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c, tall, w, t in members)
+        overlap = [0] + [.08] * (len(members) - 1)     # neighbours overlap a little, as in a group photo
+        if order:
+            overlap[1] = .02     # room for the bow between the first two
+        row = sum(tall / most * w / t for _, tall, w, t in members) - sum(overlap)
+        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]};--tall:{tall / most:.3f};--shape:{w}/{t};--over:{over}"><img src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" width="{w}" height="{t}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for (c, tall, w, t), over in zip(members, overlap))
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section class="house" id="{h["id"]}" style="--light:{h["light"]}">
