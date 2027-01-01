@@ -302,7 +302,7 @@
  },
  "rolt": {
   "history": [
-   "Twelve houses claim descent from Utilta’s Founders, and under the Founders’ Compact any of them may put a name to an empty throne. No one has had the chance in three hundred years. Three emperors named Fenice Rolt have sat there in a row: grandfather, father and son.",
+   "The Rolts were not born to the throne. They were voted onto it. When the Black Queen fell and House Nazir fell with her, the twelve founding houses sat down under the Founders’ Compact, one vote to a house, and chose a Rolt. They have chosen a Rolt every time since. The last three emperors were all named Fenice: grandfather, father and son.",
    "The lion over the family vault is the size of a pony. There are Rolt cousins on the council and a Rolt nephew among the emperor’s knights, but only one child on the throne’s side of the family, and she prefers a sword to a speech."
   ],
   "people": [
@@ -716,35 +716,85 @@
  },
  "nazir": {
   "history": [
-   "Two hundred and fifty years ago Utilta had a queen. She ruled a nation of order, and she was beloved. Then her clarity began to leave her, she made war on Uwell, and the city of Khalderis died of it.",
-   "Utilta shut its gates afterward and struck her name. The house lost its titles, and those who were left were exiled or worse. What remains is a black sun with a crown on it."
+   "Before the lion there was the black sun. House Nazir wore the crown of Utilta, and its last queen ruled a nation of order and was beloved. Then, two hundred and fifty years ago, her clarity began to leave her. She made war on Uwell, and the city of Khalderis died of it.",
+   "Utilta shut its gates and struck her name. Uwell kept it. The Nazirs lost their titles, and those who were left were exiled or worse. With the throne empty, the founding houses sat down together and voted, and the crown went to House Rolt."
   ],
   "words": "The truth lies in the shadows.",
   "by": "Motto of House Nazir",
   "people": [
    {
-    "id": "line",
+    "id": "azhar",
     "at": [
-     0,
+     0.5,
      0
     ],
-    "name": "The Nazir line",
-    "note": "Names not recorded",
-    "text": "Stripped of their titles when the Queen fell."
+    "name": "King Azhar Nazir",
+    "note": "Ruled before the Rolts",
+    "text": "Wore the crown of Utilta when the black sun still flew over it."
+   },
+   {
+    "id": "sefira",
+    "at": [
+     1.5,
+     0
+    ],
+    "wed": "azhar",
+    "name": "Queen Sefira Nazir",
+    "note": "Azhar’s wife",
+    "text": "The Black Queen’s grandmother."
+   },
+   {
+    "id": "zahir",
+    "at": [
+     1,
+     1
+    ],
+    "from": [
+     "azhar",
+     "sefira"
+    ],
+    "name": "King Zahir Nazir",
+    "note": "The last Nazir king",
+    "text": "Left his daughter a nation in good order."
+   },
+   {
+    "id": "amaris",
+    "at": [
+     2,
+     1
+    ],
+    "wed": "zahir",
+    "name": "Queen Amaris Nazir",
+    "note": "Zahir’s wife",
+    "text": "Mother of Naden and Kasim."
    },
    {
     "id": "queen",
     "at": [
-     0,
-     1
+     1,
+     2
     ],
     "from": [
-     "line"
+     "zahir",
+     "amaris"
     ],
-    "tie": "distant",
-    "name": "Queen Nazir",
+    "name": "Queen Naden Nazir",
     "note": "The Black Queen",
-    "text": "Utilta kept only the color."
+    "text": "The last of her house to rule. Utilta kept only the color."
+   },
+   {
+    "id": "line",
+    "at": [
+     2,
+     2
+    ],
+    "from": [
+     "zahir",
+     "amaris"
+    ],
+    "name": "Kasim Nazir and his family",
+    "note": "Naden’s brother, exiled",
+    "text": "Stripped of their titles when the Queen fell. Someone has scratched out their faces."
    }
   ]
  },
