@@ -20,7 +20,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let later;
     const mouse = e => wide.matches && e.pointerType === 'mouse';
     d.addEventListener('pointerenter', e => { if (mouse(e)) { clearTimeout(later); shut(d); d.open = true; } });
-    d.addEventListener('pointerleave', e => { if (mouse(e)) later = setTimeout(() => { d.open = false; }, 180); });
+    d.addEventListener('pointerleave', e => { if (mouse(e)) later = setTimeout(() => { if (!d.querySelector(':focus-visible')) d.open = false; }, 180); });
     // Pointing has already opened the list, so a mouse click on the heading must not shut it again.
     d.firstElementChild.addEventListener('click', e => { if (e.pointerType === 'mouse' && wide.matches) { e.preventDefault(); d.open = true; } else shut(d); });
     d.addEventListener('focusout', e => { if (wide.matches && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });

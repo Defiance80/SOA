@@ -48,8 +48,8 @@ MENU = [
      "Hovering pacers, Terrocs, airships and huge Skyships. See how people travel, trade and go to war in the dark fantasy world of Shadows of Ascension."),
     ("bestiary", "Beasts", "Fantasy bestiary, the beasts of Eloquence | Shadows of Ascension",
      "Four wild beasts of a dark fantasy world: the Orgonusapes, the CattaRhines, the Falbears and the Leviathans. How big they are, and how people stay alive."),
-    ("lore", "Lore", "Lore, history and glossary | Shadows of Ascension",
-     "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
+    ("lore", "Lore", "Lore and history of Eloquence | Shadows of Ascension",
+     "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history of the Black fantasy world of Shadows of Ascension."),
     ("guide", "Guide", "World guide, index and glossary | Shadows of Ascension",
      "Look up anyone or anything in Shadows of Ascension: a searchable index of the characters, lands, peoples, faiths, wars and machines of this dark fantasy world."),
     ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
@@ -139,16 +139,16 @@ TOP = [
     ("Media", ("gallery", "blog")),
     ("", ("contact",)),
 ]
-MENU_NAMES = {"lore": "History and glossary", "guide": "A to Z guide", "books": "Both books", "genesis": "Book One", "parasites": "Book Two", "gallery": "Films and gallery"}
+MENU_NAMES = {"lore": "History", "guide": "Glossary, A to Z", "books": "Both books", "genesis": "Book One", "parasites": "Book Two", "gallery": "Films and gallery"}
 
 # The foot of every page has three short lists. Pages named in FOOT_BOOKS and FOOT_MORE go under those two headings.
 # Every other page in the menu goes under "The world" by itself, along with the ones named in FOOT_WORLD.
 FOOT_WORLD = ("faiths",)
 FOOT_BOOKS = ("genesis", "parasites", "listen", "gallery")
 FOOT_MORE = ("author", "blog")
-# These pages stay out of the menu at the top. Some are linked at the foot of every page,
+# Pages that are not in MENU. The ones named in TOP still get their own link in the menu. Some are linked at the foot of every page,
 # and the rest from the page they sit under: each film from the gallery, for example.
-# The menu marks the page they sit under instead, so /books/listen marks Books.
+# For one that isn't in TOP, the menu marks the page it sits under instead, so a film marks Films and gallery.
 MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
@@ -1358,6 +1358,9 @@ def in_menu():
 def top_menu(name, pages, mark):
     """The menu at the top. <details> is the browser's own open-and-close box, so the lists work with a finger,
     a mouse or a keyboard, even if the script never loads. site.js only adds opening them by pointing."""
+    twice = sorted({file for file in in_menu() if list(in_menu()).count(file) > 1})
+    if twice:
+        raise SystemExit(f"{', '.join(twice)} is in TOP more than once in build.py, so the menu would show it twice.")
     missing = {page[0] for page in MENU if page[1]} - set(in_menu())
     if missing:
         raise SystemExit(f"Add {', '.join(sorted(missing))} to TOP in build.py, so the menu shows it.")
