@@ -36,7 +36,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/books/genesis-of-two-sons`, `/books/parasites-and-prophecies` | One page for each book |
 | `/books/listen` | Scenes from the books, read aloud |
 | `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality` | One page for each film, with the player on it |
-| `/black-anime`, then `/girls`, `/characters`, `/men`, `/powers` under it | The culture pages |
+| `/black-anime`, then `/girls` under it | The two Black anime pages |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
 - **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.

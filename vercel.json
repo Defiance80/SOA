@@ -85,17 +85,32 @@
     },
     {
       "source": "/blog/black-anime-characters",
-      "destination": "/black-anime/characters",
+      "destination": "/blog/anime-brothers",
+      "permanent": true
+    },
+    {
+      "source": "/black-anime/characters",
+      "destination": "/blog/anime-brothers",
       "permanent": true
     },
     {
       "source": "/blog/black-male-anime-characters",
-      "destination": "/black-anime/men",
+      "destination": "/blog/anime-characters-with-dreads",
+      "permanent": true
+    },
+    {
+      "source": "/black-anime/men",
+      "destination": "/blog/anime-characters-with-dreads",
       "permanent": true
     },
     {
       "source": "/blog/black-anime-characters-with-powers",
-      "destination": "/black-anime/powers",
+      "destination": "/blog/anime-characters-with-powers",
+      "permanent": true
+    },
+    {
+      "source": "/black-anime/powers",
+      "destination": "/blog/anime-characters-with-powers",
       "permanent": true
     }
   ],
