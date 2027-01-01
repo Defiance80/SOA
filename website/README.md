@@ -77,7 +77,8 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
 
 Everything you would change is in `content/shop.json`:
-- `items`: everything for sale. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
+- `book_patch`: where each hardcover is sold. The Book Patch takes the money and mails the book. `null` means no button. In their link codes, use only the address after `href=`, with `https`.
+- `items`: everything our own cart sells. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
   - `price_cents`: whole cents, so $20.00 is `2000`.
   - `ready_by`: the date you promise, as year-month-day. It must be a date you have good reason to believe.
   - `mailed`: `true` for a parcel. `false` for a download: no shipping charge, no shipping address, and you email the link.
