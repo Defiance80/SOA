@@ -522,7 +522,7 @@ footer .fine{gap:2px 24px;margin-bottom:12px}footer .fine a,footer .fine button{
   .js .top:has(nav.open){background:var(--void)}
   html:not(.js) .top{height:auto;flex-wrap:wrap}
   .hero .words{padding-bottom:64px}.hero nav{gap:8px 10px}.hero .plaque{min-width:0;font-size:21px;padding:0 6px}
-  .brothers .a{height:66svh;right:auto;left:50%;bottom:24%;translate:-74% 0}.brothers .r{height:62svh;left:50%;bottom:24%;translate:-2% 0}
+  .brothers .a{height:66svh;right:auto;left:50%;bottom:24%;translate:-82% 0}.brothers .r{height:62svh;left:50%;bottom:24%;translate:-32% 0}
   .hero::after{background:linear-gradient(#050b0900 40%,#050b09d9 62%,#050b09 76%)}
   .still:not(.disc){right:0;left:0;margin:auto}
   .fall{min-height:0;padding-top:58svh}.fall>img{height:78svh;object-position:36% 0}.fall::before{background:linear-gradient(#050b09,#050b0900 8%,#050b0900 30%,#050b09f2 58svh,#050b09 78svh)}
