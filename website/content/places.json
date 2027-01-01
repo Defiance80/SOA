@@ -173,20 +173,20 @@
   {
     "id": "faint",
     "name": "Faint",
-    "power": "The war-kingdom of Volkhorra",
+    "power": "The empire of Volkhorra",
     "text": [
       "The cold land north across the sea. Its tribes live by alchemy and combat, and carry weapons and armor infused with both. Its capital is Volkhorra."
     ],
-    "image": "faint",
-    "alt": "A harbor market in Faint",
+    "image": "volkhorra",
+    "alt": "Volkhorra in the snow: a city climbing a black cliff over glowing foundries, with two giant statues of armored warriors guarding the harbor",
     "source": "book",
     "places": [
       {
         "id": "volkhorra",
         "name": "Volkhorra",
-        "text": "The war-kingdom of Faint, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
-        "image": "",
-        "alt": "",
+        "text": "The seat of an empire, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
+        "image": "faint",
+        "alt": "A harbor market in Faint",
         "tag": "Capital"
       }
     ]
@@ -194,18 +194,18 @@
   {
     "id": "damascus",
     "name": "Damascus",
-    "power": "The iron power across the sea",
+    "power": "The iron empire across the sea",
     "text": [
       "An empire and a technological power across the western sea, run with cold efficiency and a soldier’s discipline. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks. Its capital is Karkadann."
     ],
-    "image": "damascus",
-    "alt": "Black iron spires and furnace smoke under a fortress on a crag, with worked-out mines in the foreground",
+    "image": "karkadann",
+    "alt": "Karkadann at dusk: soldiers and hovering war machines on parade before huge iron walls, with lit towers, airships and a fortress on a crag behind them",
     "source": "book",
     "places": [
       {
         "id": "karkadann",
         "name": "Karkadann",
-        "text": "The iron capital. It sits atop the world’s oldest and most exhausted forge, and the mines beneath its Iron Court have been worked for eleven hundred years.",
+        "text": "The iron capital, and the one city strong enough to rival Utilta. It is run like an army and armed by the best engineers in the empire. It sits atop the world’s oldest forge, and the mines beneath its Iron Court have been worked for eleven hundred years.",
         "image": "",
         "alt": "",
         "tag": "Capital"
@@ -223,18 +223,18 @@
   {
     "id": "rindon",
     "name": "Rindon",
-    "power": "The nation in the sky",
+    "power": "The empire in the sky",
     "text": [
-      "A nation that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built. Its capital, Aetheris, hangs in the open air."
+      "An empire that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built. Its capital, Aetheris, hangs in the open air."
     ],
-    "image": "rindon",
-    "alt": "A silver city floating on islands of rock among the clouds, with waterfalls falling to green valleys",
+    "image": "aetheris",
+    "alt": "Scholars with books cross a white bridge toward Aetheris, a shining city of winged towers on islands floating among sunlit clouds",
     "source": "book",
     "places": [
       {
         "id": "aetheris",
         "name": "Aetheris",
-        "text": "The capital, hung thousands of feet up in the open air. Its high academy takes students from every nation that can pay for the passage.",
+        "text": "The capital, hung thousands of feet up in the open air, and as beautiful as a heaven. Scholars come to it from all over the world, and its high academy takes students from every nation that can pay for the passage.",
         "image": "",
         "alt": "",
         "tag": "Capital"
@@ -283,15 +283,15 @@
     "text": [
       "The far south of the world, shut behind a storm that never breaks. The old name for it is the Cradle of the Indextos. Everyone knows the name. No one has been. Its capital is Irx-Kai."
     ],
-    "image": "ari-sapeia",
-    "alt": "Broken ice and mountains before a wall of storm, with the faint outline of ruined towers inside it",
+    "image": "irx-kai",
+    "alt": "Irx-Kai under the storm: one immense carved stone wall closes around an ancient city of domes and glowing crystal towers, with nobody in sight",
     "source": "book",
     "places": [
       {
         "id": "irx-kai",
         "name": "Irx-Kai",
         "tag": "Capital",
-        "text": "The capital, and a haunting remnant of the golden age of the Indextos.",
+        "text": "The capital: a massive ancient city of magnificent design, walled off from the world. It is like Klemnar in its making, and older. What stands there now is a haunting remnant of the golden age of the Indextos.",
         "image": "",
         "alt": ""
       },
