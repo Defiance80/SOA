@@ -54,8 +54,8 @@ MENU = [
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
     ("books", "Books", "Shadows of Ascension books | Dark fantasy with Black heroes",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
-    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
-     "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
+    ("blog", "Blog", "Anime-Style Characters, Heroes and Lore | Shadows of Ascension",
+     "Stories about anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
 # Pages people only reach while ordering: built like the rest, but kept out of the menu, the sitemap and search results.
@@ -249,9 +249,12 @@ def check_content():
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
-    for link in shop["book_patch"].values():
-        if link and not link.startswith("https://"):
-            raise SystemExit(f'"{link}" under "book_patch" in shop.json must be null or a full address that starts with https://')
+    for sold in filter(None, shop["book_patch"].values()):
+        link, cents = sold["link"], sold["price_cents"]
+        if type(cents) is not int or cents < 1:
+            raise SystemExit(f'The price_cents of {link} in shop.json must be whole cents, so $69.99 is 6999.')
+        if not re.fullmatch(r"https://thebp\.net/\d+", link):
+            raise SystemExit(f'"{link}" under "book_patch" in shop.json must be a Book Patch link like https://thebp.net/439077')
     ids = [item["id"] for item in shop["items"]]
     if len(set(ids)) != len(ids):
         raise SystemExit("Two items in shop.json share an id, so the cart could not tell them apart.")
@@ -788,12 +791,12 @@ def offers(*ids):
 
 
 def hardcover(book):
-    """The Book Patch prints, sells and mails the hardcovers. The price isn't repeated here, so it can't fall out of step with theirs."""
-    link = shop["book_patch"][book]
-    if not link:
+    """The Book Patch prints, sells and mails the hardcovers. The price in shop.json must match the one on their page."""
+    sold = shop["book_patch"][book]
+    if not sold:
         return ""
-    return (f'<div class="offers"><div><h3>Hardcover</h3><p>Sold and shipped by The Book Patch, which prints the book.</p>'
-            f'<p><a class="plaque lit" href="{link}">Buy the hardcover</a></p></div></div>')
+    return (f'<div class="offers"><div><h3>Hardcover, {money(sold["price_cents"])}</h3><p>Sold and shipped by The Book Patch, which prints the book.</p>'
+            f'<p><a class="plaque lit" href="{sold["link"]}">Buy the hardcover</a></p></div></div>')
 
 
 def map_for_sale():
@@ -969,7 +972,7 @@ KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "hou
 
 
 # The two books as search engines should know them: place in the series, title, cover, page, and ISBN once there is one.
-VOLUMES = {"genesis": (1, "Genesis of Two Sons", "book-1", "979-8-9009447-2-2"), "parasites": (2, "Parasites & Prophecies", "book-2", "")}
+VOLUMES = {"genesis": (1, "Genesis of Two Sons", "book-1", "979-8-9009447-2-2"), "parasites": (2, "Parasites & Prophecies", "book-2", "979-8-9009447-8-4")}
 
 
 def book(name):
@@ -978,6 +981,9 @@ def book(name):
     known = {"@type": "Book", "@id": link + "#book", "name": title, "position": place, "genre": ["Dark fantasy", "Science fantasy"], "inLanguage": "en", "author": CORY,
              "image": f"{ADDRESS}/assets/img/{picture}.webp", "url": link, "description": next(page[3] for page in MORE if page[0] == name),
              "bookFormat": "https://schema.org/Hardcover", "isPartOf": {"@type": "BookSeries", "@id": SERIES["@id"], "name": SERIES["name"], "url": SERIES["url"]}}
+    if sold := shop["book_patch"][picture]:
+        known["offers"] = {"@type": "Offer", "url": sold["link"], "price": f'{sold["price_cents"] / 100:.2f}', "priceCurrency": "USD",
+                           "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "The Book Patch"}}
     return {**known, "isbn": isbn.replace("-", "")} if isbn else known
 
 

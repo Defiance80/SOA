@@ -36,7 +36,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/books/genesis-of-two-sons`, `/books/parasites-and-prophecies` | One page for each book |
 | `/books/listen` | Scenes from the books, read aloud |
 | `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality` | One page for each film, with the player on it |
-| `/black-anime`, then `/girls`, `/characters`, `/men`, `/powers` under it | The culture pages |
+| `/black-anime`, then `/girls` under it | The two Black anime pages |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
 - **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.
@@ -77,7 +77,7 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
 
 Everything you would change is in `content/shop.json`:
-- `book_patch`: where each hardcover is sold. The Book Patch takes the money and mails the book. `null` means no button. In their link codes, use only the address after `href=`, with `https`.
+- `book_patch`: where each hardcover is sold. The Book Patch takes the money and mails the book. `price_cents` is the price shown beside the button, and it must match theirs: changing it here does not change what they charge. To hide a button, put `null` in place of its whole `{...}`. In their link codes, use only the address after `href=`, with `https`.
 - `items`: everything our own cart sells. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
   - `price_cents`: whole cents, so $20.00 is `2000`.
   - `ready_by`: the date you promise, as year-month-day. It must be a date you have good reason to believe.
