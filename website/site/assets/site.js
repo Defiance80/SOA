@@ -105,9 +105,12 @@ if ($('.stage')) {
 
   // Sliding. site.css lets the browser keep up-and-down scrolling and pinching on the stage, and hands sideways movement to us.
   let down = null, slid = false;
+  const zoomed = () => !!window.visualViewport && visualViewport.scale > 1.02;
+  const mark = () => document.documentElement.classList.toggle('zoomed', zoomed());
+  if (window.visualViewport) { visualViewport.addEventListener('resize', mark); mark(); }
   const drop = () => { if (down) { down.el.style.translate = down.el.style.opacity = ''; down = null; } };
   stage.addEventListener('pointerdown', e => {
-    if (!e.isPrimary) return drop();                         // a second finger means a pinch
+    if (!e.isPrimary || zoomed()) return drop();             // a second finger, or a zoomed page: leave it to the browser
     slid = false;
     if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY, t: e.timeStamp, el: $('.portrait', people[at()]) };
   });
