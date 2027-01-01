@@ -262,16 +262,16 @@
     "text": [
       "From here the Eliants raised a civilization that every nation measured itself against. The Eliant Wars left it a poisoned waste. Its capital was Klemnar, and it fell with the rest."
     ],
-    "image": "",
-    "alt": "",
+    "image": "klemnar-ruins",
+    "alt": "The drowned ruins of Klemnar: broken white domes, crystal towers and a great dead tree, with huge winged beasts circling in the clouds above",
     "source": "book",
     "places": [
       {
         "id": "klemnar",
         "name": "Klemnar",
-        "text": "The jewel of Profront, built on a coast the color of slate. It was said to have built with thought where others build with hands, with machines that were grown and not forged. It fell in the Eliant Wars, and three histories disagree about how.",
-        "image": "klemnar",
-        "alt": "A woman carries a sleeping child out of a burning city of crystal towers",
+        "text": "The jewel of Profront, built on a coast the color of slate. It was said to have built with thought where others build with hands, with machines that were grown and not forged. It fell in the Eliant Wars, and three histories disagree about how. Even in ruin you can see how beautiful it was. Vast winged beasts circle above it now, and nobody can say what they are.",
+        "image": "",
+        "alt": "",
         "tag": "Fallen capital"
       }
     ]
