@@ -233,6 +233,7 @@ beasts = load("beasts")        # the wild animals, for the Bestiary page
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
+say = load("say")              # how the names are said, as Book One prints them. Capitals mark the loud part
 factions = load("factions")
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
@@ -455,7 +456,7 @@ def character_stage():
     <button class="nearer" type="button">Look closer</button>{turn}</div>
   <div class="about framed">
     {seal_of(house)}
-    <h2>{safe(c["name"])}</h2>
+    <h2>{safe(c["name"])}</h2>{sound(c["name"])}
     <blockquote>“{safe(c["quote"])}”</blockquote>
     {paragraphs(c["bio"])}
     <dl>{house_row}{character_facts(c)}</dl>
@@ -949,6 +950,20 @@ KINDS = {"The World and Its Sky": "Sky and time", "Lands and Cities": "Places", 
          "The Empire’s Machinery": "Powers that be", "Powers, Metals and Devices": "Stones and devices"}
 
 
+# Every name that has a sound, by the full name used in the guide and on the characters page.
+SOUNDS = {name: s["say"] for s in say for name in s["files"]}
+
+
+def sound(name):
+    """A small line under a name that says how to say it. Nothing for the names the books give no sound for."""
+    return f'<span class="said">Say it {safe(SOUNDS[name])}</span>' if name in SOUNDS else ""
+
+
+def say_names():
+    """The row of names and sounds at the top of the guide."""
+    return "".join(f'<div><dt><a href="{s["link"]}">{safe(s["name"])}</a></dt><dd>{safe(s["say"])}</dd></div>' for s in say)
+
+
 def plain(name):
     """A name for sorting: small letters, no leading "The" or "House"."""
     return re.sub(r"^(the|house) ", "", name.lower())
@@ -963,7 +978,7 @@ def guide():
     body = ""
     for letter, group in parts.items():
         entries = "".join(
-            f'<div class="entry" data-kind="{safe(kind)}"><dt>{f"""<a href="{link}">{safe(name)}</a>""" if link else safe(name)} <small>{safe(kind)}</small></dt><dd>{safe(text)}</dd></div>' for kind, name, text, link in group)
+            f'<div class="entry" data-kind="{safe(kind)}"><dt>{f"""<a href="{link}">{safe(name)}</a>""" if link else safe(name)} <small>{safe(kind)}</small>{sound(name)}</dt><dd>{safe(text)}</dd></div>' for kind, name, text, link in group)
         body += f'<section class="part" id="letter-{letter.lower()}"><h2>{letter}</h2><dl>{entries}</dl></section>'
     return (f'<div class="find"><label for="find">Search {len(rows)} entries</label><input id="find" type="search" placeholder="Orma, Volshe, Naska" autocomplete="off">'
             f'<div class="kinds" role="group" aria-label="Show only">{kinds}</div><p id="found" role="status"></p><nav class="letters" aria-label="Jump to a letter">{letters}</nav></div><div class="book">{body}</div>')
@@ -1179,6 +1194,7 @@ BLOCKS = {
     "faith_links": faith_links(),
     "faith_list": faith_list(),
     "guide": guide(),
+    "say_names": say_names(),
     "story_steps": story_steps(),
     "seal_row": seal_row(),
     "buy_now": buy_now(),
