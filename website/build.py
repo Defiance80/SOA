@@ -108,9 +108,9 @@ NEXT = {
 FOOTER = ("genesis", "parasites", "listen", "author")
 MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
-     "Genesis of Two Sons is Book One of Shadows of Ascension by Cory Austin: a dark fantasy book about two brothers found asleep in a tomb sealed from the inside."),
+     "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and a poison is sold as mercy in a bottle. No spoilers up front."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and the cure for sale is a poison. No spoilers."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
