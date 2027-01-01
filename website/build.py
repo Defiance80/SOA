@@ -497,18 +497,38 @@ def character_roster():
     return "".join(items)
 
 
+def stature(c):
+    """How tall a character's picture should stand, and the picture's own width and height.
+
+    "stands" in characters.json is the person's height in inches. A picture can be taller
+    than the person in it (Askan's blade rises above his head), so "fills" says how much of
+    the picture's height the person takes up. Both follow the character guide.
+    """
+    data = (SITE / f'assets/img/figures/{c["id"]}.webp').read_bytes()[:30]
+    if data[12:16] == b"VP8X":
+        w, t = (int.from_bytes(data[i:i + 3], "little") + 1 for i in (24, 27))
+    elif data[12:16] == b"VP8L":
+        bits = int.from_bytes(data[21:25], "little")
+        w, t = (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+    else:
+        w, t = (int.from_bytes(data[i:i + 2], "little") & 0x3FFF for i in (26, 28))
+    return c["stands"] / c.get("fills", 1), w, t
+
+
 def house_list():
     out = []
     for h in houses:
-        members = [c for c in characters if c["house"] == h["id"]]
-        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]}"><img src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" height="1080" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c in members)
+        members = [(c, *stature(c)) for c in characters if c["house"] == h["id"]]
+        most = max((tall for _, tall, _, _ in members), default=1)
+        row = sum(tall / most * w / t for _, tall, w, t in members) - .08 * (len(members) - 1)     # neighbours overlap a little, as in a group photo
+        links = "".join(f'<a href="characters.html#{c["id"]}" style="--light:{c["light"]};--tall:{tall / most:.3f};--shape:{w}/{t}"><img src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["name"])}, full figure" width="{w}" height="{t}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a>' for c, tall, w, t in members)
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section class="house" id="{h["id"]}" style="--light:{h["light"]}">
   <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["beast"].lower())}" width="520" height="520">
   <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}</div>
   <div class="kin">{words}</div>
-  <div class="members">{links}</div>
+  <div class="members" style="--row:{row:.3f}">{links}</div>
 </section>''')
     return "".join(out)
 

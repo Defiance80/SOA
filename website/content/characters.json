@@ -1,6 +1,7 @@
 [
   {
     "id": "aesir",
+    "stands": 71.5,
     "name": "Aesir Dakshad",
     "line": "The elder brother",
     "alt": "Aesir Dakshad, a Black man with long dark red locs, pale grey eyes and a scar over one brow, drawn in a dark anime style",
@@ -18,6 +19,7 @@
   },
   {
     "id": "raijeen",
+    "stands": 70,
     "name": "Raijeen Dakshad",
     "line": "The younger brother",
     "alt": "Raijeen Dakshad, a young Black man with short blue-black curls, a sharp fade, pale violet eyes and a scar above one brow",
@@ -35,6 +37,7 @@
   },
   {
     "id": "mandu",
+    "stands": 72,
     "name": "Mandu Dakshad",
     "line": "Lord General of Utilta",
     "alt": "Mandu Dakshad, an older Black man with cropped grey hair and a grey beard, in a soldier’s dark coat",
@@ -52,6 +55,7 @@
   },
   {
     "id": "aelayla",
+    "stands": 67,
     "name": "Aelayla Dakshad",
     "line": "Scholar of the Lyceum",
     "alt": "Aelayla Dakshad, a dark-skinned Black woman with long straight blue-black hair, thin braids, pale eyes and copper earrings",
@@ -69,6 +73,7 @@
   },
   {
     "id": "naska",
+    "stands": 67,
     "name": "Naska Sulph",
     "line": "Archer, and the loud twin",
     "alt": "Naska Sulph, a young Black woman with purple-threaded braids, green eyes and a worn leather collar, drawn in a dark anime style",
@@ -86,6 +91,8 @@
   },
   {
     "id": "askan",
+    "stands": 77,
+    "fills": 0.94,
     "name": "Askan Sulph",
     "line": "The elder twin",
     "alt": "Askan Sulph, a young Black man with black locs tied back, a short beard and a high-collared coat",
@@ -103,6 +110,7 @@
   },
   {
     "id": "bandar",
+    "stands": 72,
     "name": "Bandar Sulph",
     "line": "General",
     "alt": "Bandar Sulph, an older Black man with grey locs, a full grey beard and a general’s coat trimmed in gold",
@@ -120,6 +128,7 @@
   },
   {
     "id": "madalene",
+    "stands": 66,
     "name": "Madalene Rolt",
     "line": "The Emperor’s daughter",
     "alt": "Madalene Rolt, a young Black woman with natural curls pinned with gold cuffs, green eyes and a crimson jacket with a gold lion clasp",
@@ -137,6 +146,7 @@
   },
   {
     "id": "nidus",
+    "stands": 67,
     "name": "Nidus Aisech",
     "line": "Ruler of Uwell",
     "alt": "Nidus Aisech, a Black woman with long silver-black waves, gold serpent jewelry and a high collar embroidered with snakes",
@@ -154,6 +164,7 @@
   },
   {
     "id": "khataar",
+    "stands": 75,
     "name": "Kha’Taar Aisech",
     "line": "Daughter of Uwell",
     "alt": "Kha’Taar Aisech, a dark-skinned Black woman with long straight dark hair, amber eyes and a gold collar over green silk",
@@ -171,6 +182,7 @@
   },
   {
     "id": "borum",
+    "stands": 80,
     "name": "Borum Tavik",
     "line": "Head of Uwellian security",
     "alt": "Borum Tavik, a broad-shouldered Black man with short curls, a full beard and half a smile",
@@ -188,6 +200,7 @@
   },
   {
     "id": "veskar",
+    "stands": 71,
     "name": "Veskar Altheron",
     "line": "Minister of spies",
     "alt": "Veskar Altheron, a dark-skinned Black man, his face half lost in the shadow of a grey hood",
@@ -205,6 +218,7 @@
   },
   {
     "id": "remo",
+    "stands": 77,
     "name": "Remo",
     "line": "A name with no file",
     "alt": "Remo, a tall, powerfully built Black man with a shaved head, a full dark beard and a thin scar through one eyebrow, in dark plate armor",
@@ -222,6 +236,7 @@
   },
   {
     "id": "kama",
+    "stands": 74,
     "name": "Kama",
     "line": "A stranger with good manners",
     "alt": "Kama, a broad-shouldered Black man with short curls, a trimmed beard and green eyes, in layered bronze armor with two swords",
