@@ -126,6 +126,21 @@ NEXT = {
              ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
+# The menu at the top: a heading, then the pages that drop down under it. No heading means a plain link.
+# Every page in MENU has to be in one of these. MENU_NAMES gives a page a clearer name inside a list.
+# ("places", ("world", "bestiary")) means Lands, with Map and Beasts on one small line beneath it,
+# which keeps the lists short.
+# A page that doesn't exist yet, such as a contact page, is skipped until it does.
+TOP = [
+    ("World", (("places", ("world", "bestiary")), "houses", "weapons", "vehicles")),
+    ("", ("characters",)),
+    ("Lore", ("lore", "faiths", "guide")),
+    ("Books", (("books", ("genesis", "parasites")), "listen", "author")),
+    ("Media", ("gallery", "blog")),
+    ("", ("contact",)),
+]
+MENU_NAMES = {"lore": "History and glossary", "guide": "A to Z guide", "books": "Both books", "genesis": "Book One", "parasites": "Book Two", "gallery": "Films and gallery"}
+
 # The foot of every page has three short lists. Pages named in FOOT_BOOKS and FOOT_MORE go under those two headings.
 # Every other page in the menu goes under "The world" by itself, along with the ones named in FOOT_WORLD.
 FOOT_WORLD = ("faiths",)
@@ -1332,21 +1347,52 @@ def check_links(finished):
                 raise SystemExit(f"A picture on the {name} page has no alt text: {picture[:120]}")
 
 
+def in_menu():
+    """Every page named in TOP, including the ones set in under another page."""
+    for _, entries in TOP:
+        for entry in entries:
+            page, beneath = entry if isinstance(entry, tuple) else (entry, ())
+            yield from (page, *beneath)
+
+
+def top_menu(name, pages, mark):
+    """The menu at the top. <details> is the browser's own open-and-close box, so the lists work with a finger,
+    a mouse or a keyboard, even if the script never loads. site.js only adds opening them by pointing."""
+    missing = {page[0] for page in MENU if page[1]} - set(in_menu())
+    if missing:
+        raise SystemExit(f"Add {', '.join(sorted(missing))} to TOP in build.py, so the menu shows it.")
+    out = []
+    def link(file, heading):
+        if file not in pages:
+            return ""
+        label = MENU_NAMES.get(file, pages[file][1]) if heading else pages[file][1]
+        return f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>'
+    for heading, entries in TOP:
+        links = ""
+        for entry in entries:
+            page, beneath = entry if isinstance(entry, tuple) else (entry, ())
+            under = "".join(link(file, heading) for file in beneath)
+            links += f'<div>{link(page, heading)}<div class="under">{under}</div></div>' if under else link(page, heading)
+        here = ' class="here"' if "aria-current" in links else ""
+        out.append(f'<details name="menu"{here}><summary>{safe(heading)}</summary><div>{links}</div></details>' if heading else links)
+    return "".join(out)
+
+
 def full_page(name, title, description, body):
+    listed = set(in_menu())
     def mark(file):
         if file == name:
             return " aria-current=page"
+        if name in listed:
+            return ""
         beneath = name in {page[0] for page in MORE} and path_of(name).startswith(path_of(file) + "/")
         return " aria-current=true" if beneath else ""
-    links = "".join(
-        f'<a href="{file}.html"{mark(file)}>{safe(label)}</a>'
-        for file, label, *_ in MENU if label)
     foot = lambda pages: "".join(f'<a href="{file}.html">{safe(label)}</a>' for file, label, *_ in pages)
     pages = {page[0]: page for page in MENU + MORE if page[1]}
     world = [page for page in MENU if page[1] and page[0] not in (*FOOT_BOOKS, *FOOT_MORE, "books")] + [pages[file] for file in FOOT_WORLD]
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
-             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
+             "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": top_menu(name, pages, mark), "body": body, "name": name,
              "foot_world": foot(world), "foot_books": foot([pages[file] for file in FOOT_BOOKS]),
              "foot_more": foot([pages[file] for file in FOOT_MORE] + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
              "legal_links": foot([(file, label.split(" and ")[0].replace(" policy", "")) for file, label, *_ in LEGAL]),
