@@ -39,7 +39,7 @@ MENU = [
     ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
     ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
-     "Meet fourteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+     "Meet nineteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
     ("houses", "Houses", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
     ("weapons", "Weapons", "Sci-fi fantasy weapons, laser swords | Shadows of Ascension",
@@ -190,6 +190,8 @@ BACKDROPS = {
     "scenes/lesson": "Aelayla’s library by candlelight",
     "scenes/wren": "A four-masted airship over a cold grey sea",
     "scenes/roads": "Golden threads of light branching across a city",
+    "places/northsea": "A cold grey sea",
+    "scenes/klemnar-after": "A city in ruins after a war",
     "scenes/khalderis": "The dead city of Khalderis",
 }
 
@@ -322,13 +324,18 @@ def character_stage():
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
+        # A picture named ID-back.webp in the figures folder adds a button that turns the person around. "back" in characters.json describes it.
+        behind = turn = ""
+        if (SITE / f'assets/img/figures/{c["id"]}-back.webp').exists():
+            behind = f'\n    <img class="rear" src="assets/img/figures/{c["id"]}-back.webp" alt="{safe(c["back"])}" height="1080" loading="lazy">'
+            turn = '\n    <button class="nearer flip" type="button">See the back</button>'
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
   <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" {when}>
   <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
-  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>
+  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>{behind}
     <img class="close" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, seen close up" loading="lazy">
-    <button class="nearer" type="button">Look closer</button></div>
+    <button class="nearer" type="button">Look closer</button>{turn}</div>
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
@@ -502,7 +509,6 @@ def scenes_to_hear():
 def character_roster():
     items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}-small.webp" alt="{safe(c["name"])}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
-    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (3,)]
     return "".join(items)
 
 

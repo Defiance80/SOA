@@ -50,9 +50,14 @@ if ($('.stage')) {
     ul.scrollLeft = li.offsetLeft - ul.clientWidth / 2 + li.clientWidth / 2;
     return true;
   };
+  // Each picture shows one view at a time: the whole figure, the face, or the back. Pressing one button lets go of the other.
+  const views = [['.nearer:not(.flip)', 'near', 'Look closer', 'Step back'], ['.flip', 'around', 'See the back', 'See the front']];
   $$('.nearer').forEach(b => b.addEventListener('click', () => {
-    const near = b.parentElement.classList.toggle('near');
-    b.textContent = near ? 'Step back' : 'Look closer';
+    const box = b.parentElement;
+    views.forEach(([button, view, off, on]) => {
+      const el = $(button, box);
+      if (el) el.textContent = box.classList.toggle(view, el === b && !box.classList.contains(view)) ? on : off;
+    });
   }));
   const fromAddress = () => show(location.hash.slice(1));
   if (!fromAddress()) show(people[0].id);

@@ -145,6 +145,42 @@
     "quote_by": ""
   },
   {
+    "id": "rolt",
+    "stands": 73,
+    "name": "Fenice Rolt",
+    "line": "Emperor of Utilta",
+    "alt": "Fenice Rolt, a handsome Black man with dark brown skin, long loose silver-white hair and short stubble, in a midnight robe with antique gold embroidery",
+    "light": "#d9ab55",
+    "backdrop": "places/utilta",
+    "house": "rolt",
+    "carries": "A crown that was never meant to be kept",
+    "home": "Solspire",
+    "bio": [
+      "He was a soldier before he was an emperor. He once hauled Mandu out of a flooded trench by the collar, with a great deal of cursing, and the two have been friends ever since.",
+      "The Founders’ Compact says twelve houses share an empty throne. He sits in it anyway, and weighs every sentence he says there."
+    ],
+    "quote": "Loyalty is what a man feels. Silence is an order. See they know the difference.",
+    "quote_by": ""
+  },
+  {
+    "id": "dayla",
+    "stands": 68,
+    "name": "Dayla Rolt",
+    "line": "Empress of Utilta",
+    "alt": "Dayla Rolt, a beautiful Black woman with deep brown skin, sapphire eyes and dark braids swept up with silver and blue thread, in a blue satin gown",
+    "light": "#c9ccd8",
+    "backdrop": "places/utilta",
+    "house": "rolt",
+    "carries": "Her composure, and very little else",
+    "home": "Solspire",
+    "bio": [
+      "Madalene’s mother, and half Eliant, which is a thing the court prefers not to mention. She was raised in the temple schools and knows exactly how low to bow, and to whom.",
+      "Her voice is low and even. The court fears it more than shouting."
+    ],
+    "quote": "I said what the city needed to hear me say.",
+    "quote_by": ""
+  },
+  {
     "id": "nidus",
     "stands": 67,
     "name": "Nidus Aisech",
@@ -215,6 +251,60 @@
     ],
     "quote": "Veskar’s punishments traveled inside the men who survived them.",
     "quote_by": "Genesis of Two Sons"
+  },
+  {
+    "id": "ramstock",
+    "stands": 82,
+    "name": "Ramstock",
+    "line": "Warlord of the western sea",
+    "alt": "Ramstock, a huge older Black man with a hard scowl, cropped iron-grey hair and a short grey beard, in scarred plate armor with a greatsword",
+    "light": "#b9a06a",
+    "backdrop": "scenes/klemnar-after",
+    "house": "",
+    "carries": "The Second Offer, a greatsword",
+    "home": "Karkadann",
+    "bio": [
+      "He folds free cities into one hand, and he has not lost a war he started. He prefers not to start them. Money is quieter.",
+      "His soldiers are made to read his Doctrine from end to end. The ram on the cover is the only picture in it."
+    ],
+    "quote": "Never send an army where a purse would serve.",
+    "quote_by": ""
+  },
+  {
+    "id": "corvis",
+    "stands": 75,
+    "name": "Kael Corvis",
+    "line": "Magistrate, alchemist, rumor",
+    "alt": "Kael Corvis, a handsome Black man with very dark skin, close-cropped black hair and a trimmed beard, in a pale cream suit and long coat",
+    "light": "#dfe7f2",
+    "backdrop": "places/northsea",
+    "house": "",
+    "carries": "Two grey stones, bound in silver wire",
+    "home": "Somewhere foreign",
+    "bio": [
+      "He turns up wherever information changes hands, and nobody can describe him afterward. Mandu has only a name, at the edge of other men’s reports.",
+      "He is always polite. His coat is always clean. Neither one should comfort you."
+    ],
+    "quote": "You know the stones he uses. You’ve held one.",
+    "quote_by": ""
+  },
+  {
+    "id": "lesaria",
+    "stands": 70,
+    "name": "Lesaria Varros",
+    "line": "The Academy’s quiet benefactor",
+    "alt": "Lesaria Varros, a striking Black woman with brown skin, loose shoulder-length dark brown hair, gold hoops and a silver necklace, in a dark coat with a wide copper collar",
+    "light": "#9a86b8",
+    "backdrop": "places/lower-city",
+    "house": "",
+    "carries": "No weapon anyone has ever seen",
+    "home": "Utilta",
+    "bio": [
+      "Half the Academy rests on her gifts, and nobody can name one person she owes a favor. Mandu has never trusted wealth that quiet.",
+      "She pays to have gifted children found early. Ask yourself what for."
+    ],
+    "quote": "When she smiles she is counting. When she stops smiling, she has finished.",
+    "quote_by": "Said of her in the Lower City"
   },
   {
     "id": "remo",
