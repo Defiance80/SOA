@@ -1362,7 +1362,7 @@ def finish(page):
 
     Links and files start with "/", which means "from the top of the site". Without it, a page
     inside /world would look for its pictures in /world/assets and find nothing.
-    The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
+    The style sheets, scripts, pictures and recordings also get a stamp made from their contents (?v=...). Browsers
     keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
     page = re.sub(r'(<(?:a|div) class="tome"[^>]*>)(<img src="assets/img/book-(\d)\.webp"[^>]*>)', hardback, page)
@@ -1370,7 +1370,7 @@ def finish(page):
 
     def stamp(m):
         file = m[0].lstrip("/")
-        if file.endswith((".css", ".js", *PICTURES)) and (SITE / file).exists():
+        if file.endswith((".css", ".js", ".mp3", *PICTURES)) and (SITE / file).exists():
             file += fingerprint(SITE / file)
         return "/" + file
     page = re.sub(re.escape(ADDRESS) + r'/(assets/[^"?\s]+)(?=")', lambda m: ADDRESS + stamp([m[1]]), page)      # share pictures
