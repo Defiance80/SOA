@@ -192,5 +192,23 @@
       "q": "Is it suitable for young readers?",
       "a": "It is written for older readers, with violence, horror and strong language. The [disclaimer](disclaimer.html) lists what to expect."
     }
+  ],
+  "faiths": [
+    {
+      "q": "What religions are there in Shadows of Ascension?",
+      "a": "Eight have a name on this page. The empire follows [Polk](#polk) and the Eliants keep [Volshe](#volshe). Uwell blesses by [the Veil](#veil). Around them are the [Zeminists](#zeminists), the cord-keepers of the [Stonecant](#stonecant), [Hearthkeeping](#hearthkeeping), the [Starborn](#starborn) and the old northern tale of the [Sleeping Gods](#sleeping-gods)."
+    },
+    {
+      "q": "Is Polk a god?",
+      "a": "His priests say no, and they are very particular about it. They call him a law that can be learned. The old songs say yes. [Mandu](characters.html#mandu) closes his soldiers’ graves in Polk’s name either way."
+    },
+    {
+      "q": "What is the difference between Polk and Volshe?",
+      "a": "Polk gives frightened people an order they can hold, and a wall around it. Volshe says the unknown is not wicked just because nobody has understood it yet. Klemnar had a saying that wisdom was keeping both, and paying what that costs."
+    },
+    {
+      "q": "Will this page spoil the books?",
+      "a": "No. It tells you what people believe, which is what you would hear in any street on Eloquence. Whether any of them is right is a matter for [the books](books.html)."
+    }
   ]
 }

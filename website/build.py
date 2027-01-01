@@ -74,38 +74,58 @@ HIDDEN = {page[0] for page in ORDER_PAGES} | {"404"}      # search engines are a
 # or, if you must, add the old one to "redirects" in the vercel.json at the top of the repository.
 PATHS = {
     "index": "",
-    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "guide": "world/guide",
+    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
     "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
     "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
 PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
 
-# The call to action at the end of each page: a line, then two links (page, words on the button).
+# What closes each page: a saying from the books, who said it, then two links (page, words on the button).
+# Every saying is word for word from Genesis of Two Sons or Parasites & Prophecies. Keep it that way.
 NEXT = {
-    "world": ("You have seen the map. Meet the people fighting over it.", ("characters", "Meet the characters"), ("places", "Read about every land")),
-    "places": ("Every land here has someone who wants it.", ("houses", "See the houses"), ("books", "See the books")),
-    "characters": ("Now watch them bleed.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
-    "houses": ("Twelve votes. One empty throne.", ("characters", "Choose who to follow"), ("lore", "Read the history")),
-    "weapons": ("A weapon is only as good as its ride.", ("vehicles", "See the vehicles"), ("characters", "Meet the characters")),
-    "vehicles": ("See what it looks like when it all goes off.", ("gallery", "Watch Episode 1"), ("books", "See the books")),
-    "lore": ("Some of it is true. The books say which.", ("books", "See the books"), ("weapons", "See the weapons")),
-    "guide": ("Now you know the names. Go and meet them.", ("books", "Start with Book One"), ("characters", "Meet the characters")),
-    "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
-    "listen": ("That was a handful of pages. The books hold the rest.", ("books", "See the books"), ("gallery", "Watch Episode 1")),
-    "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
-    "genesis": ("The door is open. Go in.", ("listen", "Hear scenes from Book One"), ("characters", "Meet the characters")),
-    "parasites": ("Start at the beginning, or the ending finds you first.", ("genesis", "Read about Book One"), ("characters", "Meet the characters")),
-    "film-khalderis": ("The film ends. The city doesn’t.", ("genesis", "See the book it came from"), ("gallery", "See more films")),
-    "film-thought": ("One thought. Then the books.", ("books", "See the books"), ("gallery", "See more films")),
-    "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
-    "blog": ("Ready to go in?", ("characters", "Meet the characters"), ("books", "See the books")),
+    "world": ("Every road has a place where the city’s air ends and the world’s begins. Nobody remembers crossing it. Everybody remembers the smell.", "A drover of the southern road",
+              ("places", "Read about every land"), ("characters", "Meet the characters")),
+    "places": ("A border post is the last place a country admits that it ends.", "Zahra Vasari, Notes Toward an Honest Map",
+               ("faiths", "See what each land believes"), ("houses", "See the houses")),
+    "characters": ("Blood decides only who a soul begins its life beside; it has never once decided who that soul will die for.", "Ysolde Marran, Elder of the Eliant Enclave",
+                   ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "houses": ("Every alliance is a marriage, and every marriage contract has a clause about the children.", "Lord Cassian Rolt, on the Founders’ Compact",
+               ("characters", "Meet the characters"), ("lore", "Read the history")),
+    "weapons": ("Temper two blades in one fire; they will still take two different edges.", "Sefu Adaka, Cradle-Master of the Eliant Enclave",
+                ("characters", "See who carries them"), ("vehicles", "See the vehicles")),
+    "vehicles": ("A carriage at night is a confessional with wheels.", "Ezzar, keeper of the East Line",
+                 ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "lore": ("Burn a library and you have only taught its readers to memorize.", "Abeni Rho, Lantern-Scribe of Profront",
+             ("books", "See the books"), ("faiths", "Meet the faiths")),
+    "faiths": ("Polk made his Apostles, and his Apostles made the world safe. No scripture says from what.", "Note in the margin of a Polkist primer, hand unknown",
+               ("books", "See the books"), ("lore", "Read the history")),
+    "guide": ("What a clerk never writes down, no one born after him can grieve.", "Pell Arro, copyist of the Chancery records",
+              ("books", "Start with Book One"), ("faiths", "Meet the faiths")),
+    "gallery": ("Watch where the lamp-glow slides away, and you will have found what the lamp has no name for.", "Hesper Ondo, Optics Master of the Utiltan Lyceum",
+                ("books", "See the books"), ("characters", "Meet the characters")),
+    "listen": ("A library is a city that agreed to remember.", "Catalogue of the Great Library of Khalderis",
+               ("books", "See the books"), ("gallery", "Watch Episode 1")),
+    "author": ("Plant a fig for your grandchildren, the terraces say. You will only ever sit in shade by the grace of whoever planted yours.", "Gardeners’ proverb of the western terraces",
+               ("books", "See the books"), ("characters", "Meet the characters")),
+    "genesis": ("A tomb shut from without keeps the living out. A tomb shut from within was keeping a promise.", "Archivist Temi Ossa, on a rubbing taken in the Nirarch",
+                ("listen", "Hear scenes from Book One"), ("characters", "Meet the characters")),
+    "parasites": ("Whatever you feed in the dark will learn your footsteps. Be careful what learns them.", "Nursery saying of the lower districts, Shadewalk",
+                  ("genesis", "Start with Book One"), ("characters", "Meet the characters")),
+    "film-khalderis": ("Kill the city and the library goes on agreeing, alone in the dark, with no one left to correct it.", "Catalogue of the Great Library of Khalderis",
+                       ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-thought": ("Lay the rope straight and you can see where it began. Gather it in your hand and every year is touching.", "Master Tavrel Ossane, to a nine-year-old Madalene",
+                     ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "books": ("Every empire keeps two archives: the one it shows its children, and the one it shows no one.", "Carved above the Chancery’s lower stacks, Solspire",
+              ("characters", "Meet the characters"), ("listen", "Hear scenes read aloud")),
+    "blog": ("Up the hill they ask whose son you are. Down the hill they ask what you can carry.", "Saying of Utilta’s Lower City",
+             ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
 # These pages stay out of the menu at the top. The ones named in FOOTER are linked at the foot of every page,
 # and the rest from the page they sit under: each film from the gallery, for example.
 # The menu marks the page they sit under instead, so /books/listen marks Books.
-FOOTER = ("genesis", "parasites", "listen", "author")
+FOOTER = ("genesis", "parasites", "listen", "faiths", "author")
 MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
@@ -117,6 +137,8 @@ MORE = [
      "Watch a two-minute dark fantasy film on the deck of an airship: Madalene, Aesir and Raijeen, from Shadows of Ascension by Cory Austin."),
     ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
      "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
+    ("faiths", "Faiths", "The faiths of Eloquence | Shadows of Ascension",
+     "Polk, Volshe, the Veil and the Sleeping Gods: what the people of a Black fantasy world believe, how they bless each other, and what they won’t tell you."),
     ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
      "Meet Cory Austin, music artist, magazine publisher and author of the Shadows of Ascension books, who began his Black fantasy world at eleven years old."),
 ]
@@ -165,6 +187,7 @@ characters = load("characters")
 houses = load("houses")
 other_houses = load("other_houses")     # the smaller houses, shown in one row under the five great ones
 trees = load("trees")          # the longer history of each house and its family tree
+faiths = load("faiths")        # what each people believes, for the page of faiths
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
@@ -358,7 +381,7 @@ def character_facts(c):
     from the file (Remo and Kama have no "title") is simply left off the page.
     """
     rows = [("Age", "age"), ("Country of origin", "country"), ("Title", "title"),
-            ("Allegiance", "allegiance"), (safe(c.get("gift_kind", "Skill")), "gift"), ("Carries", "carries")]
+            ("Allegiance", "allegiance"), (safe(c.get("gift_kind", "Skill")), "gift"), ("Carries", "carries"), ("Belief", "faith")]
     # A long answer, such as Ramstock's two abilities, gets the full width of the box instead of half.
     return "".join(f'<div{" class=whole-row" if len(c[key]) > 60 else ""}><dt>{label}</dt><dd>{safe(c[key])}</dd></div>' for label, key in rows if c.get(key))
 
@@ -370,8 +393,6 @@ def character_stage():
         when = 'loading="lazy"' if n else 'fetchpriority="high"'
         house = house_by_id.get(c["house"])
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
-        by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
-        quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         # A picture named ID-back.webp in the figures folder adds a button that turns the person around. "back" in characters.json describes it.
         behind = turn = ""
         if (SITE / f'assets/img/figures/{c["id"]}-back.webp').exists():
@@ -387,9 +408,8 @@ def character_stage():
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
-    <p class="line">{safe(c["line"])}</p>
+    <blockquote>“{safe(c["quote"])}”</blockquote>
     {paragraphs(c["bio"])}
-    <blockquote>{quote}{by}</blockquote>
     <dl>{house_row}{character_facts(c)}</dl>
   </div>
 </article>''')
@@ -409,7 +429,7 @@ def party():
   <div class="framed">
     {seal_of(house_by_id.get(c["house"]))}
     <h3>{safe(c["name"])}</h3>
-    <p class="line">{safe(c["line"])}</p>
+    <blockquote>“{safe(c["quote"])}”</blockquote>
     <p>{safe(c["bio"][0])}</p>
     <p><a class="go" href="characters.html#{c["id"]}">More about {safe(c["name"].split()[0])}</a></p>
   </div>
@@ -548,7 +568,7 @@ def cast(*ids):
     """A row of faces that lead to the characters page, for a book or a film."""
     chosen = [next(c for c in characters if c["id"] == name) for name in ids]
     return '<ul class="cast-row">' + "".join(
-        f'<li><a href="characters.html#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}" loading="lazy"><b>{safe(c["name"])}</b><span>{safe(c["line"])}</span></a></li>' for c in chosen) + "</ul>"
+        f'<li><a href="characters.html#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}" loading="lazy"><b>{safe(c["name"])}</b><span>“{safe(c["quote"])}”</span></a></li>' for c in chosen) + "</ul>"
 
 
 def scenes_to_hear():
@@ -760,7 +780,10 @@ def land_list():
         picture = land_picture(p, "wide")
         power = f'<p class="line">{safe(p["power"])}</p>' if p["power"] else ""
         note = NOTES.get(p["source"], "")
-        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
+        towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"] if t["text"])
+        # A city with no text yet is only a name on the map. Those share one line, and each keeps its id so links still work.
+        unwritten = ", ".join(f'<b id="{t["id"]}">{safe(t["name"])}</b>' for t in p["places"] if not t["text"])
+        towns += f'<p class="unwritten">Drawn on the map, and not yet visited in the books: {unwritten}.</p>' if unwritten else ""
         out.append(f'''
 <section class="land{"" if mapped else " unmapped"}" id="{p["id"]}">
   <div class="chart">{map_piece(p) if mapped else picture}</div>
@@ -771,6 +794,27 @@ def land_list():
 
 def land_links():
     return "".join(f'<a href="#{p["id"]}">{safe(p["name"])}</a>' for p in places)
+
+
+def faith_links():
+    return "".join(f'<a href="#{f["id"]}">{safe(f["short"])}</a>' for f in faiths)
+
+
+def faith_list():
+    """The faiths page: each belief as the people who hold it tell it, a line from the books, and a question to go in with.
+
+    "verse" in faiths.json is a rhyme, one line of it to each entry. It is used in place of "quote".
+    """
+    out = []
+    for f in faiths:
+        words = "<br>".join(safe(line) for line in f["verse"]) if "verse" in f else f"“{safe(f['quote'])}”"
+        out.append(f'''
+<section class="land unmapped faith" id="{f["id"]}">
+  <div class="chart"><img src="{f["image"]}" alt="{safe(f["alt"])}" loading="lazy" class="wide"></div>
+  <div><p class="tag">{safe(f["tag"])}</p><h2>{safe(f["name"])}</h2>{paragraphs(f["text"])}<blockquote>{words}<cite>{safe(f["by"])}</cite></blockquote>
+    <p class="wonder"><b>Ask them:</b> {safe(f["ask"])}</p></div>
+</section>''')
+    return "".join(out)
 
 
 def story_steps():
@@ -788,7 +832,7 @@ def guide_entries():
     rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
-        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + t["text"], f'places.html#{t["id"]}') for t in land["places"]]
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "The map has its name. The books have not reached it yet."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
     # A word that already has its own place on the site is listed once, with the link.
@@ -889,8 +933,9 @@ def onward(name):
     """The call to action that closes a page. A page that isn't in NEXT gets none."""
     if name not in NEXT:
         return ""
-    line, first, second = NEXT[name]
-    return (f'<section class="onward"><p>{safe(line)}</p><nav aria-label="Where to go next"><a class="plaque lit" href="{first[0]}.html">{safe(first[1])}</a>'
+    line, by, first, second = NEXT[name]
+    return (f'<section class="onward"><blockquote>“{safe(line)}”<cite>{safe(by)}</cite></blockquote>'
+            f'<nav aria-label="Where to go next"><a class="plaque lit" href="{first[0]}.html">{safe(first[1])}</a>'
             f'<a class="plaque" href="{second[0]}.html">{safe(second[1])}</a></nav></section>')
 
 
@@ -1016,6 +1061,8 @@ BLOCKS = {
     "land_index": land_index(),
     "land_links": land_links(),
     "land_list": land_list(),
+    "faith_links": faith_links(),
+    "faith_list": faith_list(),
     "guide": guide(),
     "story_steps": story_steps(),
     "seal_row": seal_row(),
@@ -1096,7 +1143,7 @@ if settings["profiles"]:      # Cory's own pages elsewhere, such as Goodreads. T
     CORY["sameAs"] = settings["profiles"]
 SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "alternateName": "Shadows of Ascension by Cory Austin", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
 KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
-                "vehicles": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
+                "vehicles": "CollectionPage", "faiths": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
 
 
 # The two books as search engines should know them: place in the series, title, cover, page, and ISBN once there is one.

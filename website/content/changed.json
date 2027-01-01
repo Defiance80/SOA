@@ -1,75 +1,79 @@
 {
  "index": {
-  "words": "edd95a268e01",
+  "words": "1c926de14e47",
   "day": "2027-01-01"
  },
  "world": {
-  "words": "e7896a7b71ba",
+  "words": "8dc04eec4584",
   "day": "2027-01-01"
  },
  "places": {
-  "words": "182949327039",
+  "words": "f95e67b8807e",
   "day": "2027-01-01"
  },
  "characters": {
-  "words": "dc492c98af22",
+  "words": "e0465c21019d",
   "day": "2027-01-01"
  },
  "houses": {
-  "words": "3c8609f03851",
+  "words": "a01ab7896329",
   "day": "2027-01-01"
  },
  "weapons": {
-  "words": "581f5e02522a",
-  "day": "2026-12-31"
+  "words": "9c0c6e7e0d9d",
+  "day": "2027-01-01"
  },
  "vehicles": {
-  "words": "80c7c63daa85",
-  "day": "2026-12-31"
+  "words": "fb4f64360506",
+  "day": "2027-01-01"
  },
  "lore": {
-  "words": "c57a08584d3f",
-  "day": "2026-12-31"
+  "words": "5c031cf28813",
+  "day": "2027-01-01"
  },
  "guide": {
-  "words": "96a3bb64bacf",
+  "words": "df34e5b5c7a8",
   "day": "2027-01-01"
  },
  "gallery": {
-  "words": "2a0b02373653",
-  "day": "2026-12-31"
+  "words": "9078f5a9e70c",
+  "day": "2027-01-01"
  },
  "books": {
-  "words": "6150e884a72c",
+  "words": "b9813f6c48f3",
   "day": "2027-01-01"
  },
  "blog": {
-  "words": "e8858040f652",
+  "words": "6f8a6352416c",
   "day": "2027-01-01"
  },
  "genesis": {
-  "words": "cc9357626767",
+  "words": "93ae4504f61f",
   "day": "2027-01-01"
  },
  "parasites": {
-  "words": "fbf391355195",
+  "words": "de3dc21683c1",
   "day": "2027-01-01"
  },
  "film-khalderis": {
-  "words": "b93f94b96aad",
+  "words": "02664fc0303d",
   "day": "2027-01-01"
  },
  "film-thought": {
-  "words": "2d3842afaddb",
+  "words": "2b4033d6b440",
   "day": "2027-01-01"
  },
  "listen": {
-  "words": "dddf6f1b3d42",
-  "day": "2026-12-31"
+  "words": "9d142bcec5ab",
+  "day": "2027-01-01"
+ },
+ "faiths": {
+  "words": "18b1c96354dc",
+  "day": "2027-01-01"
  },
  "author": {
-  "words": "fae9f00759b6",
-  "day": "2026-12-31"
+  "words": "f19b7b734030",
+  "day": "2027-01-01"
  },
  "terms": {
   "words": "1b89cc49713d",

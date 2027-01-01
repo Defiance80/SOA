@@ -242,14 +242,14 @@
       {
         "id": "narch",
         "name": "Narch",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       },
       {
         "id": "vador",
         "name": "Vador",
-        "text": "A city marked on the map, in the far southwest.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -298,14 +298,14 @@
       {
         "id": "ivro",
         "name": "Ivro",
-        "text": "A city marked on the map, in the west.",
+        "text": "",
         "image": "",
         "alt": ""
       },
       {
         "id": "stonehearth",
         "name": "Stonehearth",
-        "text": "A city marked on the map, in the east.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -340,7 +340,7 @@
       {
         "id": "hollow-dune",
         "name": "Hollow Dune",
-        "text": "A city marked on the map, below the vaults.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -447,7 +447,7 @@
       {
         "id": "cadris",
         "name": "Cadris",
-        "text": "A city marked on the map, in the north.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -467,7 +467,7 @@
       {
         "id": "red-basin",
         "name": "Red Basin",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -487,7 +487,7 @@
       {
         "id": "stoneway",
         "name": "Stoneway",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -515,7 +515,7 @@
       {
         "id": "val-serra",
         "name": "Val Serra",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -535,7 +535,7 @@
       {
         "id": "talars",
         "name": "Talars",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       }
@@ -555,7 +555,7 @@
       {
         "id": "balandars-rest",
         "name": "Balandar’s Rest",
-        "text": "A city marked on the map.",
+        "text": "",
         "image": "",
         "alt": ""
       }

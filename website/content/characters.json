@@ -19,8 +19,8 @@
       "Found asleep in a ruin no map held, and raised as the elder son of a Lord General. He was about ten then, and nobody could tell him what came before.",
       "Aesir trusts nothing he hasn’t taken apart with his own hands. He would argue with a theorem, pick a lock or start a fight to learn how it works, and the pits of the Ninth know him as Aesir the Red."
     ],
-    "quote": "You don’t turn a lock on nothing.",
-    "quote_by": ""
+    "quote": "Do you ever feel like everything they taught us is a map with half its roads painted over?",
+    "faith": "Asked if he had become a man of the order in Uwell, he said no. Then he explained its Veil better than a priest could"
   },
   {
     "id": "raijeen",
@@ -42,8 +42,8 @@
       "Three years younger than Aesir and found beside him. Where his brother reaches for the lock, Raijeen reaches for the shelf, and he remembers all of it.",
       "He is courteous, exact and very hard to surprise. In a sealed city, books were his only window, and he has read enough of them to know how much is missing."
     ],
-    "quote": "A city keeps its peace two ways, brother. It keeps the outside out, and it keeps the bottom down.",
-    "quote_by": ""
+    "quote": "Either we were great, or we’re dangerous. Which one is the lie?",
+    "faith": "Raised on Polk at the table and Volshe by the door, and still asking which is right"
   },
   {
     "id": "remo",
@@ -64,8 +64,7 @@
       "The Chancery keeps a file on everybody. It has nothing on him. He speaks quietly, he is never in a hurry, and he looks at a street the way a farmer looks at a field.",
       "The scar is old. Ask him about it and he will change the subject so politely that you may not notice."
     ],
-    "quote": "Not you, archer.",
-    "quote_by": ""
+    "quote": "Your priests kept one and burned the rest."
   },
   {
     "id": "kama",
@@ -86,8 +85,7 @@
       "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
       "Who he is, and who sent him, is a question for the second book."
     ],
-    "quote": "Lady, I don’t wish to…",
-    "quote_by": ""
+    "quote": "Then maybe gods were doctors once. Or doctors were gods, to the people they mended."
   },
   {
     "id": "mandu",
@@ -109,8 +107,8 @@
       "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
       "What he found there he told to the Emperor alone."
     ],
-    "quote": "The book was written for empty tombs.",
-    "quote_by": ""
+    "quote": "Someone meant for them to be found by another hand, in another hour. We were neither.",
+    "faith": "The word of Polk, spoken over his dead"
   },
   {
     "id": "aelayla",
@@ -132,8 +130,8 @@
       "An Eliant, carried across the frozen lakes at three years old. She teaches philosophy and quantum biology to a city that fears what she is.",
       "Her library holds the histories Utilta would rather forget. Her sons learned to read the world there, and to ask who wrote it down."
     ],
-    "quote": "Winners do not merely win the war. They win the telling.",
-    "quote_by": ""
+    "quote": "A people with only walls starves inside them. A people with only doors is carried off through them.",
+    "faith": "Volshe, kept quietly, with a bowl of water by the door"
   },
   {
     "id": "naska",
@@ -155,8 +153,7 @@
       "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
       "She fights with a bow, stands her ground, and seldom lets a foolish sentence finish."
     ],
-    "quote": "Nobody knows the rule, so everybody performs for it. Cheapest whip ever made.",
-    "quote_by": ""
+    "quote": "A man being laughed at goes one of two ways. He keeps shouting, or he starts counting."
   },
   {
     "id": "askan",
@@ -179,8 +176,8 @@
       "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
       "He is Raijeen’s closest friend, and the only person who tells him when he has misread a room."
     ],
-    "quote": "Wanting doesn’t sit on a map, and you only trust maps.",
-    "quote_by": ""
+    "quote": "I will have to choose between the plan and you. I already know what I will choose, and other people may die for it.",
+    "faith": "Polk, learned the way a boy learns to stand when a general enters"
   },
   {
     "id": "bandar",
@@ -202,8 +199,8 @@
       "Father of the twins, and Mandu’s oldest comrade in arms. The two of them have fought side by side for most of their lives.",
       "Soldiers obey him before the echo of his voice has died. He was raised on his grandmother’s rhyme about gods who only lay down to rest."
     ],
-    "quote": "They say a man dies twice. Once when his breath leaves him, and again when his story is no longer spoken.",
-    "quote_by": "",
+    "quote": "The gods did not die, child. They only lay down to rest. And the world was built quietly ever after, so as not to wake them.",
+    "faith": "Not a religious man. He still knows the rhyme of the Sleeping Gods",
     "fills": 0.956
   },
   {
@@ -226,8 +223,8 @@
       "Raised in the palace and taught to handle a blade there. She has the sharpest tongue in Solspire and very little patience for its manners.",
       "People who take her for an ornament make that mistake once."
     ],
-    "quote": "Your house filed its own crest off its armor. I’d want a better oath than that for a loaf of bread.",
-    "quote_by": ""
+    "quote": "That is the stupidest idea I have ever heard. When do we go?",
+    "faith": "Raised under Polk’s own spire, and taught the sword by Volshe masters"
   },
   {
     "id": "rolt",
@@ -249,8 +246,8 @@
       "He was a soldier before he was an emperor. He once hauled Mandu out of a flooded trench by the collar, with a great deal of cursing, and the two have been friends ever since.",
       "The Founders’ Compact says twelve houses share an empty throne. He sits in it anyway, and weighs every sentence he says there."
     ],
-    "quote": "Loyalty is what a man feels. Silence is an order. See they know the difference.",
-    "quote_by": ""
+    "quote": "The Sleeping Gods are a story, Mandu. I am near certain of it. It’s the near that will keep me from sleep tonight.",
+    "faith": "The word of Polk in public. In private, he is near certain"
   },
   {
     "id": "dayla",
@@ -272,8 +269,8 @@
       "Madalene’s mother, and half Eliant, which is a thing the court prefers not to mention. She was raised in the temple schools and knows exactly how low to bow, and to whom.",
       "Her voice is low and even. The court fears it more than shouting."
     ],
-    "quote": "I said what the city needed to hear me say.",
-    "quote_by": ""
+    "quote": "You will speak in this house with respect, or you will not speak in it at all.",
+    "faith": "Polk. Her daughter says she prays louder than the priests"
   },
   {
     "id": "nidus",
@@ -295,8 +292,8 @@
       "Madam Nidus holds a country the surface believes is dead. Her throne is black basalt wound with silver serpents, and she fills the hall before she speaks.",
       "House Aisech has carried Uwell’s rule for generations. She knows what that has cost, and who is still owed."
     ],
-    "quote": "Two careless men can know too little and still say something useful.",
-    "quote_by": ""
+    "quote": "I have buried two hundred and six of you. I know every one of your mothers’ names. Shall I begin saying them?",
+    "faith": "Kept to herself. In anger she has sworn by “every buried god”"
   },
   {
     "id": "khataar",
@@ -318,8 +315,8 @@
       "Nidus’s only child, and the one she sends when a matter can’t go wrong. Kha’Taar grew up under miles of rock, in cities that count every breath of air.",
       "She gives trust slowly. Frost answers when she calls it."
     ],
-    "quote": "The air walks a long road to reach us, and when it changes roads, you stand still and let it pass.",
-    "quote_by": ""
+    "quote": "Utilta. The Prison Palace. They sell freedom in a box and charge you your life for the wrapping.",
+    "faith": "The Veil, and the oath of an order older than her mother’s throne"
   },
   {
     "id": "borum",
@@ -341,8 +338,7 @@
       "Master Guardsman to Madam Nidus, and the man she trusts to keep Uwell safe. He is six foot eight, and the center of every room he drinks in.",
       "His men love him, and he has seen to it. The laughter is a performance, and it can stop in an instant."
     ],
-    "quote": "Drinks on me, boys!",
-    "quote_by": ""
+    "quote": "If you heard the rumors, they’re probably true."
   },
   {
     "id": "veskar",
@@ -365,8 +361,7 @@
       "So he made himself needed. He has a plain face that nobody can describe an hour later, a low voice, and endless patience. He collects what people want hidden and sells it back to them slowly. The men who run Utilta’s underworld check who is listening before they say his name.",
       "He is as good with a blade as he is with a secret, and he would rather you never found out. He has a weakness for pears. He has been looking for something for a long time, and he is close."
     ],
-    "quote": "Veskar’s punishments traveled inside the men who survived them.",
-    "quote_by": "Genesis of Two Sons"
+    "quote": "Strength is common. Give me enough coin and I can purchase a thousand strong men."
   },
   {
     "id": "ramstock",
@@ -388,8 +383,7 @@
       "He folds free cities into one hand, and he has not lost a war he started. He prefers not to start them. Money is quieter.",
       "His soldiers are made to read his Doctrine from end to end. The ram on the cover is the only picture in it."
     ],
-    "quote": "Never send an army where a purse would serve.",
-    "quote_by": ""
+    "quote": "I don’t make soldiers, Dakshad. Soldiers are cheap. I make what soldiers pray to."
   },
   {
     "id": "corvis",
@@ -412,8 +406,7 @@
       "He turns up wherever information changes hands, and nobody can describe him afterward. Mandu has only a name, at the edge of other men’s reports.",
       "He is always polite. His coat is always clean. Neither one should comfort you."
     ],
-    "quote": "You know the stones he uses. You’ve held one.",
-    "quote_by": ""
+    "quote": "I do not follow. I calculate where the exhausted will be standing."
   },
   {
     "id": "lesaria",
@@ -435,7 +428,6 @@
       "Half the Academy rests on her gifts, and nobody can name one person she owes a favor. Mandu has never trusted wealth that quiet.",
       "She pays to have gifted children found early. Ask yourself what for."
     ],
-    "quote": "When she smiles she is counting. When she stops smiling, she has finished.",
-    "quote_by": "Said of her in the Lower City"
+    "quote": "Men who pay perfectly and are never seen aren’t being generous. They’re keeping accounts we haven’t been shown."
   }
 ]
