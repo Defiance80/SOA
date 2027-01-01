@@ -143,7 +143,7 @@ SHARE = {
     "weapons": "Aesir, a Black swordsman in a red cloak, with the words Steel and light",
     "gallery": "Aesir with blue light in his palm beside Kha’Taar in gold and green armor, with the Shadows of Ascension title in gold",
     "books": "The covers of Genesis of Two Sons and Parasites & Prophecies side by side",
-    "listen": "A gold play dial beside Naska, a Black woman with long braids, and the words Hear the books",
+    "listen": "A gold play dial beside Naska, a Black woman with purple-threaded braids, and the words Hear the books",
 }
 
 
