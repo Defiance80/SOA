@@ -74,14 +74,13 @@
     "light": "#8fc6ff",
     "backdrop": "places/nirarch",
     "house": "",
-    "carries": "Please and Thank You, a long blade in one gauntlet and thorn spikes in the other, and perfect manners",
+    "carries": "A long blade in one gauntlet and thorn spikes in the other",
     "age": "21",
     "country": "Karkadann, Damascus",
     "gift_kind": "Ability",
     "gift": "Bio Projection",
     "bio": [
-      "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
-      "The blade in one gauntlet and the thorn spikes in the other are called Please and Thank You. He means both."
+      "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them."
     ],
     "quote": "Then maybe gods were doctors once. Or doctors were gods, to the people they mended."
   },
