@@ -153,7 +153,7 @@ MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. See who is in it, what kind of book it is, and what to read first."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Sky-ships, cold seas, wild beasts, and faiths far older than the empire’s."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
@@ -805,10 +805,9 @@ def land_picture(item, size):
     return f'<img src="assets/img/places/{item["image"]}.webp" alt="{safe(item["alt"])}" loading="lazy" class="{size}">'
 
 
-# What a visitor is told about a country, by its "source" in places.json: "book", "map" or "author".
+# What a visitor is told about a country, by its "source" in places.json: "map" adds a note, and "book" and "author" add nothing.
 NOTES = {
-    "map": '<p class="note">The books have not gone here yet. This much is written on the map.</p>',
-    "author": '<p class="note">The books have not gone here yet.</p>',
+    "map": '<p class="note">This much is written on the map.</p>',
 }
 
 
@@ -824,7 +823,7 @@ def land_list():
         towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"] if t["text"])
         # A city with no text yet is only a name on the map. Those share one line, and each keeps its id so links still work.
         unwritten = ", ".join(f'<b id="{t["id"]}">{safe(t["name"])}</b>' for t in p["places"] if not t["text"])
-        towns += f'<p class="unwritten">Drawn on the map, and not yet visited in the books: {unwritten}.</p>' if unwritten else ""
+        towns += f'<p class="unwritten">Also drawn on the map: {unwritten}.</p>' if unwritten else ""
         out.append(f'''
 <section class="land{"" if mapped else " unmapped"}" id="{p["id"]}">
   <div class="chart">{map_piece(p) if mapped else picture}</div>
@@ -902,7 +901,7 @@ def guide_entries():
     rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
-        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "The map has its name. The books have not reached it yet."), f'places.html#{t["id"]}') for t in land["places"]]
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "Find it on the map."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
     rows += [("Beasts", b["name"], f'{b["facts"][0][1]}. {b["text"][0]}', f'bestiary.html#{b["id"]}') for b in beasts["named"]]
