@@ -202,10 +202,22 @@ summary{cursor:pointer;color:var(--gold);font:22px/1.4 Fell,serif;padding:10px 0
 
 .shelf{overflow:clip;display:grid;grid-template-columns:minmax(0,330px) minmax(0,460px) minmax(0,330px);justify-content:center;align-items:center;gap:clamp(18px,4vw,70px);text-align:center;padding:clamp(60px,7vw,110px) var(--gutter);}
 /* the books, standing in the round. The page edges are a stack of thin shadows */
-.tome{position:relative;display:block;perspective:1500px;isolation:isolate}
-.tome img{border-radius:2px 4px 4px 2px;transform-origin:0 50%;transform:rotateY(-24deg);transition:transform .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 1px #d9b25e66,1px 1px 0 #cdbf9a,3px 2px 0 #8d8265,5px 3px 0 #d8cba6,7px 4px 0 #8d8265,9px 5px 0 #d8cba6,11px 6px 0 #6b6048,13px 7px 0 #241b0e,40px 40px 60px #000}
-.tome:hover img{transform:rotateY(-4deg)}
-.tome::after{content:"";position:absolute;inset:-14%;z-index:-1;background:radial-gradient(closest-side,#d9b25e40,#0000)}
+/* The books are real boxes. Every size is a share of the cover's width (cqw), so they keep their shape at any size.
+   --d is how thick the book is and --b how thick one board is, both measured from the printed cover. */
+.tome{position:relative;display:block;container-type:inline-size;isolation:isolate;aspect-ratio:.72}
+.hull{--d:20.5cqw;--b:1.7cqw;--w:81cqw;--h:122.2cqw;position:absolute;left:12.5cqw;top:8cqw;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:perspective(800cqw) rotateX(-17deg) rotateY(35deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hull.book-2{--d:22.2cqw}.hull *{position:absolute;display:block}
+.tome:hover .hull{transform:perspective(800cqw) rotateX(-12deg) rotateY(17deg)}
+.board{inset:0;transform:translateZ(calc(var(--d)/2));border-radius:0 .9cqw .9cqw 0;overflow:hidden}
+.board img{inset:0;width:100%;height:100%;margin:0}
+.board::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff3 0,#0000 1.2%,#0000 3.4%,#000a 5%,#0005 6.2%,#ffffff2e 7.6%,#0000 10%),linear-gradient(112deg,#fff0 55%,#ffffff17 72%,#fff0 86%)}   /* the groove where the board hinges, and light on the cloth */
+.spine{left:0;top:0;width:var(--d);height:100%;background:linear-gradient(90deg,#000b,#0003 16%,#ffffff2b 44%,#ffffff12 60%,#0003 84%,#0009),var(--spine) center/100% 100%;transform-origin:0 50%;transform:translateZ(calc(var(--d)/-2)) rotateY(-90deg)}
+.back{inset:0;background:#06121a;transform:translateZ(calc(var(--d)/-2 + var(--b)));box-shadow:5cqw 9cqw 12cqw 1cqw #000c}
+.leaves,.head,.lid{left:0;width:100%;height:var(--d);top:calc(var(--d)/-2);transform:rotateX(90deg)}
+.leaves{left:3%;width:94%;height:calc(var(--d) - 2*var(--b));top:calc(var(--d)/-2 + var(--b) + 1cqw);background:linear-gradient(90deg,#0009,#0000 9%),repeating-linear-gradient(0deg,#efe4c8 0 .32cqw,#c9b98f .32cqw .46cqw,#e4d6b2 .46cqw .8cqw)}
+.head{width:3.4cqw;background:#0a1a22;border-right:.7cqw solid #b88a3a}
+.lid{background:linear-gradient(0deg,#1d3a48 0 var(--b),#0000 var(--b) calc(100% - var(--b)),#122a36 0)}
+.tome::after{content:"";position:absolute;inset:-8%;z-index:-1;background:radial-gradient(closest-side,#d9b25e40,#0000)}
 
 /* map */
 .atlas{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100svh - 74px);min-height:min(560px,90svh)}
@@ -566,3 +578,4 @@ footer .fine{gap:2px 24px;margin-bottom:12px}footer .fine a,footer .fine button{
 .details div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:10px 0;border-bottom:1px solid #d9b25e40}.details dt{color:var(--gold)}.details dd{margin:0}
 .screening{padding-top:130px}.life li{margin-bottom:.5em}.charge h1 .tag{display:block;width:fit-content;margin-bottom:12px}.doors{display:flex;flex-wrap:wrap;gap:14px 20px;justify-content:center}.lost{min-height:78svh;display:grid;align-content:center}
 @media(max-width:900px){.volume.first{padding-top:90px}.cast-row{grid-template-columns:repeat(2,1fr)}.details div{grid-template-columns:7em 1fr}}
+.hook{font-size:1.3em;line-height:1.35;color:#f2dca4}
