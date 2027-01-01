@@ -255,6 +255,7 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .land-links a{flex:none;font:20px/1.2 Fell,serif;text-decoration:none;padding:13px 0}
 .land,.town{scroll-margin-top:50px}
 .land{display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:clamp(24px,5vw,76px);padding:clamp(40px,5vw,76px) max(var(--gutter),calc(50vw - 620px));border-top:1px solid #d9b25e40}
+.land.unmapped{grid-template-columns:1.15fr 1fr}.unmapped .chart{padding-top:0}
 .land:nth-of-type(even){background:var(--deep)}
 .land h2{margin-bottom:.1em}.land:target h2,.town:target h3{color:#fff2cc;text-shadow:0 0 22px #e39a2c}
 .piece{position:sticky;top:150px;display:block;text-align:center;text-decoration:none;font:20px/1.2 Fell,serif}
@@ -528,7 +529,7 @@ footer .fine{gap:2px 24px;margin-bottom:12px}footer .fine a,footer .fine button{
   .feature{overflow:clip}.feature::before,.feature::after{width:210px;height:575px;opacity:.3;-webkit-mask:linear-gradient(#000 24%,#0000 32%);mask:linear-gradient(#000 24%,#0000 32%)}.feature::before{left:-74px;top:2px}.feature::after{right:-52px;top:auto;bottom:6px;-webkit-mask:linear-gradient(#0000 76%,#000 82%);mask:linear-gradient(#0000 76%,#000 82%)}
   .theatre,.feature{padding-left:14px;padding-right:14px}.cookies{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.cookies p{font-size:15px;margin-bottom:10px}.reels{grid-template-columns:1fr}.reels section:last-child ul,.strip{grid-template-columns:repeat(2,1fr)}.on-gallery .theatre{padding-top:100px}.now i{white-space:normal}
   .shelf{grid-template-columns:1fr 1fr}.shelf div{grid-column:1/-1;order:3}
-  .land{grid-template-columns:1fr;gap:18px}.piece{position:static}.piece svg{max-height:40svh}.small{width:38%}
+  .land,.land.unmapped{grid-template-columns:1fr;gap:18px}.piece{position:static}.piece svg{max-height:40svh}.small{width:38%}
   .atlas{display:block;height:auto}.map{height:58svh}.gazetteer{overflow:visible}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}
   .person{min-height:0;grid-template-columns:1fr;padding:0 14px}
   .person::before{background:radial-gradient(70% 40svh at 50% 34svh,color-mix(in srgb,var(--light) 62%,#0000),#0000),linear-gradient(#050b0900 40svh,#050b09 78svh)}
