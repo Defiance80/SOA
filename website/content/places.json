@@ -173,7 +173,7 @@
   {
     "id": "faint",
     "name": "Faint",
-    "power": "The war-kingdom of Volkhorra",
+    "power": "The empire of Volkhorra",
     "text": [
       "The cold land north across the sea. Its tribes live by alchemy and combat, and carry weapons and armor infused with both. Its capital is Volkhorra."
     ],
@@ -184,7 +184,7 @@
       {
         "id": "volkhorra",
         "name": "Volkhorra",
-        "text": "The war-kingdom of Faint, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
+        "text": "The seat of an empire, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
         "image": "",
         "alt": "",
         "tag": "Capital"
@@ -194,7 +194,7 @@
   {
     "id": "damascus",
     "name": "Damascus",
-    "power": "The iron power across the sea",
+    "power": "The iron empire across the sea",
     "text": [
       "An empire and a technological power across the western sea, run with cold efficiency and a soldier’s discipline. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks. Its capital is Karkadann."
     ],
@@ -205,7 +205,7 @@
       {
         "id": "karkadann",
         "name": "Karkadann",
-        "text": "The iron capital. It sits atop the world’s oldest and most exhausted forge, and the mines beneath its Iron Court have been worked for eleven hundred years.",
+        "text": "The iron capital, and the one city strong enough to rival Utilta. It is run like an army and armed by the best engineers in the empire. It sits atop the world’s oldest forge, and the mines beneath its Iron Court have been worked for eleven hundred years.",
         "image": "",
         "alt": "",
         "tag": "Capital"

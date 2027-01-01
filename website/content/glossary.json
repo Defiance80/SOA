@@ -41,11 +41,11 @@
       },
       {
         "term": "Damascus",
-        "text": "A distant power across the sea whose capital, Karkadann, sits atop the world’s oldest and most exhausted forge."
+        "text": "An empire across the western sea, built on soldiers and engines. Its capital, Karkadann, sits atop the world’s oldest forge and rivals Utilta."
       },
       {
         "term": "Faint",
-        "text": "The cold land north across the sea, home of the war-kingdom of Volkhorra."
+        "text": "The cold land north across the sea, home of the empire of Volkhorra."
       },
       {
         "term": "Fame",
@@ -101,7 +101,7 @@
       },
       {
         "term": "Volkhorra",
-        "text": "The war-kingdom of Faint. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen."
+        "text": "The empire that rules Faint. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen."
       }
     ]
   },
