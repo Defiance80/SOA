@@ -131,6 +131,8 @@ Put the full addresses of your own author pages (Goodreads, Amazon, social accou
 - **Share picture** (what appears when someone pastes a link into a chat): `site/assets/img/share-PAGE.jpg`, with its description in the `SHARE` list in `build.py`.
 - **Picture descriptions**, called alt text: `"alt"` in `characters.json`, `media.json` and `places.json`. People who can't see the picture hear these words, and search engines read them, so describe what is really there. Small repeated portraits beside a name are left empty on purpose, or a screen reader would say the name twice.
 
+- **How tall a figure stands** on the houses page: `"stands"` in `characters.json`, in inches. The build compares everyone in a house, so a taller number makes the others look shorter beside them. `"fills"` is only for a picture with something above the head, such as Askan's blade: it says how much of the picture's height the person takes up. Only Aesir and Borum have a height in the books; the other numbers follow "Who is bigger than whom" in the character guide.
+
 ## Change the colors
 They are the first lines of `site/assets/site.css`, each with a name.
 
