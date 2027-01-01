@@ -77,7 +77,8 @@ The clip behind the title is `site/assets/film/opening.mp4`. It has no sound and
 How it works: the page keeps the cart in the visitor's browser. At "Go to payment", `api/checkout.js` (at the top of the repository) looks up the prices and asks Stripe for a payment page. Stripe takes the card, the shipping address and the money. Orders and refunds are in the Stripe Dashboard.
 
 Everything you would change is in `content/shop.json`:
-- `items`: everything for sale. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
+- `book_patch`: where each hardcover is sold. The Book Patch takes the money and mails the book. `null` means no button. In their link codes, use only the address after `href=`, with `https`.
+- `items`: everything our own cart sells. Each one stays off the site until its `price_cents`, `ready_by` and `mailed` are all filled in. `build.py` lists the ones still waiting.
   - `price_cents`: whole cents, so $20.00 is `2000`.
   - `ready_by`: the date you promise, as year-month-day. It must be a date you have good reason to believe.
   - `mailed`: `true` for a parcel. `false` for a download: no shipping charge, no shipping address, and you email the link.
@@ -130,6 +131,8 @@ Put the full addresses of your own author pages (Goodreads, Amazon, social accou
 - **Title and description** of each page: the `MENU` list near the top of `build.py`. Google shows about 60 characters of a title and 155 of a description, so the important words go first.
 - **Share picture** (what appears when someone pastes a link into a chat): `site/assets/img/share-PAGE.jpg`, with its description in the `SHARE` list in `build.py`.
 - **Picture descriptions**, called alt text: `"alt"` in `characters.json`, `media.json` and `places.json`. People who can't see the picture hear these words, and search engines read them, so describe what is really there. Small repeated portraits beside a name are left empty on purpose, or a screen reader would say the name twice.
+
+- **How tall a figure stands** on the houses page: `"stands"` in `characters.json`, in inches. The build compares everyone in a house, so a taller number makes the others look shorter beside them. `"fills"` is only for a picture with something above the head, such as Askan's blade: it says how much of the picture's height the person takes up. Only Aesir and Borum have a height in the books; the other numbers follow "Who is bigger than whom" in the character guide.
 
 ## Change the colors
 They are the first lines of `site/assets/site.css`, each with a name.
