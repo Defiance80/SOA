@@ -228,5 +228,19 @@
       "q": "Will this page spoil the books?",
       "a": "No. It tells you what people believe, which is what you would hear in any street on Eloquence. Whether any of them is right is a matter for [the books](books.html)."
     }
+  ],
+  "contact": [
+    {
+      "q": "I ordered a hardcover. Who do I ask about it?",
+      "a": "The Book Patch. It prints, sells and mails the hardcovers, so your order, shipping and returns are with them. The confirmation they sent you is the best place to start."
+    },
+    {
+      "q": "May I quote the books or use the art?",
+      "a": "Reviewers, teachers and bloggers may quote short passages, with the title and the author’s name. For anything more, read the [copyright page](copyright.html), then write to us and say what you have in mind."
+    },
+    {
+      "q": "Where can I read more about Cory Austin?",
+      "a": "On [the author page](author.html). It has how the story began when he was eleven, and the son who got him to finish it."
+    }
   ]
 }

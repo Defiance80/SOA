@@ -130,7 +130,7 @@ NEXT = {
 # Every other page in the menu goes under "The world" by itself, along with the ones named in FOOT_WORLD.
 FOOT_WORLD = ("faiths",)
 FOOT_BOOKS = ("genesis", "parasites", "listen", "gallery")
-FOOT_MORE = ("author", "blog")
+FOOT_MORE = ("author", "blog", "contact")
 # These pages stay out of the menu at the top. Some are linked at the foot of every page,
 # and the rest from the page they sit under: each film from the gallery, for example.
 # The menu marks the page they sit under instead, so /books/listen marks Books.
@@ -149,6 +149,8 @@ MORE = [
      "Polk, Volshe, the Veil and the Sleeping Gods: what the people of a Black fantasy world believe, how they bless each other, and what they won’t tell you."),
     ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
      "Meet Cory Austin, music artist, magazine publisher and author of the Shadows of Ascension books, who began his Black fantasy world at eleven years old."),
+    ("contact", "Contact", "Contact Cory Austin | Shadows of Ascension",
+     "Write to Cory Austin, author of the Shadows of Ascension dark fantasy books, about the books, interviews, events, bookstores, film and rights."),
 ]
 LEGAL = [
     ("terms", "Terms and conditions", "Terms and conditions | Shadows of Ascension",
@@ -202,6 +204,7 @@ places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
 factions = load("factions")
+contact_form = load("contact")     # what a message can be about. api/contact.js reads the same file
 settings = load("site")       # contact address, newsletter and designer
 questions = load("questions")
 media = load("media")
@@ -497,8 +500,8 @@ def newsletter_footer():
 def contact():
     mail = settings["contact_email"]
     if not mail:
-        return "<h2>Contact</h2><p>A contact address will be listed here before signups or orders open.</p>"
-    return f'<h2>Contact</h2><p>Write to <a href="mailto:{safe(mail)}">{safe(mail)}</a>.</p>'
+        return '<h2>Contact</h2><p>Write to us from the <a href="contact.html">contact page</a>.</p>'
+    return f'<h2>Contact</h2><p>Write to <a href="mailto:{safe(mail)}">{safe(mail)}</a>, or use the <a href="contact.html">contact page</a>.</p>'
 
 
 def home_state():
@@ -1092,6 +1095,7 @@ BLOCKS = {
     "question_list": question_list(),
     "feature": feature(),
     "contact": contact(),
+    "contact_topics": "".join(f"<option>{safe(topic)}</option>" for topic in contact_form["topics"]),
     "home_state": home_state(),
     "designer": designer(),
     "theatre": theatre(),
@@ -1199,7 +1203,7 @@ if settings["profiles"]:      # Cory's own pages elsewhere, such as Goodreads. T
     CORY["sameAs"] = settings["profiles"]
 SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "alternateName": "Shadows of Ascension by Cory Austin", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
 KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
-                "vehicles": "CollectionPage", "bestiary": "CollectionPage", "faiths": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
+                "vehicles": "CollectionPage", "bestiary": "CollectionPage", "faiths": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage", "contact": "ContactPage"}
 
 
 # The two books as search engines should know them: place in the series, title, cover, page, and ISBN once there is one.

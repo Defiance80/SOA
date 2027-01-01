@@ -1,0 +1,15 @@
+/* The contact page. Colors come from site.css. */
+.on-contact .banner{min-height:min(56svh,520px)}
+.write{max-width:860px;margin:auto;padding:10px var(--gutter) 30px}
+.write .notice{text-align:center;font-size:21px;margin:30px auto}
+.write form,.write .sent{padding:14px clamp(4px,3vw,34px) 10px}
+.write form p{max-width:none}
+.write .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.write label{display:block;margin-bottom:6px;font-size:20px;color:var(--gold)}
+.write :is(input,select,textarea){display:block;width:100%;min-height:52px;padding:10px 12px;border:1px solid var(--gold);border-radius:0;background:var(--void);color:var(--pale);font:19px/1.45 Alegreya,serif}
+.write textarea{resize:vertical}
+.write .trap{position:absolute;left:-9999px}     /* only spam programs find this box */
+.write .wrong{color:#ffc3a3;margin:.6em 0 0}.write .wrong:empty{display:none}
+.write .fine{font-size:17px;color:#bccabb;margin:.8em 0 .4em}
+.write .sent{text-align:center}.write .sent p{margin-inline:auto}
+@media(max-width:640px){.write .pair{grid-template-columns:1fr}.write .plaque{width:100%}}
