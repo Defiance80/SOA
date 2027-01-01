@@ -615,6 +615,8 @@ def family_tree(house):
         title = person["name"] if person else p["name"]
         if person:
             face = f'<img src="assets/img/people/{person["id"]}-small.webp" alt="{safe(title)}" width="92" height="92" loading="lazy">'
+        elif not p.get("sealed") and (SITE / f'assets/img/family/{house["id"]}-{name}.webp').exists():
+            face = f'<img class="old" src="assets/img/family/{house["id"]}-{name}.webp" alt="Old photograph: {safe(title)}" width="92" height="92" loading="lazy">'
         else:
             face = f'<i class="{"wax" if p.get("sealed") else "blank"}" aria-hidden="true"></i>'
         inside = f'{face}<b>{safe(title)}</b><small>{safe(p["note"])}</small>'
