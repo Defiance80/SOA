@@ -50,11 +50,11 @@
     "stands": 77,
     "name": "Remo Voland",
     "line": "A name with no file",
-    "alt": "Remo Voland, a tall, lean and muscular Black man with straight black hair to his shoulders, violet eyes, a short dark beard and a thin scar through one eyebrow, in dark battle mage armor traced with violet light and a torn dark purple cape, holding a sword of glowing violet force",
+    "alt": "Remo Voland, a tall, lean and muscular Black man with straight black hair to his shoulders, violet eyes, a short dark beard, a thin scar through one eyebrow and a healed burn across his left cheek, in dark battle mage armor traced with violet light and a torn dark purple cape, holding a sword of glowing violet force in one hand and a dark metal mask in the other",
     "light": "#c3cfdd",
     "backdrop": "scenes/roads",
     "house": "",
-    "carries": "Unwritten, a sword of telekinetic force",
+    "carries": "Unwritten, a sword of telekinetic force, and a battle mask of dark metal",
     "age": "24",
     "country": "Karkadann, Damascus",
     "allegiance": "Not yet revealed",
@@ -62,7 +62,7 @@
     "gift": "Psychoport and, deeper than that, Astral Projection",
     "bio": [
       "The Chancery keeps a file on everybody. It has nothing on him. He speaks quietly, he is never in a hurry, and he looks at a street the way a farmer looks at a field.",
-      "The scar is old. Ask him about it and he will change the subject so politely that you may not notice."
+      "Fire has marked one side of his face, and he is still the handsomest man in most rooms. Ask him about it and he will change the subject so politely that you may not notice. When he reaches for the mask, the talking is over."
     ],
     "quote": "Your priests kept one and burned the rest."
   },
