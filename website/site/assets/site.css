@@ -65,6 +65,7 @@ dl{margin:0}dd{margin:0}dt{color:var(--gold)}
 .top nav details{position:relative}.top nav details>div a{display:block;font:20px/1.25 Fell,serif;color:#e9ddbf;text-decoration:none;padding:9px 0}.top nav details>div a:hover,.top nav details>div a[aria-current]{color:#ffdf8c}
 @media(min-width:901px){.top nav details>div{position:absolute;top:calc(100% + 13px);left:-22px;min-width:208px;padding:12px 0;background:#071410;border:1px solid #d9b25e80;border-top:2px solid var(--gold);box-shadow:0 22px 44px #000c;white-space:nowrap}
   .top nav details>div::before{content:"";position:absolute;inset:-16px 0 auto;height:16px}.top nav details>div a{padding:9px 22px}.top nav details>div a:hover{background:#124636}.top nav details:nth-last-child(-n+2)>div{left:auto;right:-22px}}
+.top nav .under{display:flex;gap:18px;margin:-3px 22px 6px;padding-left:12px;border-left:1px solid #d9b25e80}.top nav details .under a{font-size:18px;padding:5px 0;color:#cfc3a3}.top nav details .under a:hover,.top nav details .under a[aria-current]{color:#ffdf8c;background:none}
 .burger{display:none}
 /* the four bars that turn the theme music on and off */
 .sound{flex:none;order:3;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;width:46px;height:46px;padding:0;background:#050b09b3;border:1px solid #d9b25e80;cursor:pointer}.sound[hidden]{display:none}
@@ -528,7 +529,7 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
   .js .burger{display:block;background:#050b09b3;border:1px solid var(--gold);color:var(--gold);height:46px;padding:0 16px;font:800 20px/1 Street,sans-serif;letter-spacing:.06em;text-transform:uppercase}
   .js .top nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--void);padding:4px var(--gutter) 18px;border-bottom:1px solid var(--gold);max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain}
   .top nav summary,.top nav>a{font-size:24px;padding:16px 0;background:none;border-bottom:1px solid #d9b25e2e}.top nav summary{justify-content:space-between}.top nav summary::after{width:9px;height:9px;margin-right:6px}.top nav [open]>summary{border-color:#0000}
-  .top nav details>div{display:grid;gap:0 20px;padding:0 0 14px;border-bottom:1px solid #d9b25e2e}.top nav details:first-child>div{grid-template-columns:1fr 1fr}.top nav details>div a{font-size:21px;padding:11px 0}
+  .top nav details>div{display:grid;gap:0 20px;padding:0 0 14px;border-bottom:1px solid #d9b25e2e}.top nav details:first-child>div{grid-template-columns:1fr 1fr}.top nav details>div a{font-size:21px;padding:11px 0}.top nav .under{gap:22px;margin:0 0 8px 3px}.top nav details .under a{font-size:19px;padding:9px 0}
   .js .top nav:not(.open){display:none}
   .js .top:has(nav.open){background:var(--void)}
   html:not(.js) .top{height:auto;flex-wrap:wrap}
