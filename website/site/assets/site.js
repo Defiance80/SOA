@@ -210,7 +210,7 @@ if ($('.map')) {
       dusk.setAttribute('d', `M0 0H${W}V${H}H0Z` + $('path', a).getAttribute('d'));
       $('h2', card).textContent = a.dataset.name; $('.line', card).textContent = a.dataset.power;
       $('.cities', card).textContent = a.dataset.cities; $('.go', card).href = a.getAttribute('href');
-      $$('.gazetteer a').forEach(l => l.classList.toggle('on', l.dataset.for === a.dataset.land));
+      $$('.index details').forEach(l => l.classList.toggle('on', l.dataset.for === a.dataset.land));
     }
     card.hidden = false; card.classList.toggle('dock', !!dock);
     if (dock) card.style.transform = '';
@@ -246,15 +246,23 @@ if ($('.map')) {
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { fly(a); light(a, true); } });
     a.addEventListener('blur', () => { if (lit === a && !finger) light(null); });
   });
-  $$('.gazetteer a').forEach(l => {                 // the list lights the map too
-    const a = lands.find(n => n.dataset.land === l.dataset.for); if (!a) return;
+  $$('.index details').forEach(d => {               // the list lights the map too
+    const l = $('summary', d), a = lands.find(n => n.dataset.land === d.dataset.for); if (!a) return;
     const on = () => { if (innerWidth > 900) { fly(a); light(a, true); } };
     let wait;                                       // a short pause, so crossing the list doesn't send the map flying
     l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(on, 140); });
     l.addEventListener('pointerleave', () => clearTimeout(wait));
     l.addEventListener('focus', () => { if (l.matches(':focus-visible')) on(); });
+    l.addEventListener('click', () => { clearTimeout(wait); if (!d.open) on(); });
+    $('.show', d)?.addEventListener('click', e => {  // on a phone the map is further up, so go there first
+      e.preventDefault(); fly(a); light(a, true); map.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    });
   });
-  const linked = () => { const a = lands.find(n => n.dataset.land === location.hash.slice(1)); if (a) { fly(a); light(a, true); } return a; };
+  const linked = () => {
+    const a = lands.find(n => n.dataset.land === location.hash.slice(1));
+    if (a) { fly(a); light(a, true); const d = $(`.index [data-for="${a.dataset.land}"]`); if (d) d.open = true; }
+    return a;
+  };
   const start = () => { home(); linked(); };
   start(); addEventListener('hashchange', linked);
   addEventListener('pageshow', e => { if (e.persisted && !linked()) light(null); });   // coming back with the Back button

@@ -774,13 +774,28 @@ def map_lands():
 
 
 def land_index():
-    """The list beside the map: the same links, in words."""
+    """The list beside the map. Each country is a <details> element: its name is the <summary>, and a click opens the rest.
+
+    The browser does the opening and closing by itself, so the list works even without JavaScript.
+    """
     rows = []
     for p in places:
         power = f'<i>{safe(p["power"])}</i>' if p["power"] else ""
-        towns = f"<span>{safe(cities(p))}</span>" if p["places"] else ""
-        rows.append(f'<li><a href="places.html#{p["id"]}" data-for="{p["id"]}"><b>{safe(p["name"])}</b>{power}{towns}</a></li>')
-    return f'<ul>{"".join(rows)}</ul>'
+        towns = "".join(f'<li><a href="places.html#{t["id"]}">{safe(t["name"])}</a>{badge(t)}</li>' for t in p["places"])
+        towns = f"<ul>{towns}</ul>" if towns else ""
+        show = f'<a class="show" href="#{p["id"]}">Show it on the map</a>' if p["id"] in outlines else ""
+        rows.append(f'''
+<details data-for="{p["id"]}"><summary><span><b>{safe(p["name"])}</b>{power}</span></summary>
+<div>{paragraphs(p["text"][:1])}{towns}<p class="ways"><a href="places.html#{p["id"]}">Read its lore</a>{show}</p></div></details>''')
+    return "".join(rows)
+
+
+def host():
+    """Aelayla, who presents the list. Her picture appears by itself once the file is in the figures folder."""
+    name = "assets/img/figures/aelayla-welcome.webp"
+    if not (SITE / name).exists():
+        return ""
+    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="1200" height="1500">'
 
 
 def map_piece(land):
@@ -1133,6 +1148,7 @@ BLOCKS = {
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
+    "host": host(),
     "land_links": land_links(),
     "land_list": land_list(),
     "faith_links": faith_links(),

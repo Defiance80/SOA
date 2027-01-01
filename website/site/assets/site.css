@@ -245,12 +245,20 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
 .zoom button{min-width:46px;height:46px;padding:0 14px;background:var(--deep);color:var(--gold);border:1px solid var(--gold);font-size:20px;cursor:pointer}
 .zoom button:hover{background:var(--green)}
-.gazetteer{overflow-y:auto;padding:30px 28px 50px;background:var(--green)}
+.gazetteer{overflow-y:auto;background:var(--green)}.brief{padding:30px 28px 0}.index{padding:0 28px 50px;background:var(--green)}
 .gazetteer h1{font-size:36px}
-.gazetteer ul{list-style:none;margin:0;padding:0}
-.gazetteer li a{display:block;border-top:1px solid var(--vein);padding:12px 0;text-decoration:none;color:var(--pale);line-height:1.35}
-.gazetteer b{display:block;font:26px/1.15 Fell,serif;color:var(--gold)}.gazetteer i{display:block}.gazetteer span{display:block;font-size:17px;color:#bccabb}
-.gazetteer a:hover b,.gazetteer .on b{color:#fff2cc}
+.host{display:flex;align-items:flex-end;justify-content:space-between}.host p{font:italic 27px/1.15 Fell,serif;color:#ffe2a0;margin:22px 0 18px;text-wrap:balance}
+.host img{flex:none;width:62%;height:auto;margin:0 -14px 0 -30px;mask:linear-gradient(#000 82%,#0000)}.host:has(img) p{align-self:center}
+.index details{border-top:1px solid var(--vein)}.index details:last-child{border-bottom:1px solid var(--vein)}
+.index summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 2px;line-height:1.35}
+.index summary::-webkit-details-marker{display:none}
+.index summary::after{content:"";flex:none;width:10px;height:10px;margin:0 5px 5px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .25s,translate .25s}
+.index [open]>summary::after{rotate:225deg;translate:0 5px}
+.index b{display:block;font:26px/1.15 Fell,serif;color:var(--gold)}.index i{display:block;color:var(--pale)}
+.index summary:hover b,.index .on b,.index [open] b{color:#fff2cc}
+.index details>div{padding:0 2px 18px}.index details>div>p{margin:0 0 10px;font-size:18px;line-height:1.5}
+.index ul{list-style:none;margin:0 0 12px;padding:0 0 0 14px;border-left:2px solid #d9b25e66}.index li a{display:inline-block;padding:5px 0;color:var(--pale)}.index small{margin-left:6px;color:var(--gold)}
+.index .ways{display:flex;flex-wrap:wrap;gap:4px 22px}.ways a{padding:6px 0}.show{display:none}
 .by-touch{display:none}
 @media(hover:none){.by-mouse{display:none}.by-touch{display:block}}
 .note{font-style:italic;color:var(--gold)}
@@ -570,7 +578,7 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
   .theatre,.feature{padding-left:14px;padding-right:14px}.cookies{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.cookies p{font-size:15px;margin-bottom:10px}.reels{grid-template-columns:1fr}.reels section:last-child ul,.strip{grid-template-columns:repeat(2,1fr)}.on-gallery .theatre{padding-top:100px}.now i{white-space:normal}
   .shelf{grid-template-columns:1fr 1fr}.shelf div{grid-column:1/-1;order:3}
   .land,.land.unmapped{grid-template-columns:1fr;gap:18px}.piece{position:static}.piece svg{max-height:40svh}.small{width:38%}
-  .atlas{display:block;height:auto}.map{height:58svh}.gazetteer{overflow:visible}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}
+  .atlas{display:flex;flex-direction:column;height:auto}.gazetteer{display:contents}.brief{order:-1;background:var(--green);padding:62px 24px 14px}.brief p{margin-bottom:0}.index{padding:0 24px 40px}.js .show{display:inline-block}.map{height:58svh;flex:none}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}
   .person{min-height:0;grid-template-columns:1fr;padding:0 14px}
   .person::before{background:radial-gradient(70% 40svh at 50% 34svh,color-mix(in srgb,var(--light) 62%,#0000),#0000),linear-gradient(#050b0900 40svh,#050b09 78svh)}
   .stage .turn{display:block;top:36svh;width:48px;height:48px;right:8px}.stage .turn.back{right:auto;left:8px}
