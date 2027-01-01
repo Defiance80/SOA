@@ -315,6 +315,19 @@ def seal_of(house):
             f'alt="{safe(house["name"])}, {safe(house["beast"].lower())}" width="520" height="520"></a>')
 
 
+def character_facts(c):
+    """The facts under a character's story: one label and one answer each.
+
+    Every answer comes from characters.json. "gift_kind" is the label for what the person
+    can do: humans have a Skill, and everyone else has an Ability. A fact that is missing
+    from the file (Remo and Kama have no "title") is simply left off the page.
+    """
+    rows = [("Age", "age"), ("Country of origin", "country"), ("Title", "title"),
+            ("Allegiance", "allegiance"), (safe(c.get("gift_kind", "Skill")), "gift"), ("Carries", "carries")]
+    # A long answer, such as Ramstock's two abilities, gets the full width of the box instead of half.
+    return "".join(f'<div{" class=whole-row" if len(c[key]) > 60 else ""}><dt>{label}</dt><dd>{safe(c[key])}</dd></div>' for label, key in rows if c.get(key))
+
+
 def character_stage():
     out = []
     for n, c in enumerate(characters):
@@ -342,7 +355,7 @@ def character_stage():
     <p class="line">{safe(c["line"])}</p>
     {paragraphs(c["bio"])}
     <blockquote>{quote}{by}</blockquote>
-    <dl>{house_row}<div><dt>Home</dt><dd>{safe(c["home"])}</dd></div><div><dt>Carries</dt><dd>{safe(c["carries"])}</dd></div></dl>
+    <dl>{house_row}{character_facts(c)}</dl>
   </div>
 </article>''')
     return "".join(out)
