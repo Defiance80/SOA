@@ -60,7 +60,7 @@ if ($('.stage')) {
   const show = (id, focus) => {
     const i = people.findIndex(p => p.id === id);
     if (i < 0) return false;
-    people.forEach((p, n) => p.classList.toggle('on', n === i));
+    people.forEach((p, n) => { p.classList.toggle('on', n === i); $('.portrait', p).style.animation = ''; });
     links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const li = links[i].parentElement, ul = li.parentElement;
     ul.scrollLeft = li.offsetLeft - ul.clientWidth / 2 + li.clientWidth / 2;
@@ -82,6 +82,7 @@ if ($('.stage')) {
     e.preventDefault();
     const id = a.getAttribute('href').slice(1);
     show(id);
+    ready();
     history.replaceState(null, '', '#' + id);
     if (innerWidth <= 900) stage.scrollIntoView();
   }));
@@ -115,14 +116,16 @@ if ($('.stage')) {
     const x = e.clientX - down.x;
     if (!slid && (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - down.y))) return;
     slid = true;
+    down.el.style.animation = 'none';                        // stop the entrance, or it would hold the picture still
     down.el.style.translate = x + 'px 0';                    // the picture follows the thumb
     down.el.style.opacity = Math.max(.25, 1 - Math.abs(x) / innerWidth);
   });
   stage.addEventListener('pointerup', e => {
     if (!down) return;
-    const x = e.clientX - down.x, quick = Math.abs(x) / (e.timeStamp - down.t) > .4;
+    const x = e.clientX - down.x, quick = Math.abs(x) > 30 && Math.abs(x) / (e.timeStamp - down.t) > .4;
     drop();
-    if (slid && (Math.abs(x) > 70 || quick)) step(x < 0 ? 1 : -1);
+    slid = slid && (Math.abs(x) > 70 || quick);              // a thumb that only wobbled still counts as a tap
+    if (slid) step(x < 0 ? 1 : -1);
   });
   stage.addEventListener('pointercancel', drop);
   // A slide that starts on a button must not press it as well.
@@ -131,7 +134,7 @@ if ($('.stage')) {
   addEventListener('keydown', e => {
     if (e.target.matches('input') || !$('.stage').offsetParent || !/^Arrow(Left|Right)$/.test(e.key)) return;
     const next = (at() + (e.key === 'ArrowRight' ? 1 : people.length - 1)) % people.length;
-    links[next].click(); links[next].focus({ preventScroll: true }); ready();
+    links[next].click(); links[next].focus({ preventScroll: true });
   });
 }
 
