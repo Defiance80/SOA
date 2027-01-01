@@ -2,7 +2,7 @@
    Run from the top of the repository:  node --test api-tests/contact.test.js */
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http');
 
-let asked, code, base, resend, site;
+let asked, code, base, resend, site, visitor = 0;
 test.before(async () => {
   resend = http.createServer((q, r) => { let b = ''; q.on('data', d => b += d).on('end', () => { asked.push({ url: q.url, headers: q.headers, mail: JSON.parse(b) }); r.statusCode = code; r.end('{"name":"validation_error","message":"secret detail"}'); }); });
   await new Promise(ok => resend.listen(0, ok));
@@ -13,10 +13,10 @@ test.before(async () => {
   base = `http://localhost:${site.address().port}`;
 });
 test.after(() => { resend.close(); site.close(); });
-test.beforeEach(() => { asked = []; code = 200; process.env.RESEND_API_KEY = 're_test'; process.env.CONTACT_TO = 'inbox@example.com'; });
+test.beforeEach(() => { asked = []; code = 200; visitor++; process.env.RESEND_API_KEY = 're_test'; process.env.CONTACT_TO = 'inbox@example.com'; });
 
 const good = { name: 'Ada', email: 'ada@example.com', topic: 'The books', message: 'Hello.\nSecond line.' };
-const post = (body, origin = base) => fetch(base + '/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(origin && { Origin: origin }) }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+const post = (body, origin = base) => fetch(base + '/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `10.0.0.${visitor}`, ...(origin && { Origin: origin }) }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 
 test('closed until the key and the address are both set', async () => {
   const open = async () => (await (await fetch(base + '/api/contact')).json()).open;
@@ -57,5 +57,11 @@ test('spam programs and other websites send nothing', async () => {
 });
 test('a failure is admitted, and its details stay private', async () => {
   code = 403; const answer = await post(good);
-  assert.equal(answer.status, 502); assert.doesNotMatch(await answer.text(), /secret|re_test|inbox@/);
+  assert.equal(answer.status, 502);
+  assert.deepEqual(await answer.json(), { error: 'Your message did not go out. It is still here, so please try again in a minute.' });
+});
+test('a flood is slowed, and other visitors still get through', async () => {
+  for (let n = 0; n < 5; n++) assert.equal((await post({ ...good, message: `Hi ${n}` })).status, 200);
+  assert.equal((await post(good)).status, 429); assert.equal(asked.length, 5);
+  visitor++; assert.equal((await post(good)).status, 200);
 });

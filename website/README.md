@@ -129,7 +129,7 @@ Vercel reads new settings on the next deployment, so redeploy after adding them.
 
 - **The sender.** At first the email comes from Resend's test address, which only delivers to the address you opened the Resend account with. So `CONTACT_TO` must be that same address. To use any other, verify shadowsascended.com at Resend, then add `CONTACT_FROM`, such as `Shadows of Ascension <website@shadowsascended.com>`.
 - **The choices under "What is it about?"** are in `content/contact.json`. Run `build.py` after a change.
-- **Spam.** A hidden box catches simple spam programs, and only our own page can send. If junk still gets through, add a rate limit for `/api/contact` in Vercel under Firewall.
+- **Spam.** A hidden box catches simple spam programs, and only our own page can send. One visitor can send 5 messages in 10 minutes, but that count is kept loosely. Before you open the form, add a rate limit for `/api/contact` in Vercel under Firewall, so a bot can't flood your inbox.
 
 Test it with `node --test api-tests/contact.test.js` from the top of the repository.
 

@@ -36,6 +36,18 @@ function read(body) {
   return { name, email, topic, message };
 }
 
+/* A brake on floods: 5 messages in 10 minutes from one visitor, 40 in an hour from everybody.
+   Vercel may run several copies of this file, and each keeps its own count, so this only slows a flood down.
+   The real limit is a rule in Vercel's Firewall: see website/README.md. */
+const sentLately = [];
+function tooMany(visitor) {
+  const now = Date.now();
+  while (sentLately.length && now - sentLately[0].at > 3600e3) sentLately.shift();
+  if (sentLately.length >= 40 || sentLately.filter(s => s.visitor === visitor && now - s.at < 600e3).length >= 5) return true;
+  sentLately.push({ visitor, at: now });
+  return false;
+}
+
 async function send({ name, email, topic, message }) {
   const letter = JSON.stringify({
     from: process.env.CONTACT_FROM || 'Shadows of Ascension website <onboarding@resend.dev>',
@@ -76,6 +88,8 @@ module.exports = async (req, res) => {
     if (body?.website) return say(200, { sent: true });
     const letter = read(body);
     if (typeof letter === 'string') return say(400, { error: letter });
+    const visitor = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();      // Vercel writes this itself, so it can't be faked
+    if (tooMany(visitor)) return say(429, { error: 'Too many messages at once. Nothing was sent. Please try again later.' });
     await send(letter);
     return say(200, { sent: true });
   } catch (error) {
