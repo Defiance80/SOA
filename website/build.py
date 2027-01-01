@@ -550,10 +550,13 @@ def house_list():
     return "".join(out)
 
 
-def other_house_list():
-    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row."""
+def other_house_list(beyond=False):
+    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row.
+    Houses marked "beyond" in the JSON come from outside Quandrum and get a row of their own."""
     out = []
     for h in other_houses:
+        if h.get("beyond", False) != beyond:
+            continue
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section id="{h["id"]}" style="--light:{h["light"]}">
@@ -891,6 +894,7 @@ BLOCKS = {
     "character_roster": character_roster(),
     "house_list": house_list(),
     "other_house_list": other_house_list(),
+    "far_house_list": other_house_list(beyond=True),
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
@@ -1043,16 +1047,6 @@ def facts(name, title, description):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
 
 
-def hardback(m):
-    """Turn a flat cover into a hardback: the empty <i> tags are its other sides, and site.css folds them into a box.
-
-    The cover stays one ordinary picture. The spine comes from the printed cover (spine-1.webp, spine-2.webp).
-    """
-    sides = "".join(f'<i class="{side}"></i>' for side in ("back", "leaves", "head", "lid"))
-    return (f'{m[1]}<span class="hull book-{m[3]}" style="--spine:url(assets/img/spine-{m[3]}.webp)">{sides}'
-            f'<i class="spine"></i><span class="board">{m[2]}</span></span>')
-
-
 def finish(page):
     """The last step for every page: short links become full addresses.
 
@@ -1061,7 +1055,6 @@ def finish(page):
     The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
     keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
-    page = re.sub(r'(<(?:a|div) class="tome"[^>]*>)(<img src="assets/img/book-(\d)\.webp"[^>]*>)', hardback, page)
     page = re.sub(r'(href=")([a-z0-9-]+)\.html(?=["#?])', lambda m: m[1] + path_of(m[2]), page)
 
     def stamp(m):
