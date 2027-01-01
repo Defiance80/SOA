@@ -281,6 +281,11 @@ def check_content():
         for name in group["items"]:
             if name not in terms:
                 raise SystemExit(f'factions.json lists "{name}", but glossary.json has no entry with exactly that name.')
+    for c in characters:
+        for key in ("stands", "fills"):
+            number = c.get(key, 1 if key == "fills" else None)
+            if isinstance(number, bool) or not isinstance(number, (int, float)) or not 0 < number < 1000:
+                raise SystemExit(f'characters.json: "{key}" for {c["name"]} must be a number above 0, without quotes')
 
 
 def for_sale():
