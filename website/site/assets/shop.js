@@ -70,7 +70,7 @@
       one('[data-sum=total]').textContent = money(sum + post);
       basket.hidden = state === 'closed' || !sum; notice.hidden = !basket.hidden;
       one('.till .answers').hidden = state === 'closed';
-      notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="/books">See the books</a>';
+      notice.innerHTML = state === 'closed' ? 'Pre-orders aren’t open right now.' : 'Your cart is empty. <a href="/books">Get the Books</a>';
     };
     rows.forEach(row => row.addEventListener('click', e => {
       const b = e.target.closest('button'), id = row.dataset.item; if (!b) return;
