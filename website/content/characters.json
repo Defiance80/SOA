@@ -110,10 +110,10 @@
   },
   {
     "id": "bandar",
-    "stands": 72,
+    "stands": 76,
     "name": "Bandar Sulph",
     "line": "General",
-    "alt": "Bandar Sulph, an older Black man with grey locs, a full grey beard and a general’s coat trimmed in gold",
+    "alt": "Bandar Sulph, a broad, powerfully built Black man with dark grey locs, a full beard and a general’s coat trimmed in gold",
     "light": "#d9b25e",
     "backdrop": "scenes/wren",
     "house": "sulph",
