@@ -108,9 +108,9 @@ NEXT = {
 FOOTER = ("genesis", "parasites", "listen", "author")
 MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
-     "Genesis of Two Sons is Book One of Shadows of Ascension by Cory Austin: a dark fantasy book about two brothers found asleep in a tomb sealed from the inside."),
+     "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and a poison is sold as mercy in a bottle. No spoilers up front."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and the cure for sale is a poison. No spoilers."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
@@ -446,7 +446,9 @@ def watch(film):
     if not film.get("vimeo"):
         return f'<div class="player framed"><video controls playsinline src="assets/film/{film["id"]}.mp4" poster="assets/img/scenes/{film["id"]}.webp"></video></div>'
     link = f'https://player.vimeo.com/video/{film["vimeo"]}{"&" if "?" in film["vimeo"] else "?"}dnt=1&title=0&byline=0&portrait=0&color=d9b25e'
-    return f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    # The plain link underneath is for anyone whose browser or network blocks the player.
+    return (f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+            f'<a class="elsewhere" href="https://vimeo.com/{safe(film["vimeo"].replace("?h=", "/"))}">Watch on Vimeo</a>')
 
 
 def film_on(name):
