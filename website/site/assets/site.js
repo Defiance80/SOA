@@ -217,8 +217,9 @@ if ($('.map')) {
   };
   const follow = e => {                             // keep the card beside the mouse and inside the map
     const box = map.getBoundingClientRect(), mx = e.clientX - box.left, my = e.clientY - box.top;
+    const all = map.closest('.atlas').getBoundingClientRect(), ex = box.left - all.left, ey = box.top - all.top;   // the rope frame around the map
     const cx = mx + 26 + card.offsetWidth > box.width ? mx - 26 - card.offsetWidth : mx + 26;
-    card.style.transform = `translate(${Math.max(8, cx)}px,${Math.max(8, Math.min(my - 30, box.height - card.offsetHeight - 8))}px)`;
+    card.style.transform = `translate(${ex + Math.max(10, cx)}px,${ey + Math.max(10, Math.min(my - 30, box.height - card.offsetHeight - 10))}px)`;
   };
   const fly = a => {                                // bring a country to the middle, large enough to read
     const b = $('path', a).getBBox();

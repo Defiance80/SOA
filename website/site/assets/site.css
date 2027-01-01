@@ -227,7 +227,11 @@ summary{cursor:pointer;color:var(--gold);font:22px/1.4 Fell,serif;padding:10px 0
 
 /* map */
 .atlas{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100svh - 74px);min-height:min(560px,90svh)}
-.map{position:relative;overflow:hidden;background:#0a1210;touch-action:none;cursor:grab;user-select:none}
+/* the gold rope around the map. The map sits under the inner half of the rope, and the rope lets every touch through */
+.mount{--rope:38px;--top:40px;position:relative;min-width:0;min-height:0;padding:calc(var(--top) + var(--rope)/2) calc(var(--rope)/2) calc(var(--rope)/2);background:linear-gradient(#050b09d9,#07130fe6),url(img/stone.webp?v=515d6f86) center/900px}
+.mount::after{content:"";position:absolute;inset:var(--top) 0 0;border:var(--rope) solid transparent;border-image:url(img/frame.webp?v=c79d853e) 64/var(--rope) round;pointer-events:none;filter:drop-shadow(0 3px 6px #000c)}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 46px #0009}
+.map{position:relative;height:100%;overflow:hidden;background:#0a1210;touch-action:none;cursor:grab;user-select:none}
 .map:active{cursor:grabbing}
 .sheet{position:absolute;left:0;top:0;width:1462px;transform-origin:0 0}
 .sheet img{width:100%;max-width:none;pointer-events:none}
@@ -241,8 +245,8 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .lands .dusk{opacity:0;transition:opacity .25s}.lighting .dusk{opacity:.62}
 .card{position:absolute;left:0;top:0;width:330px;padding:16px 20px;background:var(--void);border:1px solid var(--gold);box-shadow:0 0 0 4px #050b09,0 0 0 5px #d9b25e80,0 14px 40px #000;pointer-events:none;line-height:1.35}
 .card h2{font-size:32px;margin:0}.card p{margin:4px 0 0}.card p:empty,.card .go{display:none}.card .line{font-size:20px}
-.card.dock{pointer-events:auto;left:14px;top:auto;bottom:80px}.card.dock .go{display:inline-block;padding:10px 0 4px}
-.zoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
+.card.dock{pointer-events:auto;left:46px;top:auto;bottom:110px}.card.dock .go{display:inline-block;padding:10px 0 4px}
+.zoom{position:absolute;z-index:1;left:26px;bottom:26px;display:flex;gap:6px}
 .zoom button{min-width:46px;height:46px;padding:0 14px;background:var(--deep);color:var(--gold);border:1px solid var(--gold);font-size:20px;cursor:pointer}
 .zoom button:hover{background:var(--green)}
 .gazetteer{overflow-y:auto;background:var(--green)}.brief{padding:30px 28px 0}.index{padding:0 28px 50px;background:var(--green)}
@@ -598,7 +602,7 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
   .theatre,.feature{padding-left:14px;padding-right:14px}.cookies{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.cookies p{font-size:15px;margin-bottom:10px}.reels{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}.on-gallery .theatre{padding-top:100px}.now i{white-space:normal}
   .shelf{grid-template-columns:1fr 1fr}.shelf div{grid-column:1/-1;order:3}
   .land,.land.unmapped{grid-template-columns:1fr;gap:18px}.piece{position:static}.piece svg{max-height:40svh}.small{width:38%}
-  .atlas{display:flex;flex-direction:column;height:auto}.gazetteer{display:contents}.brief{order:-1;background:var(--green);padding:62px 24px 14px}.brief p{margin-bottom:0}.index{padding:0 24px 40px}.js .show{display:inline-block}.map{height:58svh;flex:none}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}
+  .atlas{display:flex;flex-direction:column;height:auto}.gazetteer{display:contents}.brief{order:-1;background:var(--green);padding:62px 24px 14px}.brief p{margin-bottom:0}.index{padding:0 24px 40px}.js .show{display:inline-block}.atlas{background:var(--green)}.mount{--rope:30px;--top:0px;flex:none;height:62svh;margin:0 6px;background:none}.zoom{left:20px;bottom:20px}.card.dock{position:relative;left:0;bottom:0;width:100%;border-width:1px 0;box-shadow:none;padding:14px 28px 12px}
   .person{min-height:0;grid-template-columns:1fr;padding:0 14px}
   .person::before{background:radial-gradient(70% 40svh at 50% 34svh,color-mix(in srgb,var(--light) 62%,#0000),#0000),linear-gradient(#050b0900 40svh,#050b09 78svh)}
   .stage .turn{display:block;top:36svh;width:48px;height:48px;right:8px}.stage .turn.back{right:auto;left:8px}
