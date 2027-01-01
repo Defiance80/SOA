@@ -184,7 +184,7 @@
    {
     "id": "darion",
     "at": [
-     1,
+     2,
      0
     ],
     "name": "Darion Sulph",
@@ -194,7 +194,7 @@
    {
     "id": "adanna",
     "at": [
-     2,
+     3,
      0
     ],
     "wed": "darion",
@@ -205,7 +205,7 @@
    {
     "id": "elders",
     "at": [
-     1.5,
+     2.5,
      1
     ],
     "from": [
@@ -218,7 +218,7 @@
     "text": "Nashira taught Bandar a rhyme about gods who only lay down to rest."
    },
    {
-    "id": "davorin",
+    "id": "harkan",
     "at": [
      0.5,
      2
@@ -226,15 +226,29 @@
     "from": [
      "elders"
     ],
+    "tie": "distant",
+    "name": "Harkan Sulph",
+    "note": "Bandar’s brother",
+    "text": "One of three brothers, with Davorin and Bandar. Bandar leads the house."
+   },
+   {
+    "id": "davorin",
+    "at": [
+     1.5,
+     2
+    ],
+    "from": [
+     "elders"
+    ],
     "name": "Davorin Sulph",
-    "note": "Quartermaster, retired",
-    "text": "The twins’ uncle. He lives in a small manor above the northern terraces, and still has an old south-road map from his quartermaster years.",
+    "note": "Bandar’s brother, a retired quartermaster",
+    "text": "He lives in a small manor above the northern terraces, and still has an old south-road map from his quartermaster years.",
     "tie": "distant"
    },
    {
     "id": "bandar",
     "at": [
-     1.5,
+     2.5,
      2
     ],
     "from": [
@@ -248,7 +262,7 @@
    {
     "id": "narissa",
     "at": [
-     2.5,
+     3.5,
      2
     ],
     "wed": "bandar",
@@ -259,7 +273,7 @@
    {
     "id": "askan",
     "at": [
-     1.5,
+     2.5,
      3
     ],
     "from": [
@@ -273,7 +287,7 @@
    {
     "id": "naska",
     "at": [
-     2.5,
+     3.5,
      3
     ],
     "from": [
