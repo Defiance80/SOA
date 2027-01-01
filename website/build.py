@@ -611,8 +611,10 @@ def family_tree(house):
     """
     tree, people = trees[house["id"]], {p["id"]: p for p in trees[house["id"]]["people"]}
     left = min(p["at"][0] for p in people.values())
-    spot = {name: (round((p["at"][0] - left + .5) * TREE_STEP), round(p["at"][1] * TREE_DROP + TREE_FACE / 2)) for name, p in people.items()}
-    wide = max(x for x, _ in spot.values()) + TREE_STEP // 2
+    # A tree six people wide stands a little closer together, so a computer shows all of it without sliding.
+    step = 158 if max(p["at"][0] for p in people.values()) - left > 4 else TREE_STEP
+    spot = {name: (round((p["at"][0] - left + .5) * step), round(p["at"][1] * TREE_DROP + TREE_FACE / 2)) for name, p in people.items()}
+    wide = max(x for x, _ in spot.values()) + step // 2
     high = round(max(y for _, y in spot.values()) - TREE_FACE / 2 + TREE_DROP - 30)
     lines, used, boxes, rows = [], [], [], []
 
@@ -640,7 +642,7 @@ def family_tree(house):
         else:
             face = f'<i class="{"wax" if p.get("sealed") else "blank"}" aria-hidden="true"></i>'
         inside = f'{face}<b>{safe(title)}</b><small>{safe(p["note"])}</small>'
-        place = f'style="left:{x - TREE_STEP // 2}px;top:{y - TREE_FACE // 2}px"'
+        place = f'style="left:{x - step // 2}px;top:{y - TREE_FACE // 2}px{"" if step == TREE_STEP else f";width:{step}px"}"'
         boxes.append(f'<a class="soul" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul" {place}>{inside}</div>')
         rows.append(f'<div><dt>{safe(title)}</dt><dd>{safe(p["text"])}</dd></div>')
     key = "".join(f'<li><svg viewBox="0 0 44 10" aria-hidden="true"><path class="{tie}" d="M0 5H44"/></svg>{safe(TIES[tie])}</li>' for tie in TIES if tie in used)
