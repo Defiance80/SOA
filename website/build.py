@@ -39,7 +39,7 @@ MENU = [
     ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
      "A guide to every country in the dark fantasy world of Eloquence: its kingdoms, its cities, who rules them, and what travelers say about the rest."),
     ("characters", "Characters", "Black anime-style fantasy characters | Shadows of Ascension",
-     "Meet fourteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
+     "Meet nineteen Black characters, women and men, drawn in a dark anime style: Aesir, Raijeen, Naska, Madalene, Kha’Taar and more from the dark fantasy books."),
     ("houses", "Houses", "Noble houses and factions | Shadows of Ascension",
      "Hawk, bear, lion, cobra, dragon. Meet the five great houses of a dark fantasy empire, the men and women who carry their names, and the factions between."),
     ("weapons", "Weapons", "Sci-fi fantasy weapons, laser swords | Shadows of Ascension",
@@ -163,6 +163,7 @@ def paragraphs(lines):
 
 characters = load("characters")
 houses = load("houses")
+other_houses = load("other_houses")     # the smaller houses, shown in one row under the five great ones
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
@@ -189,6 +190,8 @@ BACKDROPS = {
     "scenes/lesson": "Aelayla’s library by candlelight",
     "scenes/wren": "A four-masted airship over a cold grey sea",
     "scenes/roads": "Golden threads of light branching across a city",
+    "places/northsea": "A cold grey sea",
+    "scenes/klemnar-after": "A city in ruins after a war",
     "scenes/khalderis": "The dead city of Khalderis",
 }
 
@@ -201,7 +204,7 @@ def check_content():
     ids and picture names in small letters, digits and hyphens, positions as numbers.
     """
     towns = [town for land in places for town in land["places"]]
-    for group in (characters, houses, places, towns, media["films"], media["scenes"]):
+    for group in (characters, houses, other_houses, places, towns, media["films"], media["scenes"]):
         for item in group:
             for key in ("id", "image"):
                 value = item.get(key, "")
@@ -284,6 +287,11 @@ def check_content():
         for name in group["items"]:
             if name not in terms:
                 raise SystemExit(f'factions.json lists "{name}", but glossary.json has no entry with exactly that name.')
+    for c in characters:
+        for key in ("stands", "fills"):
+            number = c.get(key, 1 if key == "fills" else None)
+            if isinstance(number, bool) or not isinstance(number, (int, float)) or not 0 < number < 1000:
+                raise SystemExit(f'characters.json: "{key}" for {c["name"]} must be a number above 0, without quotes')
 
 
 def for_sale():
@@ -316,13 +324,18 @@ def character_stage():
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
+        # A picture named ID-back.webp in the figures folder adds a button that turns the person around. "back" in characters.json describes it.
+        behind = turn = ""
+        if (SITE / f'assets/img/figures/{c["id"]}-back.webp').exists():
+            behind = f'\n    <img class="rear" src="assets/img/figures/{c["id"]}-back.webp" alt="{safe(c["back"])}" height="1080" loading="lazy">'
+            turn = '\n    <button class="nearer flip" type="button">See the back</button>'
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
   <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" {when}>
   <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
-  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>
+  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>{behind}
     <img class="close" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, seen close up" loading="lazy">
-    <button class="nearer" type="button">Look closer</button></div>
+    <button class="nearer" type="button">Look closer</button>{turn}</div>
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
@@ -498,7 +511,6 @@ def scenes_to_hear():
 def character_roster():
     items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}-small.webp" alt="{safe(c["name"])}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
-    items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (3,)]
     return "".join(items)
 
 
@@ -534,6 +546,19 @@ def house_list():
   <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}</div>
   <div class="kin">{words}</div>
   <div class="members" style="--row:{row:.3f}">{links}</div>
+</section>''')
+    return "".join(out)
+
+
+def other_house_list():
+    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row."""
+    out = []
+    for h in other_houses:
+        words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
+        out.append(f'''
+<section id="{h["id"]}" style="--light:{h["light"]}">
+  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["mark"].lower())}" width="520" height="520" loading="lazy">
+  <h3>{safe(h["name"])}</h3><p class="line">{safe(h["mark"])}</p>{paragraphs(h["text"])}{words}
 </section>''')
     return "".join(out)
 
@@ -642,7 +667,7 @@ def guide_entries():
     so a change in any of those files shows up here the next time the site is built.
     """
     rows = [("People", c["name"], c["line"] + ". " + c["bio"][0], f'characters.html#{c["id"]}') for c in characters]
-    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses]
+    rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
         rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + t["text"], f'places.html#{t["id"]}') for t in land["places"]]
@@ -865,6 +890,7 @@ BLOCKS = {
     "character_stage": character_stage(),
     "character_roster": character_roster(),
     "house_list": house_list(),
+    "other_house_list": other_house_list(),
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
