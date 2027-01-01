@@ -5,7 +5,7 @@
     "power": "The empire ruled from Utilta",
     "text": [
       "The country ruled from Utilta. The two names are often used as one. The old houses still say Utilta when they mean the whole country. Newer provincial cities say Quandrum, and mean that they are not Utilta’s.",
-      "The capital sits on the western coast, where the land gives out into the sea. East of it lies a desert, and beyond the desert the mountains."
+      "The capital, Utilta, sits on the western coast, where the land gives out into the sea. East of it lies a desert, and beyond the desert the mountains."
     ],
     "image": "",
     "alt": "",
@@ -98,7 +98,7 @@
     "name": "Uwell",
     "power": "The buried kingdom, ruled by House Aisech",
     "text": [
-      "A nation driven underground, whose cities lie beneath the earth southeast of Utilta. Hundreds of lesser settlements gather around a handful of great cities.",
+      "A nation driven underground, whose cities lie beneath the earth southeast of Utilta. Hundreds of lesser settlements gather around a handful of great cities. Its capital is Shadewalk.",
       "Each city has a name at home and a number for outsiders, because a number is harder to put on a map."
     ],
     "image": "uwell",
@@ -175,7 +175,7 @@
     "name": "Faint",
     "power": "The war-kingdom of Volkhorra",
     "text": [
-      "The cold land north across the sea. Its tribes live by alchemy and combat, and carry weapons and armor infused with both."
+      "The cold land north across the sea. Its tribes live by alchemy and combat, and carry weapons and armor infused with both. Its capital is Volkhorra."
     ],
     "image": "faint",
     "alt": "A harbor market in Faint",
@@ -196,10 +196,10 @@
     "name": "Damascus",
     "power": "The iron power across the sea",
     "text": [
-      "An empire and a technological power across the western sea, run with cold efficiency and a soldier’s discipline. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks."
+      "An empire and a technological power across the western sea, run with cold efficiency and a soldier’s discipline. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks. Its capital is Karkadann."
     ],
-    "image": "",
-    "alt": "",
+    "image": "damascus",
+    "alt": "Black iron spires and furnace smoke under a fortress on a crag, with worked-out mines in the foreground",
     "source": "book",
     "places": [
       {
@@ -225,10 +225,10 @@
     "name": "Rindon",
     "power": "The nation in the sky",
     "text": [
-      "A nation that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built."
+      "A nation that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built. Its capital, Aetheris, hangs in the open air."
     ],
-    "image": "",
-    "alt": "",
+    "image": "rindon",
+    "alt": "A silver city floating on islands of rock among the clouds, with waterfalls falling to green valleys",
     "source": "book",
     "places": [
       {
@@ -260,7 +260,7 @@
     "name": "Profront",
     "power": "The lost homeland of the Eliants",
     "text": [
-      "From here the Eliants raised a civilization that every nation measured itself against. The Eliant Wars left it a poisoned waste."
+      "From here the Eliants raised a civilization that every nation measured itself against. The Eliant Wars left it a poisoned waste. Its capital was Klemnar, and it fell with the rest."
     ],
     "image": "",
     "alt": "",
@@ -281,10 +281,10 @@
     "name": "Ari-Sapeia",
     "power": "The sealed south",
     "text": [
-      "The far south of the world, shut behind a storm that never breaks. The old name for it is the Cradle of the Indextos. Everyone knows the name. No one has been."
+      "The far south of the world, shut behind a storm that never breaks. The old name for it is the Cradle of the Indextos. Everyone knows the name. No one has been. Its capital is Irx-Kai."
     ],
-    "image": "",
-    "alt": "",
+    "image": "ari-sapeia",
+    "alt": "Broken ice and mountains before a wall of storm, with the faint outline of ruined towers inside it",
     "source": "book",
     "places": [
       {
@@ -316,10 +316,10 @@
     "name": "Ankt",
     "power": "The Land of Eternal Dawn",
     "text": [
-      "Once a sprawling empire that rose some 1,500 years before the Convergence. Now it is an island nobody reaches by water. The straits around it are the breeding ground of the Leviathans, sea serpents the length of a harbor mole."
+      "Once a sprawling empire that rose some 1,500 years before the Convergence. Now it is an island nobody reaches by water. The straits around it are the breeding ground of the Leviathans, sea serpents the length of a harbor mole. Its capital, Khalakar, stands abandoned."
     ],
-    "image": "",
-    "alt": "",
+    "image": "ankt",
+    "alt": "Abandoned pyramid temples on a black and gold plateau above a strait where a sea serpent surfaces",
     "source": "book",
     "places": [
       {
@@ -351,10 +351,10 @@
     "name": "Amunel",
     "power": "",
     "text": [
-      "It began as a mining colony on ground rich in minerals. Now it is known for biotech, and its licensed engineers are hired far from home."
+      "It began as a mining colony on ground rich in minerals. Now it is known for biotech, and its licensed engineers are hired far from home. Its capital is Nivathis."
     ],
-    "image": "",
-    "alt": "",
+    "image": "amunel",
+    "alt": "Towers of metal and glass threaded with green and blue light beyond open desert mines",
     "source": "book",
     "places": [
       {
@@ -388,10 +388,10 @@
     "name": "Sect",
     "power": "The prison colony",
     "text": [
-      "A fractured, turbulent country of harsh ground and hard people, half a world south of Uwell. Its prisoners work the mines, and what leaves Sect leaves under guard. Some of it still reaches the north, with traders who take the crooked way."
+      "A fractured, turbulent country of harsh ground and hard people, half a world south of Uwell. Its prisoners work the mines, and what leaves Sect leaves under guard. Some of it still reaches the north, with traders who take the crooked way. Its capital is the fortress city of Damnara."
     ],
-    "image": "",
-    "alt": "",
+    "image": "sect",
+    "alt": "A fortress city behind huge rusting walls of iron and obsidian, under jagged mountains",
     "source": "book",
     "places": [
       {
@@ -409,24 +409,41 @@
     "name": "Station",
     "power": "The crossroads",
     "text": [
-      "The crossroads of the land and sea trade routes, and a black market with free trade. A buyer comes here for what is hard to find."
+      "The crossroads of the land and sea trade routes, and a black market with free trade. A buyer comes here for what is hard to find. Its capital is the port of Vansor."
     ],
-    "image": "",
-    "alt": "",
+    "image": "station",
+    "alt": "Caravan roads meeting above a crowded smugglers’ port lit by hundreds of small lamps",
     "source": "author",
-    "places": []
+    "places": [
+      {
+        "id": "vansor",
+        "name": "Vansor",
+        "tag": "Capital",
+        "text": "A sprawling port of merchants, smugglers and travelers, and not always three different people.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "perus",
     "name": "Perus",
     "power": "",
     "text": [
-      "The mountain country north of Rindon. It takes no side in anyone’s war, and the mountains help it keep that promise."
+      "The mountain country north of Rindon. It takes no side in anyone’s war, and the mountains help it keep that promise. Its capital, Glyndor, is hidden among them."
     ],
-    "image": "",
-    "alt": "",
+    "image": "perus",
+    "alt": "A hidden city carved into a mountain cleft and lit by blue and violet crystal",
     "source": "author",
     "places": [
+      {
+        "id": "glyndor",
+        "name": "Glyndor",
+        "tag": "Capital",
+        "text": "A hidden city cut into the mountains and lit by glowing crystal. The country’s wealth is kept here.",
+        "image": "",
+        "alt": ""
+      },
       {
         "id": "cadris",
         "name": "Cadris",
@@ -481,12 +498,20 @@
     "name": "Oblique",
     "power": "The land of perpetual night",
     "text": [
-      "The land south of Uwell and Amunel, where the sun does not rise. Most people blame an ancient experiment on the sky itself, and say it failed."
+      "The land south of Uwell and Amunel, where the sun does not rise. Most people blame an ancient experiment on the sky itself, and say it failed. Its capital is Nyctara."
     ],
-    "image": "",
-    "alt": "",
+    "image": "oblique",
+    "alt": "A mining city of narrow spires in weak lamplight, under a sky sealed by black cloud",
     "source": "author",
     "places": [
+      {
+        "id": "nyctara",
+        "name": "Nyctara",
+        "tag": "Capital",
+        "text": "A sprawling mining city of high spires, lit only by the lamps its people make.",
+        "image": "",
+        "alt": ""
+      },
       {
         "id": "val-serra",
         "name": "Val Serra",
@@ -543,8 +568,8 @@
     "text": [
       "Cursed, restless, unforgiving. The souls of the drowned are said to wander here, bound to whirlpools and wrath. Few who enter ever return."
     ],
-    "image": "",
-    "alt": "",
+    "image": "sea-of-souls",
+    "alt": "Whirlpools turning in a black sea beside a sinking ship, with trails of pale light streaming toward them",
     "source": "map",
     "places": []
   },
@@ -553,22 +578,31 @@
     "name": "Fame",
     "power": "",
     "text": [
-      "A land north of Quandrum, behind harsh winters and frozen lakes, from which many Eliants escaped to Utilta. It grew rich on trade with Utilta, and it watches its border with Faint. It is not marked on the map."
+      "A land north of Quandrum, behind harsh winters and frozen lakes, from which many Eliants escaped to Utilta. It grew rich on trade with Utilta, and it watches its border with Faint. Its capital is Silvaea. It is not marked on the map."
     ],
-    "image": "",
-    "alt": "",
+    "image": "fame",
+    "alt": "A frozen lake and snow-dusted golden fields before a walled city with lit windows",
     "source": "book",
-    "places": []
+    "places": [
+      {
+        "id": "silvaea",
+        "name": "Silvaea",
+        "tag": "Capital",
+        "text": "Golden fields and winding rivers, and a festival for every harvest before the lakes freeze over.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "torten",
     "name": "Torten",
     "power": "The shipbuilders",
     "text": [
-      "A nation of shipbuilders and navigators who sail for the places nobody has charted. It is not marked on the map."
+      "A nation of shipbuilders and navigators who sail for the places nobody has charted. Its capital is the port of Varengar. It is not marked on the map."
     ],
-    "image": "",
-    "alt": "",
+    "image": "torten",
+    "alt": "A great ship under construction on an icy shore, with a port of ice and steel behind it",
     "source": "author",
     "places": [
       {
@@ -586,23 +620,41 @@
     "name": "Luten",
     "power": "The forest people",
     "text": [
-      "A people bound to their land, who keep their rituals under the trees. It is not marked on the map."
+      "A people bound to their land, who keep their rituals under the trees. Their capital is Verdemire. It is not marked on the map."
     ],
-    "image": "",
-    "alt": "",
+    "image": "luten",
+    "alt": "A city of round wooden halls high in the trees of an ancient, misty forest",
     "source": "author",
-    "places": []
+    "places": [
+      {
+        "id": "verdemire",
+        "name": "Verdemire",
+        "tag": "Capital",
+        "text": "A capital built in the treetops of an ancient forest.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   },
   {
     "id": "amun",
     "name": "Amun",
     "power": "The desert faithful",
     "text": [
-      "A spiritual people of the desert, who hold every relic they find to be a gift from the gods. It is not marked on the map."
+      "A spiritual people of the desert, who hold every relic they find to be a gift from the gods. Their capital is Shakurai. It is not marked on the map."
     ],
-    "image": "",
-    "alt": "",
+    "image": "amun",
+    "alt": "A city carved into sandstone cliffs, hung with plants that glow turquoise, above desert dunes",
     "source": "author",
-    "places": []
+    "places": [
+      {
+        "id": "shakurai",
+        "name": "Shakurai",
+        "tag": "Capital",
+        "text": "Carved into sandstone cliffs and lit by plants that glow in the dark. Amun’s faithful come here to pray.",
+        "image": "",
+        "alt": ""
+      }
+    ]
   }
 ]

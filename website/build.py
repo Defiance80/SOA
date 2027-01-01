@@ -642,14 +642,16 @@ def land_list():
     """The Lands and cities page. Every country and every city gets an id, so a link can lead straight to it."""
     out = []
     for p in places:
-        piece = map_piece(p) if p["id"] in outlines else ""
+        # A land that is not on the map shows its picture where the piece of map would be.
+        mapped = p["id"] in outlines
+        picture = land_picture(p, "wide")
         power = f'<p class="line">{safe(p["power"])}</p>' if p["power"] else ""
         note = NOTES.get(p["source"], "")
         towns = "".join(f'<article class="town" id="{t["id"]}">{land_picture(t, "small")}<div><h3>{safe(t["name"])}{badge(t)}</h3><p>{safe(t["text"])}</p></div></article>' for t in p["places"])
         out.append(f'''
-<section class="land" id="{p["id"]}">
-  <div class="chart">{piece}</div>
-  <div><h2>{safe(p["name"])}</h2>{power}{paragraphs(p["text"])}{note}{land_picture(p, "wide")}{towns}</div>
+<section class="land{"" if mapped else " unmapped"}" id="{p["id"]}">
+  <div class="chart">{map_piece(p) if mapped else picture}</div>
+  <div><h2>{safe(p["name"])}</h2>{power}{paragraphs(p["text"])}{note}{picture if mapped else ""}{towns}</div>
 </section>''')
     return "".join(out)
 
