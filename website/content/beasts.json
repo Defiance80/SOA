@@ -4,7 +4,7 @@
       "id": "orgonusapes",
       "name": "Orgonusapes",
       "tag": "The southern forest",
-      "alt": "A colossal silver-backed beast with a black face walks on its knuckles between giant trees, dwarfing an old stone road",
+      "alt": "A line of colossal silver-backed Orgonusapes walks through a misty forest, and a wagon on the stone road is smaller than the nearest one’s hand",
       "text": [
         "You feel an Orgonusape before you see it. The road shivers, then rests, then shivers again. Somewhere back in the green, a tree as thick as a house post snaps without much effort.",
         "They walk on their knuckles in single file, heads low, black in the face and silver down the back. On the oldest, the silver has gone nearly white. Their eyes are small, and they use them. One will stop, turn its head, look at the people on the road for a long time, and decide.",
@@ -18,7 +18,7 @@
       "id": "cattarhines",
       "name": "CattaRhines",
       "tag": "Far east of the southern forest",
-      "alt": "A towering striped beast stands upright on two legs at dusk, with plates of grey hide on its shoulders and a heavy horn above its muzzle",
+      "alt": "A CattaRhine stands upright on two legs in a forest clearing at dusk, with black bars on orange fur, folds of grey hide on its shoulders and one heavy horn",
       "text": [
         "A CattaRhine stands up. That is what people can’t get past. It rises on two thick legs and looks at you from over your head, and for a breath you take it for a man in armor.",
         "The armor is its own hide. It lies in grey folds across the shoulders and the chest, heavy as harness plate. Everywhere the plates stop, the fur begins, burnt orange with black bars running through it. A single horn grows from the bridge of the nose, and below it are the long teeth of something that has never eaten grass.",
@@ -30,7 +30,7 @@
       "id": "falbears",
       "name": "Falbears",
       "tag": "Above the eastern trees",
-      "alt": "A gigantic beast with a feathered body, folded wings and a broad furred head rears up on a mountain ledge under a storm sky",
+      "alt": "A Falbear flies low over a misty forest at sunset, its broad wings spread, with a heavy furred head and a feathered body",
       "text": [
         "Stand four tall men on each other’s shoulders, and the top one is looking a Falbear in the eye.",
         "It has a wide, heavy head, small round ears, and thick dark fur down to the collar. There the fur turns into feathers. They lie close over the whole deep chest, barred brown and cream, each one as long as your arm. The wings fold flat against its sides. Under all that weight are yellow feet with hooked claws that can close around a wagon.",
@@ -42,7 +42,7 @@
       "id": "leviathans",
       "name": "Leviathans",
       "tag": "The sea",
-      "alt": "The ridged back of an immense sea serpent rises from black water glowing blue, far below a small airship with lit lanterns",
+      "alt": "A Leviathan coils through a black sea that burns with blue light, and an airship with lit lanterns passes above it",
       "text": [
         "The sea has owners. Leviathans were living in it before anyone thought to put a hull on the water, and the great serpents have never moved over to make room.",
         "From above you see a long shape under the surface, and then you see that it is still going. When one rolls, a dark ridged back comes up, and the whole sea heaves behind it. Where it goes down, the water burns a cold blue for a mile, and a ship’s compass swings toward the light and won’t come back until it fades.",
