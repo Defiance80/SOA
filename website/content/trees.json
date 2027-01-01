@@ -403,7 +403,7 @@
  "aisech": {
   "history": [
    "When the War of the Black Queen ruined the land above Uwell, somebody had to gather the people who were left. The Aisech did. They brought the survivors together underground, set the mines to work and gave the dark a law.",
-   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. The house has kept its people alive with hard bargains, and it knows what they cost."
+   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. The house has kept its people alive with hard bargains, and it knows what they cost. Madam Nidus sits in the cobra now. She had a husband once, and he died."
   ],
   "people": [
    {
@@ -429,6 +429,17 @@
     "who": "nidus",
     "note": "Matriarch of Uwell",
     "text": "She says that in Uwell even family must sleep with one eye open."
+   },
+   {
+    "id": "husband",
+    "at": [
+     0,
+     1
+    ],
+    "wed": "nidus",
+    "name": "Nidus’s husband",
+    "note": "Died before Book One",
+    "text": "He is gone, and Nidus rules without him."
    },
    {
     "id": "hidden",
