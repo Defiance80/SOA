@@ -57,7 +57,6 @@
     "carries": "Unwritten, a sword of telekinetic force, and a battle mask of dark metal",
     "age": "24",
     "country": "Karkadann, Damascus",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Abilities",
     "gift": "Psychoport and, deeper than that, Astral Projection",
     "bio": [
@@ -78,12 +77,11 @@
     "carries": "Please and Thank You, a long blade in one gauntlet and thorn spikes in the other, and perfect manners",
     "age": "21",
     "country": "Karkadann, Damascus",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Ability",
     "gift": "Bio Projection",
     "bio": [
       "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
-      "You will find him in the second book. The rest is his to tell."
+      "The blade in one gauntlet and the thorn spikes in the other are called Please and Thank You. He means both."
     ],
     "quote": "Then maybe gods were doctors once. Or doctors were gods, to the people they mended."
   },
@@ -236,7 +234,6 @@
     "backdrop": "places/utilta",
     "house": "rolt",
     "carries": "A crown that was never meant to be kept",
-    "age": "Not yet revealed",
     "country": "Quandrum (Utiltan)",
     "title": "Fenice Rolt III, Emperor of Utilta",
     "allegiance": "The throne of Utilta",
@@ -350,7 +347,6 @@
     "backdrop": "scenes/khalderis",
     "house": "altheron",
     "carries": "A curved sword, a pendant, and other people’s secrets",
-    "age": "Not yet revealed",
     "country": "Damascus",
     "title": "Minister of spies",
     "allegiance": "Lord Ramstock",
@@ -373,7 +369,6 @@
     "backdrop": "scenes/klemnar-after",
     "house": "",
     "carries": "The Second Offer, a greatsword",
-    "age": "Not yet revealed",
     "country": "Unknown. Rules from Damascus",
     "title": "Warlord of the western sea",
     "allegiance": "Damascus",
@@ -396,10 +391,8 @@
     "backdrop": "places/northsea",
     "house": "",
     "carries": "Two grey stones, bound in silver wire",
-    "age": "Not yet revealed",
     "country": "Somewhere foreign",
     "title": "Magistrate",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Skill",
     "gift": "Alchemy",
     "bio": [
@@ -418,10 +411,7 @@
     "backdrop": "places/lower-city",
     "house": "",
     "carries": "No weapon anyone has ever seen",
-    "age": "Not yet revealed",
-    "country": "Not yet revealed",
     "title": "Benefactor of the Academy",
-    "allegiance": "Not yet revealed",
     "gift_kind": "Skill",
     "gift": "Influence, bought quietly",
     "bio": [

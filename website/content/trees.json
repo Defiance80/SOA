@@ -1303,8 +1303,8 @@
     ],
     "sealed": true,
     "name": "Sealed",
-    "note": "The story has not reached this name yet",
-    "text": "The names of House Ashar belong to the books."
+    "note": "Nobody in Quandrum knows a name",
+    "text": "Ask, and you will get a blank look."
    }
   ]
  },
@@ -1323,7 +1323,7 @@
     "sealed": true,
     "name": "Sealed",
     "note": "No one has come back with a name",
-    "text": "The names of House Pyranthos belong to the books."
+    "text": "Sailors tell stories about the house, and not one of them has a name in it."
    }
   ]
  },
@@ -1342,7 +1342,7 @@
     "sealed": true,
     "name": "Sealed",
     "note": "Ask in Karkadann. Ask quietly",
-    "text": "The names of House Senae belong to the books."
+    "text": "The family does not discuss it."
    }
   ]
  }

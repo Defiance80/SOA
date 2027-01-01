@@ -42,7 +42,7 @@
     },
     {
       "q": "Who are Remo Voland and Kama Voland?",
-      "a": "You have their names, and that is all you get from us. They are two strangers with very good manners, and you meet them in [Book Two](books.html)."
+      "a": "Two strangers from Karkadann, in Damascus, with very good manners. [Remo](#remo) fights with a sword of telekinetic force, and [Kama](#kama) with a blade in one gauntlet and thorn spikes in the other. You meet them in [Book Two](books.html)."
     }
   ],
   "houses": [
@@ -107,8 +107,8 @@
   ],
   "guide": [
     {
-      "q": "Will the guide spoil the books for me?",
-      "a": "No. It holds what a traveler in Eloquence could hear on the road. The secrets are still in [the books](books.html), where they belong."
+      "q": "What world is this a guide to?",
+      "a": "Eloquence. It has two suns, one moon, and nations on the ground, under it and up in the sky. You can see most of it on [the map](map.html)."
     },
     {
       "q": "I’m brand new. Where should I start?",
@@ -214,7 +214,7 @@
   "faiths": [
     {
       "q": "What religions are there in Shadows of Ascension?",
-      "a": "Eight have a name on this page. The empire follows [Polk](#polk) and the Eliants keep [Volshe](#volshe). Uwell blesses by [the Veil](#veil). Around them are the [Zeminists](#zeminists), the cord-keepers of the [Stonecant](#stonecant), [Hearthkeeping](#hearthkeeping), the [Starborn](#starborn) and the old northern tale of the [Sleeping Gods](#sleeping-gods)."
+      "a": "Eight are known by name. The empire follows [Polk](#polk) and the Eliants keep [Volshe](#volshe). Uwell blesses by [the Veil](#veil). Around them are the [Zeminists](#zeminists), the cord-keepers of the [Stonecant](#stonecant), [Hearthkeeping](#hearthkeeping), the [Starborn](#starborn) and the old northern tale of the [Sleeping Gods](#sleeping-gods)."
     },
     {
       "q": "Is Polk a god?",
@@ -223,10 +223,6 @@
     {
       "q": "What is the difference between Polk and Volshe?",
       "a": "Polk gives frightened people an order they can hold, and a wall around it. Volshe says the unknown is not wicked just because nobody has understood it yet. Klemnar had a saying that wisdom was keeping both, and paying what that costs."
-    },
-    {
-      "q": "Will this page spoil the books?",
-      "a": "No. It tells you what people believe, which is what you would hear in any street on Eloquence. Whether any of them is right is a matter for [the books](books.html)."
     }
   ]
 }
