@@ -164,6 +164,7 @@ def paragraphs(lines):
 characters = load("characters")
 houses = load("houses")
 other_houses = load("other_houses")     # the smaller houses, shown in one row under the five great ones
+trees = load("trees")          # the longer history of each house and its family tree
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
@@ -194,6 +195,10 @@ BACKDROPS = {
     "scenes/klemnar-after": "A city in ruins after a war",
     "scenes/khalderis": "The dead city of Khalderis",
 }
+
+
+# The kinds of line in a family tree, and what the key under the tree calls them.
+TIES = {"blood": "Parent and child", "wed": "Married", "chosen": "Brought into the family", "distant": "Related, with names or steps missing", "sealed": "Sealed"}
 
 
 def check_content():
@@ -228,6 +233,7 @@ def check_content():
     for person in characters:
         if not person.get("alt", "").strip():
             raise SystemExit(f'{person["name"]} in characters.json needs an "alt": a few words saying what the portrait shows, for people who cannot see it.')
+    check_trees()
     letter = settings["newsletter"]
     for link in (letter["action"], settings["designer_link"]):
         if link and not link.startswith("https://"):
@@ -292,6 +298,29 @@ def check_content():
             number = c.get(key, 1 if key == "fills" else None)
             if isinstance(number, bool) or not isinstance(number, (int, float)) or not 0 < number < 1000:
                 raise SystemExit(f'characters.json: "{key}" for {c["name"]} must be a number above 0, without quotes')
+
+
+def check_trees():
+    """Every house needs a tree, and every line in it has to start and end at somebody who is there."""
+    seals = {house["id"] for house in houses + other_houses}
+    if set(trees) != seals:
+        raise SystemExit(f"trees.json and the two house files disagree about these houses: {', '.join(sorted(set(trees) ^ seals))}")
+    faces = {person["id"] for person in characters}
+    for house, tree in trees.items():
+        ids = [p["id"] for p in tree["people"]]
+        for p in tree["people"]:
+            where = f'trees.json, {house}, "{p["id"]}"'
+            if not re.fullmatch(r"[a-z0-9-]+", p["id"]) or ids.count(p["id"]) > 1:
+                raise SystemExit(f"{where}: every id must be used once, in small letters, digits and hyphens.")
+            if not all(type(n) in (int, float) and 0 <= n < 20 for n in p["at"]) or len(p["at"]) != 2:
+                raise SystemExit(f'{where}: "at" needs two numbers, [how far right, how far down].')
+            if "who" in p and p["who"] not in faces:
+                raise SystemExit(f'{where}: characters.json has no "{p["who"]}".')
+            if p.get("tie", "blood") not in TIES:
+                raise SystemExit(f'{where}: "tie" must be one of {", ".join(TIES)}.')
+            for other in [*p.get("from", []), *(p[key] for key in ("wed", "near") if key in p)]:
+                if other not in ids:
+                    raise SystemExit(f'{where} is tied to "{other}", who is not in that tree.')
 
 
 def for_sale():
@@ -532,6 +561,69 @@ def stature(c):
     return c["stands"] / c.get("fills", 1), w, t
 
 
+# Sizes in a family tree, in pixels: the space each person gets, and the round picture at the top of it.
+TREE_STEP, TREE_DROP, TREE_FACE = 184, 226, 92
+
+
+def family_tree(house):
+    """The window that opens when a house is pressed: its history, its tree, and a line about everybody in it.
+
+    The people are ordinary HTML boxes, placed by their "at" in trees.json. The lines are one drawing behind them.
+    """
+    tree, people = trees[house["id"]], {p["id"]: p for p in trees[house["id"]]["people"]}
+    left = min(p["at"][0] for p in people.values())
+    spot = {name: (round((p["at"][0] - left + .5) * TREE_STEP), round(p["at"][1] * TREE_DROP + TREE_FACE / 2)) for name, p in people.items()}
+    wide = max(x for x, _ in spot.values()) + TREE_STEP // 2
+    high = round(max(y for _, y in spot.values()) - TREE_FACE / 2 + TREE_DROP - 30)
+    lines, used, boxes, rows = [], [], [], []
+
+    def line(tie, path):
+        lines.append(f'<path class="{tie}" d="{path}"/>')
+        if tie not in used:
+            used.append(tie)
+
+    for name, p in people.items():
+        x, y = spot[name]
+        if "wed" in p or "near" in p:
+            ox, oy = spot[p.get("wed") or p["near"]]
+            line(p.get("tie", "wed") if "wed" in p else "distant", f"M{ox} {oy}H{x}")
+        if "from" in p:
+            above = [spot[other] for other in p["from"]]
+            px, py = sum(a for a, _ in above) // len(above), above[0][1]
+            turn = py + TREE_DROP - 70     # just above the next row down, so a line to a later row goes around the people between
+            line(p.get("tie", "blood"), f"M{px} {py}V{turn}H{x}V{y}")
+        person = next((c for c in characters if c["id"] == p.get("who")), None)
+        title = person["name"] if person else p["name"]
+        if person:
+            face = f'<img src="assets/img/people/{person["id"]}-small.webp" alt="{safe(title)}" width="92" height="92" loading="lazy">'
+        else:
+            face = f'<i class="{"wax" if p.get("sealed") else "blank"}" aria-hidden="true"></i>'
+        inside = f'{face}<b>{safe(title)}</b><small>{safe(p["note"])}</small>'
+        place = f'style="left:{x - TREE_STEP // 2}px;top:{y - TREE_FACE // 2}px"'
+        boxes.append(f'<a class="soul" href="characters.html#{person["id"]}" {place}>{inside}</a>' if person else f'<div class="soul" {place}>{inside}</div>')
+        rows.append(f'<div><dt>{safe(title)}</dt><dd>{safe(p["text"])}</dd></div>')
+    key = "".join(f'<li><svg viewBox="0 0 44 10" aria-hidden="true"><path class="{tie}" d="M0 5H44"/></svg>{safe(TIES[tie])}</li>' for tie in TIES if tie in used)
+    key = f'<ul class="key" aria-label="What the lines mean">{key}</ul>' if key else ""
+    words = f'<blockquote>“{safe(tree["words"])}”<cite>{safe(tree["by"])}</cite></blockquote>' if tree.get("words") else ""
+    return f'''
+<dialog class="lineage" id="{house["id"]}-tree" aria-labelledby="{house["id"]}-name" style="--light:{house["light"]}">
+  <button class="shut-tree" type="button">Close</button>
+  <img class="coin" src="assets/img/seal-{house["id"]}.webp" alt="Gold seal of {safe(house["name"])}" width="520" height="520" loading="lazy">
+  <h2 id="{house["id"]}-name">{safe(house["name"])}</h2>
+  <div class="past">{paragraphs(tree["history"])}{words}</div>
+  <h3>The family</h3>
+  <p class="slide" hidden>Slide the tree sideways to see everyone.</p>
+  <div class="branches" tabindex="0" role="group" aria-label="Family tree of {safe(house["name"])}"><div class="grown" style="width:{wide}px;height:{high}px"><svg width="{wide}" height="{high}" aria-hidden="true">{"".join(lines)}</svg>{"".join(boxes)}</div></div>
+  {key}
+  <dl class="souls">{"".join(rows)}</dl>
+</dialog>'''
+
+
+def tree_button(house, inside, kind):
+    """Anything that opens a house's tree. It is a real link, so it can be shared and opens in a new tab too."""
+    return f'<a class="{kind}" href="#{house["id"]}-tree" data-tree>{inside}</a>'
+
+
 def house_list():
     out = []
     for h in houses:
@@ -542,8 +634,8 @@ def house_list():
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section class="house" id="{h["id"]}" style="--light:{h["light"]}">
-  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["beast"].lower())}" width="520" height="520">
-  <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}</div>
+  {tree_button(h, f'<img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="{safe(h["name"])}, {safe(h["beast"].lower())}: open the family tree" width="520" height="520">', "crest")}
+  <div><h2>{safe(h["name"])}</h2><p class="line">{safe(h["beast"])}. Seat: {safe(h["seat"])}.</p>{paragraphs(h["text"])}<p>{tree_button(h, "History and family tree", "plaque")}</p></div>
   <div class="kin">{words}</div>
   <div class="members" style="--row:{row:.3f}">{links}</div>
 </section>''')
@@ -560,8 +652,8 @@ def other_house_list(beyond=False):
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section id="{h["id"]}" style="--light:{h["light"]}">
-  <img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="Gold seal of {safe(h["name"])}: {safe(h["mark"].lower())}" width="520" height="520" loading="lazy">
-  <h3>{safe(h["name"])}</h3><p class="line">{safe(h["mark"])}</p>{paragraphs(h["text"])}{words}
+  {tree_button(h, f'<img class="coin" src="assets/img/seal-{h["id"]}.webp" alt="{safe(h["name"])}, {safe(h["mark"].lower())}: open the family tree" width="520" height="520" loading="lazy">', "crest")}
+  <h3>{safe(h["name"])}</h3><p class="line">{safe(h["mark"])}</p>{paragraphs(h["text"])}{words}<p>{tree_button(h, "History and family tree", "go")}</p>
 </section>''')
     return "".join(out)
 
@@ -897,6 +989,7 @@ BLOCKS = {
     "house_list": house_list(),
     "other_house_list": other_house_list(),
     "far_house_list": other_house_list(beyond=True),
+    "family_trees": "".join(family_tree(h) for h in houses + other_houses),
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),
