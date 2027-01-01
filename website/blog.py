@@ -43,10 +43,12 @@ def hub_of(post):
 
 
 def family(post):
-    """The pages offered at the end of a post. A hub shows every page beneath it, and those pages show each other."""
+    """The pages offered at the end of a post. A hub shows every page beneath it, and those pages show each other.
+    If that makes fewer than three, the newest posts fill the row."""
     beneath = [p for p in posts if hub_of(p) is post]
     beside = [p for p in posts if p is not post and hub_of(p) and hub_of(p) is hub_of(post)]
-    return beneath or beside or [p for p in posts if p is not post][:3]
+    near = beneath or beside
+    return near + [p for p in posts if p is not post and p not in near][:max(0, 3 - len(near))]
 
 
 def safe(text):

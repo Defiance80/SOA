@@ -54,8 +54,8 @@ MENU = [
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
     ("books", "Books", "Shadows of Ascension books | Dark fantasy with Black heroes",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
-    ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
-     "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
+    ("blog", "Blog", "Anime-Style Characters, Heroes and Lore | Shadows of Ascension",
+     "Stories about anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
 # Pages people only reach while ordering: built like the rest, but kept out of the menu, the sitemap and search results.
