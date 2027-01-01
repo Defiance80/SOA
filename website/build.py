@@ -248,6 +248,9 @@ def check_content():
     for item in questions:
         if item["link"].split("#")[0] not in pages:
             raise SystemExit(f'"{item["link"]}" in questions.json is not a page of this site.')
+    for link in shop["book_patch"].values():
+        if link and not link.startswith("https://"):
+            raise SystemExit(f'"{link}" under "book_patch" in shop.json must be null or a full address that starts with https://')
     ids = [item["id"] for item in shop["items"]]
     if len(set(ids)) != len(ids):
         raise SystemExit("Two items in shop.json share an id, so the cart could not tell them apart.")
@@ -745,6 +748,15 @@ def offers(*ids):
     return f'<div class="offers" data-shop hidden>{rows}</div>' if rows else ""
 
 
+def hardcover(book):
+    """The Book Patch prints, sells and mails the hardcovers. The price isn't repeated here, so it can't fall out of step with theirs."""
+    link = shop["book_patch"][book]
+    if not link:
+        return ""
+    return (f'<div class="offers"><div><h3>Hardcover</h3><p>Sold and shipped by The Book Patch, which prints the book.</p>'
+            f'<p><a class="plaque lit" href="{link}">Buy the hardcover</a></p></div></div>')
+
+
 def map_for_sale():
     """The map's own part of the books page. Left out until the map can be ordered."""
     if not offers("map"):
@@ -836,8 +848,8 @@ BLOCKS = {
     "guide": guide(),
     "story_steps": story_steps(),
     "seal_row": seal_row(),
-    "offer_1": offers("book-1", "book-1-audio"),
-    "offer_2": offers("book-2", "book-2-audio"),
+    "offer_1": hardcover("book-1") + offers("book-1-audio"),
+    "offer_2": hardcover("book-2") + offers("book-2-audio"),
     "map_for_sale": map_for_sale(),
     "map_link": map_link(),
     "audio_answer": audio_answer(),
