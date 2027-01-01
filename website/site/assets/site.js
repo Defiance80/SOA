@@ -228,7 +228,7 @@ if (document.documentElement.classList.contains('shut')) {
   gate.addEventListener('click', open);
   for (const n of ['wheel', 'touchmove']) gate.addEventListener(n, open, { passive: true });
   addEventListener('keydown', e => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) open(); });
-  setTimeout(open, 9000);                             // it opens by itself, so nobody gets stuck outside
+  setTimeout(open, 2000);                             // it opens by itself after 2 seconds: Google advises against covering a page for long
 }
 
 /* ---------- Home: the opening film ---------- */
@@ -306,7 +306,7 @@ const remember = (key, value) => { try { localStorage.setItem(key, value); } cat
 /* ---------- The theme music ----------
    The song loops for as long as the visitor stays, and the logo on the home page
    glows with its drums. Browsers refuse to make sound until the visitor touches
-   the page, so the song asks at once and, if refused, starts on the first press.
+   the page, so the song waits for the first press, and is not even downloaded before it.
    The four bars in the header turn it off, and that choice is remembered. */
 if (window.AudioContext) {
   const b = $('.sound'), logo = $('.hero h1'), LOOP = 62.5;
@@ -351,6 +351,7 @@ if (window.AudioContext) {
 
   // A film or a reading always wins. The music comes back when it stops.
   const loud = () => $$('video,audio').some(m => !m.paused && !m.muted) || !!$('.player iframe');
+  film = loud();                                                          // a film's own page has the player there from the start
   const giveWay = () => { const now = loud(); if (now !== film) { film = now; update(); } };
   for (const n of ['play', 'pause', 'ended', 'volumechange']) document.addEventListener(n, giveWay, true);
   $$('.player').forEach(p => new MutationObserver(giveWay).observe(p, { childList: true }));
@@ -373,8 +374,9 @@ if (window.AudioContext) {
     };
     step();
   };
-  // The page itself comes first: the song is fetched once everything else has arrived.
-  const begin = () => { if (want) update(); };
+  // The song is a big file, so it is only fetched once the visitor has pressed something (see "first" above),
+  // or straight away if it was already playing on the page before this one.
+  const begin = () => { let going = false; try { going = !!sessionStorage.songAt; } catch {} if (want && going) update(); };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
 }
 

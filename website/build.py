@@ -32,8 +32,8 @@ ADDRESS = "https://www.shadowsascended.com"
 
 # file name, menu label, browser title, description for Google and link previews
 MENU = [
-    ("index", "", "Shadows of Ascension | Dark fantasy books by Cory Austin",
-     "Two brothers wake in a sealed tomb, in an empire built on a lie. Enter Eloquence, the Black fantasy world of Cory Austin’s dark fantasy book series."),
+    ("index", "", "Shadows of Ascension by Cory Austin | Dark fantasy books",
+     "The official site of Shadows of Ascension by Cory Austin, a dark fantasy book series. Two brothers wake in a sealed tomb, in an empire built on a lie."),
     ("world", "Map", "Fantasy map of Eloquence | Shadows of Ascension",
      "Explore an interactive fantasy map. Light up the kingdoms and empires of Eloquence, from walled Utilta to the buried cities of Uwell and the sealed south."),
     ("places", "Lands", "Lands and cities of Eloquence | Shadows of Ascension",
@@ -52,17 +52,21 @@ MENU = [
      "Look up anyone or anything in Shadows of Ascension: a searchable index of the characters, lands, peoples, faiths, wars and machines of this dark fantasy world."),
     ("gallery", "Gallery", "Black anime-style fantasy films | Shadows of Ascension",
      "Watch Khalderis: The Black Queen, Episode 1, and more short films with Black heroes in a dark anime style, from the dark fantasy books by Cory Austin."),
-    ("books", "Books", "Dark fantasy books with Black heroes | Shadows of Ascension",
+    ("books", "Books", "Shadows of Ascension books | Dark fantasy with Black heroes",
      "Start with Genesis of Two Sons, then Parasites & Prophecies. Two illustrated dark fantasy books by Cory Austin, with Black heroes and forgotten science."),
     ("blog", "Blog", "Black Characters, Anime Style and Lore | Shadows of Ascension",
      "Stories about Black anime-style characters, the men and women of Eloquence, and the power of Orma, from the dark fantasy books by Cory Austin."),
 ]
 
-# Pages people only reach while ordering: built like the rest, but kept out of the menu and the sitemap.
+# Pages people only reach while ordering: built like the rest, but kept out of the menu, the sitemap and search results.
 ORDER_PAGES = [
     ("cart", "", "Your cart | Shadows of Ascension", "Pre-order the Shadows of Ascension books."),
     ("thanks", "", "Your order | Shadows of Ascension", "Your Shadows of Ascension pre-order."),
 ]
+
+# What visitors see at an address that doesn't exist. Vercel looks for the file site/404.html by that exact name.
+LOST = ("404", "", "Page not found | Shadows of Ascension", "There is no page at this address. Find your way back to the books, the characters and the map.")
+HIDDEN = {page[0] for page in ORDER_PAGES} | {"404"}      # search engines are asked to leave these out
 
 # Where each page lives on the site. In pages and content files, keep writing links the short way,
 # such as houses.html#rolt: this list turns them into /world/houses#rolt when the site is built.
@@ -71,7 +75,8 @@ ORDER_PAGES = [
 PATHS = {
     "index": "",
     "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "guide": "world/guide",
-    "listen": "books/listen", "thanks": "cart/thanks",
+    "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
+    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
 PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
@@ -89,13 +94,27 @@ NEXT = {
     "gallery": ("The films are the spark. The books are the fire.", ("books", "See the books"), ("characters", "Meet the characters")),
     "listen": ("That was a handful of pages. The books hold the rest.", ("books", "See the books"), ("gallery", "Watch Episode 1")),
     "author": ("He carried it for years. Your turn.", ("books", "See the books"), ("characters", "Meet the characters")),
+    "genesis": ("The door is open. Go in.", ("listen", "Hear scenes from Book One"), ("characters", "Meet the characters")),
+    "parasites": ("Start at the beginning, or the ending finds you first.", ("genesis", "Read about Book One"), ("characters", "Meet the characters")),
+    "film-khalderis": ("The film ends. The city doesn’t.", ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-thought": ("One thought. Then the books.", ("books", "See the books"), ("gallery", "See more films")),
     "books": ("Meet the brothers first.", ("characters", "Meet the characters"), ("gallery", "Watch Episode 1")),
     "blog": ("Ready to go in?", ("characters", "Meet the characters"), ("books", "See the books")),
 }
 
-# These pages are linked from the footer and from other pages. They stay out of the menu at the top.
+# These pages stay out of the menu at the top. The ones named in FOOTER are linked at the foot of every page,
+# and the rest from the page they sit under: each film from the gallery, for example.
 # The menu marks the page they sit under instead, so /books/listen marks Books.
+FOOTER = ("genesis", "parasites", "listen", "author")
 MORE = [
+    ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
+     "Genesis of Two Sons is Book One of Shadows of Ascension by Cory Austin: a dark fantasy book about two brothers found asleep in a tomb sealed from the inside."),
+    ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and a poison is sold as mercy in a bottle. No spoilers up front."),
+    ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
+     "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
+    ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
+     "Watch a two-minute dark fantasy film on the deck of an airship: Madalene, Aesir and Raijeen, from Shadows of Ascension by Cory Austin."),
     ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
      "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("author", "About the author", "Cory Austin, dark fantasy author | Shadows of Ascension",
@@ -210,6 +229,9 @@ def check_content():
     for link in (letter["action"], settings["designer_link"]):
         if link and not link.startswith("https://"):
             raise SystemExit(f'"{link}" in site.json must be a full address that starts with https://')
+    for link in settings["profiles"]:
+        if not link.startswith("https://"):
+            raise SystemExit(f'"{link}" under "profiles" in site.json must be a full address that starts with https://')
     if letter["action"] and not settings["contact_email"]:
         raise SystemExit("site.json needs a contact_email before the newsletter can open.")
     known = {c["id"] for c in characters}
@@ -217,6 +239,9 @@ def check_content():
         if name not in known:
             raise SystemExit(f'PARTY in build.py lists "{name}", but characters.json has no such id.')
     pages = {f"{page[0]}.html" for page in MENU + MORE + LEGAL}
+    for film in media["films"]:
+        if f'{film["page"]}.html' not in pages:
+            raise SystemExit(f'"{film["page"]}" is the page of {film["title"]} in media.json, and there is no such page.')
     for name in answers:
         if f"{name}.html" not in pages:
             raise SystemExit(f'answers.json has questions for "{name}", which is not a page of this site.')
@@ -261,7 +286,10 @@ def for_sale():
 
 
 check_content()
-blog.check({page[0] for page in MENU + MORE + LEGAL})
+blog.check({page[0] for page in MENU + MORE + LEGAL + ORDER_PAGES + [LOST]})
+homes = [PATHS.get(name, name) for name in [page[0] for page in MENU + MORE + LEGAL + ORDER_PAGES + [LOST]] + [post["id"] for post in blog.posts]]
+if len(homes) != len(set(homes)):
+    raise SystemExit(f"Two pages share the address {next(h for h in homes if homes.count(h) > 1)!r}, so one would replace the other. Check posts.json and PATHS.")
 house_by_id = {house["id"]: house for house in houses}
 
 
@@ -275,16 +303,18 @@ def seal_of(house):
 
 def character_stage():
     out = []
-    for c in characters:
+    for n, c in enumerate(characters):
+        # The first person is on screen at once, so those pictures load straight away. The others wait until they are near.
+        when = 'loading="lazy"' if n else 'fetchpriority="high"'
         house = house_by_id.get(c["house"])
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
-  <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" loading="lazy">
+  <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" {when}>
   <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
-  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" loading="lazy">
+  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>
     <img class="close" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, seen close up" loading="lazy">
     <button class="nearer" type="button">Look closer</button></div>
   <div class="about framed">
@@ -381,18 +411,36 @@ def designer():
 def cue(film):
     """A film's picture with a small play mark on it.
 
-    It is a plain link to the film. site.js catches the press and puts the player
+    It is a plain link to the film's own page. site.js catches the press and puts the player
     in its place, so nothing loads from Vimeo until someone asks for the film.
     """
-    address = f'https://vimeo.com/{film["vimeo"].split("?")[0]}' if film.get("vimeo") else f'assets/film/{film["id"]}.mp4'
-    player = f'https://player.vimeo.com/video/{film["vimeo"]}' if film.get("vimeo") else address
-    return (f'<a class="cue" href="{address}" data-player="{player}" data-title="{safe(film["title"])}" aria-label="Watch {safe(film["title"])}">'
+    player = f'https://player.vimeo.com/video/{film["vimeo"]}' if film.get("vimeo") else f'assets/film/{film["id"]}.mp4'
+    return (f'<a class="cue" href="{film["page"]}.html" data-player="{player}" data-title="{safe(film["title"])}" aria-label="Watch {safe(film["title"])}">'
             f'<img src="assets/img/scenes/{film["id"]}.webp" alt="{safe(film["alt"])}" width="1280" height="720"><i class="play" aria-hidden="true"></i></a>')
+
+
+def watch(film):
+    """The player itself, for the film's own page, where the film is what people came for.
+
+    Google only lists a film when the player is there without a press. "dnt=1" asks Vimeo not to track anyone.
+    """
+    if not film.get("vimeo"):
+        return f'<div class="player framed"><video controls playsinline src="assets/film/{film["id"]}.mp4" poster="assets/img/scenes/{film["id"]}.webp"></video></div>'
+    link = f'https://player.vimeo.com/video/{film["vimeo"]}{"&" if "?" in film["vimeo"] else "?"}dnt=1&title=0&byline=0&portrait=0&color=d9b25e'
+    return f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+
+
+def film_on(name):
+    """The film that belongs to a page, whatever order content/media.json lists them in."""
+    for film in media["films"]:
+        if film["page"] == name:
+            return film
+    raise SystemExit(f'media.json: no film has "page": "{name}", but that page needs one.')
 
 
 def about_film(film):
     note = f' <i>{safe(film["note"])}</i>' if film.get("note") else ""
-    return f'<b>{safe(film["title"])}</b><span>{safe(film["text"])}{note}</span>'
+    return f'<b>{safe(film["title"])}</b><span>{safe(film["text"])}{note} <a href="{film["page"]}.html">More about this film</a></span>'
 
 
 def feature():
@@ -427,8 +475,20 @@ def gallery_row():
         for kind, item in chosen[:4])
 
 
+def cast(*ids):
+    """A row of faces that lead to the characters page, for a book or a film."""
+    chosen = [next(c for c in characters if c["id"] == name) for name in ids]
+    return '<ul class="cast-row">' + "".join(
+        f'<li><a href="characters.html#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["alt"])}" loading="lazy"><b>{safe(c["name"])}</b><span>{safe(c["line"])}</span></a></li>' for c in chosen) + "</ul>"
+
+
+def scenes_to_hear():
+    """The recordings from Book One, each with a line about it, as links to the listening page."""
+    return "<ul>" + "".join(f'<li><a href="listen.html#{s["id"]}">{safe(s["title"])}</a>. {safe(s["intro"])}</li>' for s in listen.scenes()) + "</ul>"
+
+
 def character_roster():
-    items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}"><span>{safe(c["name"].split()[0])}</span></a></li>'
+    items = [f'<li><a href="#{c["id"]}"><img src="assets/img/people/{c["id"]}-small.webp" alt="{safe(c["name"])}" loading="lazy"><span>{safe(c["name"].split()[0])}</span></a></li>'
              for c in characters]
     items += [f'<li class="sealed"><div><img src="assets/img/people/sealed-{n}.webp" alt="A figure in shadow, not yet revealed"><span>Sealed</span></div></li>' for n in (3,)]
     return "".join(items)
@@ -757,6 +817,13 @@ BLOCKS = {
     "home_state": home_state(),
     "designer": designer(),
     "theatre": theatre(),
+    "watch_khalderis": watch(film_on("film-khalderis")),
+    "watch_thought": watch(film_on("film-thought")),
+    "cast_genesis": cast("aesir", "raijeen", "mandu", "aelayla", "naska", "askan"),
+    "cast_parasites": cast("aesir", "raijeen", "madalene", "khataar", "nidus", "borum"),
+    "cast_khalderis": cast("aesir", "khataar"),
+    "cast_thought": cast("madalene", "aesir", "raijeen"),
+    "scenes_to_hear": scenes_to_hear(),
     "gallery_row": gallery_row(),
     "character_stage": character_stage(),
     "character_roster": character_roster(),
@@ -842,20 +909,31 @@ def crumbs(steps):
 
 
 CORY = {"@type": "Person", "@id": ADDRESS + "/author#cory-austin", "name": "Cory Austin", "url": ADDRESS + "/author"}
-SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
+if settings["profiles"]:      # Cory's own pages elsewhere, such as Goodreads. They tell search engines this is the same person.
+    CORY["sameAs"] = settings["profiles"]
+SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "alternateName": "Shadows of Ascension by Cory Austin", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
 KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
                 "vehicles": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
 
 
-def book(place, title, picture):
-    return {"@type": "Book", "name": title, "position": place, "genre": "Dark fantasy", "inLanguage": "en", "author": CORY,
-            "image": f"{ADDRESS}/assets/img/{picture}.webp", "url": ADDRESS + "/books", "isPartOf": {"@id": SERIES["@id"]}}
+# The two books as search engines should know them: place in the series, title, cover, page, and ISBN once there is one.
+VOLUMES = {"genesis": (1, "Genesis of Two Sons", "book-1", "979-8-9009447-2-2"), "parasites": (2, "Parasites & Prophecies", "book-2", "")}
+
+
+def book(name):
+    place, title, picture, isbn = VOLUMES[name]
+    link = page_address(name)
+    known = {"@type": "Book", "@id": link + "#book", "name": title, "position": place, "genre": ["Dark fantasy", "Science fantasy"], "inLanguage": "en", "author": CORY,
+             "image": f"{ADDRESS}/assets/img/{picture}.webp", "url": link, "description": next(page[3] for page in MORE if page[0] == name),
+             "bookFormat": "https://schema.org/Hardcover", "isPartOf": {"@type": "BookSeries", "@id": SERIES["@id"], "name": SERIES["name"], "url": SERIES["url"]}}
+    return {**known, "isbn": isbn.replace("-", "")} if isbn else known
 
 
 def film_facts(film):
     minutes, seconds = divmod(film["seconds"], 60)
+    where = {"embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}'} if film.get("vimeo") else {"contentUrl": f'{ADDRESS}/assets/film/{film["id"]}.mp4'}
     return {"@type": "VideoObject", "name": film["title"], "description": film["text"], "thumbnailUrl": f'{ADDRESS}/assets/img/scenes/{film["id"]}.webp',
-            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", "embedUrl": f'https://player.vimeo.com/video/{film["vimeo"]}', "creator": CORY}
+            "uploadDate": film["uploaded"], "duration": f"PT{minutes}M{seconds}S", **where, "url": page_address(film["page"]), "creator": CORY}
 
 
 def facts(name, title, description):
@@ -864,7 +942,8 @@ def facts(name, title, description):
     Visitors never see it. It must only ever say what the page itself says.
     """
     link = page_address(name)
-    site = {"@type": "WebSite", "@id": ADDRESS + "/#site", "name": "Shadows of Ascension", "url": ADDRESS + "/", "inLanguage": "en", "publisher": CORY}
+    site = {"@type": "WebSite", "@id": ADDRESS + "/#site", "name": "Shadows of Ascension", "url": ADDRESS + "/", "inLanguage": "en", "publisher": CORY,
+            "alternateName": ["Shadows of Ascension by Cory Austin", "Shadows Ascended", "shadowsascended.com"], "about": {"@id": SERIES["@id"]}}
     page = {"@type": KIND_OF_PAGE.get(name, "WebPage"), "@id": link, "url": link, "name": title, "description": description,
             "isPartOf": {"@id": site["@id"]}, "about": SERIES, "author": CORY, "inLanguage": "en"}
     graph = [site, page]
@@ -877,7 +956,14 @@ def facts(name, title, description):
         graph.append({"@type": "FAQPage", "@id": link + "#questions", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in asked]})
     if name == "books":
-        graph.append({**SERIES, "hasPart": [book(1, "Genesis of Two Sons", "book-1"), book(2, "Parasites & Prophecies", "book-2")]})
+        graph.append({**SERIES, "hasPart": [book(name) for name in VOLUMES]})
+    if name in VOLUMES:
+        graph.append(book(name))
+        page["mainEntity"] = {"@id": link + "#book"}
+    shown = next((film for film in media["films"] if film["page"] == name), None)
+    if shown:
+        graph.append({**film_facts(shown), "@id": link + "#film"})
+        page["mainEntity"] = {"@id": link + "#film"}
     if name == "author":
         about = {**CORY, "jobTitle": "Author", "description": description, "knowsAbout": ["Dark fantasy", "Marketing", "Music", "Magazine publishing", "Media development"]}
         page["mainEntity"] = {"@id": CORY["@id"]}
@@ -914,7 +1000,7 @@ def check_links(finished):
     ids = {path_of(name): set(re.findall(r'\b(?:id|data-land)="([^"]+)"', page)) for name, page in finished.items()}
     for name, page in finished.items():
         for path, spot in re.findall(r'href="(/[^"#?]*|)(?:#([^"]*))?"', page):
-            if path.startswith("/assets/"):
+            if path.startswith(("/assets/", "/favicon.")):
                 if not (SITE / path[1:]).exists():
                     raise SystemExit(f"The {name} page asks for {path}, and there is no such file.")
             elif (path or path_of(name)) not in ids or (spot and spot not in ids[path or path_of(name)]):
@@ -940,16 +1026,35 @@ def full_page(name, title, description, body):
     layout = (PAGES / "_layout.html").read_text(encoding="utf-8")
     parts = {"title": safe(title), "description": safe(description), "share": f"{ADDRESS}/assets/img/share-{name}.jpg" if name in SHARE else f"{ADDRESS}/assets/img/share.jpg",
              "share_alt": safe(SHARE.get(name, "Shadows of Ascension, in gold letters over a moonlit ruined city")), "url": page_address(name), "links": links, "body": body, "name": name,
-             "legal_links": foot(LEGAL), "more_links": foot(MORE + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
-             "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer()}
+             "legal_links": foot(LEGAL), "more_links": foot([page for page in MORE if page[0] in FOOTER] + [(post["id"], post["crumb"]) for post in blog.posts if post.get("top")]),
+             "crumbs": crumbs(steps_to(name)), "trail": facts(name, title, description), "newsletter_window": newsletter_window(), "newsletter_footer": newsletter_footer(), "designer": designer(),
+             "robots": '<meta name="robots" content="noindex">\n' if name in HIDDEN else ""}
     for word, value in parts.items():
         layout = layout.replace("{{" + word + "}}", value)
     return layout
 
 
+def last_changed(pages):
+    """The day the words of each page last changed, for the sitemap.
+
+    Search engines stop trusting these dates if every page claims to be new each time the site is built.
+    So content/changed.json keeps a fingerprint of each page's words, and a date only moves when they do.
+    """
+    file = CONTENT / "changed.json"
+    before = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    now = {}
+    for name, page in pages.items():
+        words = re.sub(r"<script.*?</script>|<[^>]+>", " ", page.split("<main", 1)[1].split("</main>", 1)[0], flags=re.S)
+        mark = hashlib.sha256(" ".join(words.split()).encode()).hexdigest()[:12]
+        old = before.get(name, {})
+        now[name] = old if old.get("words") == mark else {"words": mark, "day": date.today().isoformat()}
+    file.write_text(json.dumps(now, indent=1) + "\n", encoding="utf-8")
+    return {name: entry["day"] for name, entry in now.items()}
+
+
 if __name__ == "__main__":
     # Make every page first and save them after, so a mistake in one page can't leave the site half updated.
-    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + MORE + LEGAL + ORDER_PAGES}
+    finished = {name: full_page(name, title, description, page_body(name)) for name, label, title, description in MENU + MORE + LEGAL + ORDER_PAGES + [LOST]}
     finished["blog"] = blog.dress(finished["blog"], ADDRESS)
     for post in blog.posts:
         page = full_page(post["id"], post["browser_title"], post["description"], blog.body(post))
@@ -960,7 +1065,7 @@ if __name__ == "__main__":
     for name, page in finished.items():
         # /world/houses is saved as world/houses/index.html. Every web server shows a folder's index.html
         # without naming it, and that is what keeps the address clean.
-        file = SITE / PATHS.get(name, name) / "index.html"
+        file = SITE / "404.html" if name == "404" else SITE / PATHS.get(name, name) / "index.html"
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(page, encoding="utf-8")
         print("built", file.relative_to(HERE))
@@ -968,6 +1073,7 @@ if __name__ == "__main__":
     if waiting:
         print("not for sale yet (shop.json needs a price, a date or how it is sent):", ", ".join(waiting))
     # sitemap.xml lists every page for search engines, and robots.txt tells them where that list is.
-    rows = "".join(f"  <url><loc>{page_address(name)}</loc></url>\n" for name in finished if name not in {page[0] for page in ORDER_PAGES})
+    changed = last_changed({name: page for name, page in finished.items() if name not in HIDDEN})
+    rows = "".join(f"  <url><loc>{page_address(name)}</loc><lastmod>{day}</lastmod></url>\n" for name, day in changed.items())
     (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n', encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ADDRESS}/sitemap.xml\n", encoding="utf-8")

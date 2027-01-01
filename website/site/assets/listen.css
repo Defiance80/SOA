@@ -1,5 +1,5 @@
 /* The listening page. Colors come from :root in site.css, so a new look there reaches this page too. */
-.hear-top{padding-top:clamp(22px,2.6vw,38px);margin-bottom:0}
+.hear-top{padding-top:56px;margin-bottom:0}
 .hall{border-block:1px solid #d9b25e80}
 .hear{position:relative;isolation:isolate;overflow:clip;outline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,90px);align-items:center;padding:clamp(30px,4vw,60px) max(var(--gutter),calc(50vw - 640px));min-height:min(700px,82svh)}
 /* listen.js adds "ready" once it runs. Until then every scene shows, so a missing script hides nothing. */
