@@ -68,6 +68,7 @@ Pressing a seal on the houses page opens a window with the history of that house
 - Someone with a page on the site has `"who"`, their id in `characters.json`: the tree then uses their picture and links to them. Everybody else has a `"name"`. They get a drawn portrait if there is one in `site/assets/img/family/`, named after the house and their id (`rolt-tavin.webp`, 276 by 276 pixels), and a plain outline if there isn't.
 - `"from"` lists the parents and draws the line down. `"wed"` joins two people side by side. `"near"` is for a cousin whose exact link isn't known.
 - `"tie"` changes the kind of line: `chosen` (adopted), `distant` (names or steps missing) or `sealed` (a secret). Without it, the line means parent and child.
+- `"lead": true` makes that person's picture larger, for the few who should stand out.
 - `"sealed": true` shows a red wax seal. **Never write the real name of a sealed person in this file, not even as a note: the repository can be read by anyone.**
 
 A link such as `/world/houses#altheron-tree` opens that tree directly.

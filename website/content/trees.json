@@ -505,7 +505,8 @@
     ],
     "name": "Orsenna Aisech",
     "note": "Builder of the Stair",
-    "text": "She cut the long road down, and put a shelf for the dead at every stop."
+    "text": "She cut the long road down, and put a shelf for the dead at every stop.",
+    "lead": true
    },
    {
     "id": "halvek",
@@ -546,7 +547,8 @@
     "tie": "distant",
     "name": "Ysmera Aisech",
     "note": "The first Matriarch",
-    "text": "She led the survivors of the war underground and gave them a law."
+    "text": "She led the survivors of the war underground and gave them a law.",
+    "lead": true
    },
    {
     "id": "daven",
@@ -571,7 +573,8 @@
     ],
     "name": "Ilyth Aisech",
     "note": "Sworn to the Veil of Lumina",
-    "text": "She gave up her claim to the throne for an order older than it."
+    "text": "She gave up her claim to the throne for an order older than it.",
+    "lead": true
    },
    {
     "id": "sahira",
@@ -664,7 +667,8 @@
     ],
     "name": "Zerenne Aisech",
     "note": "Nidus’s mother",
-    "text": "A Matriarch with charm and a fierce mind. People crossed the country to hear her speak."
+    "text": "A Matriarch with charm and a fierce mind. People crossed the country to hear her speak.",
+    "lead": true
    },
    {
     "id": "kadir",
@@ -702,7 +706,8 @@
     ],
     "name": "Idrel Aisech",
     "note": "Nidus’s brother, who left Uwell",
-    "text": "He walked up the Stair to live under a sky. Letters came for a few years."
+    "text": "He walked up the Stair to live under a sky. Letters came for a few years.",
+    "lead": true
    },
    {
     "id": "husband",
@@ -727,7 +732,8 @@
     ],
     "who": "nidus",
     "note": "Matriarch of Uwell",
-    "text": "She says that in Uwell even family must sleep with one eye open."
+    "text": "She says that in Uwell even family must sleep with one eye open.",
+    "lead": true
    },
    {
     "id": "hidden",
@@ -848,39 +854,198 @@
  },
  "vasari": {
   "history": [
-   "Vasari means something like those who keep the light lit, in the old Eliant speech. They are a house of copyists, archivists and, in Aelayla’s words, argumentative old women. They came out of Profront with the books when everything else burned.",
-   "Centuries later, Utilta sent a man over the frozen lakes to Fame with a purse, and paid for Eliant scholars by the head. Zahra Vasari walked her small daughter across the ice. Her husband carried the books. He framed the bill of sale and hung it where dinner guests had to read it."
+   "Vasari means something like those who keep the light lit, in the old Eliant speech. The house is older than the walls of Utilta. In Profront its people were copyists, archivists and advisers and, in Aelayla’s words, argumentative old women.",
+   "Ithra Vasari ran a copying hall in the Archives at Klemnar. Kings had plenty of people to write about them, so she collected everybody else: harbor accounts, school lessons, songs for the end of harvest, and four hundred years of weather kept by a single village.",
+   "When the Eliant Wars came, the house argued against the weapons its own people were building, and lost the argument. Klemnar fell. Ithra’s daughter Maelis left with the books. Her brother Quenric held the gate until the last cart was through, and the family’s records still list him as late.",
+   "The survivors separated, so that one fire could never take everything again. Delphara went to Utilta, which was buying Eliant families by the head, and the quarter she settled still stands under the western terraces. Anselk carried his share to Serrin. Isaure took hers across the western sea. The rest went north to Fame, and lived for centuries behind its frozen lakes.",
+   "The copyists of Fame worked by hand, one generation after another. Mothers taught their daughters which songs may be sung to the sleeping. Only the ones that go down, they said. The songs that go up are for calling things.",
+   "Nahla Vasari kept the oldest voice the house owns, a recording in a brass case. The family heard it once a year, on the night they lit lamps for the dead of Profront.",
+   "Then Fame began emptying its Eliant quarter. Utilta sent a man over the lakes with a purse, and paid for scholars by the head. Nahla’s daughter Zahra walked her own small daughter across the ice. Her husband Kael carried the books. He framed the bill of sale and hung it where dinner guests had to read it.",
+   "Zahra wrote Notes Toward an Honest Map, and Utilta quoted it while keeping her out of its best halls. Her daughter Aelayla teaches there now. When Aelayla married Mandu Dakshad, the library went with her."
   ],
   "people": [
    {
-    "id": "keepers",
+    "id": "ithra",
     "at": [
-     1,
+     1.5,
      0
     ],
-    "name": "The keepers of Profront",
-    "note": "Names not recorded",
-    "text": "They saved ordinary life: harbor accounts, school lessons, songs for the end of harvest."
+    "lead": true,
+    "name": "Ithra Vasari",
+    "note": "Archivist of Klemnar",
+    "text": "She collected the lives nobody else thought to write down."
    },
    {
-    "id": "zahra",
+    "id": "sennar",
+    "at": [
+     2.5,
+     0
+    ],
+    "wed": "ithra",
+    "name": "Sennar Vasari",
+    "note": "Ithra’s husband",
+    "text": "He made the ink, and complained about how much of it she used."
+   },
+   {
+    "id": "quenric",
     "at": [
      0.5,
      1
     ],
     "from": [
+     "ithra",
+     "sennar"
+    ],
+    "name": "Quenric Vasari",
+    "note": "Maelis’s brother",
+    "text": "He held the gate at Klemnar. The family’s records list him as late."
+   },
+   {
+    "id": "maelis",
+    "at": [
+     1.5,
+     1
+    ],
+    "lead": true,
+    "from": [
+     "ithra",
+     "sennar"
+    ],
+    "name": "Maelis Vasari",
+    "note": "She saved the books",
+    "text": "She brought the library out of Profront when everything else burned."
+   },
+   {
+    "id": "toval",
+    "at": [
+     2.5,
+     1
+    ],
+    "wed": "maelis",
+    "name": "Toval Vasari",
+    "note": "Maelis’s husband",
+    "text": "He drove the first cart."
+   },
+   {
+    "id": "delphara",
+    "at": [
+     0,
+     2
+    ],
+    "from": [
+     "maelis",
+     "toval"
+    ],
+    "tie": "distant",
+    "name": "Delphara Vasari",
+    "note": "The Utilta branch",
+    "text": "She settled the Vasari quarter, under the western terraces."
+   },
+   {
+    "id": "anselk",
+    "at": [
+     1,
+     2
+    ],
+    "from": [
+     "maelis",
+     "toval"
+    ],
+    "tie": "distant",
+    "name": "Anselk Vasari",
+    "note": "The Serrin branch",
+    "text": "His family still sends remedies and long letters."
+   },
+   {
+    "id": "keepers",
+    "at": [
+     2,
+     2
+    ],
+    "name": "The copyists of Fame",
+    "note": "Names kept in the margins",
+    "text": "They copied the library by hand, and signed their work in the margins.",
+    "from": [
+     "maelis",
+     "toval"
+    ],
+    "tie": "distant"
+   },
+   {
+    "id": "isaure",
+    "at": [
+     3,
+     2
+    ],
+    "from": [
+     "maelis",
+     "toval"
+    ],
+    "tie": "distant",
+    "name": "Isaure Vasari",
+    "note": "The branch over the western sea",
+    "text": "She took her share of the books to sea, and her family never came back."
+   },
+   {
+    "id": "nahla",
+    "at": [
+     1.5,
+     3
+    ],
+    "lead": true,
+    "from": [
      "keepers"
     ],
     "tie": "distant",
+    "name": "Nahla Vasari",
+    "note": "Aelayla’s grandmother",
+    "text": "Keeper of the oldest voice the house owns."
+   },
+   {
+    "id": "rhoan",
+    "at": [
+     2.5,
+     3
+    ],
+    "wed": "nahla",
+    "name": "Rhoan Vasari",
+    "note": "Aelayla’s grandfather",
+    "text": "A schoolmaster who taught in three languages and was paid for one."
+   },
+   {
+    "id": "soluna",
+    "at": [
+     0.5,
+     4
+    ],
+    "from": [
+     "nahla",
+     "rhoan"
+    ],
+    "name": "Soluna Vasari",
+    "note": "Zahra’s sister",
+    "text": "She learned medicine from borrowed books, and taught it to her daughter."
+   },
+   {
+    "id": "zahra",
+    "at": [
+     1.5,
+     4
+    ],
+    "from": [
+     "nahla",
+     "rhoan"
+    ],
     "name": "Zahra Vasari",
-    "note": "Historian",
-    "text": "Author of Notes Toward an Honest Map."
+    "note": "Historian, Aelayla’s mother",
+    "text": "Author of Notes Toward an Honest Map.",
+    "lead": true
    },
    {
     "id": "kael",
     "at": [
-     1.5,
-     1
+     2.5,
+     4
     ],
     "wed": "zahra",
     "name": "Kael Vasari",
@@ -888,11 +1053,39 @@
     "text": "Aelayla’s father, who carried the books over the ice and kept the receipt."
    },
    {
+    "id": "serai",
+    "at": [
+     0.5,
+     5
+    ],
+    "from": [
+     "soluna"
+    ],
+    "name": "Serai Vasari",
+    "note": "Aelayla’s cousin, a physician",
+    "text": "The physician of the family."
+   },
+   {
+    "id": "tomael",
+    "at": [
+     1.5,
+     5
+    ],
+    "from": [
+     "zahra",
+     "kael"
+    ],
+    "name": "Tomael Vasari",
+    "note": "Aelayla’s brother",
+    "text": "Born in Utilta. He died young."
+   },
+   {
     "id": "aelayla",
     "at": [
-     1,
-     2
+     2.5,
+     5
     ],
+    "lead": true,
     "from": [
      "zahra",
      "kael"
@@ -902,18 +1095,45 @@
     "text": "Daughter of Zahra and Kael. She brought the library with her into House Dakshad."
    },
    {
-    "id": "serai",
+    "id": "mandu",
+    "at": [
+     3.5,
+     5
+    ],
+    "wed": "aelayla",
+    "who": "mandu",
+    "note": "Lord General of Utilta",
+    "text": "Aelayla’s husband, and head of House Dakshad."
+   },
+   {
+    "id": "aesir",
     "at": [
      2.5,
-     2
+     6
     ],
+    "tie": "chosen",
     "from": [
-     "keepers"
+     "aelayla",
+     "mandu"
     ],
-    "tie": "distant",
-    "name": "Serai",
-    "note": "Cousin, a physician",
-    "text": "The physician of the family."
+    "who": "aesir",
+    "note": "Elder son",
+    "text": "Adopted with his brother, and raised among the Vasari books."
+   },
+   {
+    "id": "raijeen",
+    "at": [
+     3.5,
+     6
+    ],
+    "tie": "chosen",
+    "from": [
+     "aelayla",
+     "mandu"
+    ],
+    "who": "raijeen",
+    "note": "Younger son",
+    "text": "He has read more of the library than he admits."
    }
   ]
  },

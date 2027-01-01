@@ -342,7 +342,7 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .shut-tree{position:sticky;top:12px;z-index:3;display:block;margin:12px 0 0 auto;padding:10px 16px 8px;border:1px solid var(--gold);background:#050b09;color:var(--gold);font:800 18px/1 Street,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .past{max-width:66ch;margin:auto;text-align:left}.past p{max-width:none}.past blockquote{margin:1.2em auto 0;text-align:center}
 .slide{margin:0 auto 10px;font-style:italic;color:var(--gold)}
-.branches{overflow-x:auto;padding:8px 0 4px;scrollbar-color:var(--gold) #0000}.grown{position:relative;margin:auto}.grown>svg{position:absolute;inset:0}
+.branches{overflow-x:auto;padding:34px 0 4px;scrollbar-color:var(--gold) #0000}.grown{position:relative;margin:auto}.grown>svg{position:absolute;inset:0}
 .lineage path{fill:none;stroke:var(--gold);stroke-width:2}.lineage .wed{stroke-width:6;stroke:#e9c878}.lineage .chosen{stroke-dasharray:10 7;stroke:#8fd6b4}.lineage .distant{stroke-dasharray:2 7;stroke-linecap:round;stroke-width:3;opacity:.8}.lineage .sealed{stroke-dasharray:2 7;stroke-linecap:round;stroke-width:3;stroke:#d8564a}
 .soul{position:absolute;width:184px;padding:0 9px;color:var(--pale);text-decoration:none}
 .soul>img,.soul>i{display:block;width:92px;height:92px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 4px #07130f,0 6px 18px #000;object-fit:cover;background:#0c241b}
@@ -350,6 +350,7 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .soul .blank{background:radial-gradient(circle at 50% 38%,#d9b25e66 0 15px,#0000 16px),radial-gradient(ellipse 30px 26px at 50% 92%,#d9b25e66 98%,#0000),#0c241b}
 .soul .wax{border-color:#d8564a;background:radial-gradient(circle at 50% 42%,#1d0705 0 9px,#0000 10px),linear-gradient(#1d0705,#1d0705) 50% 64%/8px 26px no-repeat,radial-gradient(circle at 36% 28%,#c8463a,#7a1d16 62%,#4a0f0b)}
 .soul b,.soul small{display:block;width:fit-content;margin:auto;background:#07130fe6;padding:0 6px}.soul b{font:21px/1.15 Fell,serif;color:#ffe2a0}.soul small{font-size:16px;line-height:1.2;padding-bottom:3px}
+.soul.lead>img,.soul.lead>i{width:128px;height:128px;border-width:3px;box-shadow:0 0 0 4px #07130f,0 0 30px var(--light)}
 a.soul:hover img{box-shadow:0 0 0 4px #07130f,0 0 26px var(--light)}a.soul:hover b{color:#fff}
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:14px 0 30px;padding:0;list-style:none;font-size:17px}.key svg{width:44px;height:10px;margin-right:9px;vertical-align:middle}
 .souls{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(20px,4vw,48px);margin-top:26px;text-align:left}.souls dt{font:22px/1.2 Fell,serif}.souls dd{line-height:1.4}
