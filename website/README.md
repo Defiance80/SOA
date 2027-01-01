@@ -26,7 +26,7 @@ The song is `site/assets/audio/theme.mp3`, a 62-second loop cut from "Iron and I
 
 ## The scenes people can listen to
 
-`content/listen.json` holds each scene: its words, its picture and `"starts"`, the second at which each paragraph is spoken. The recording is `site/assets/audio/ID.mp3`, named after the scene's `"id"`. A scene with no recording is left off the page. The sounds and music are mixed into the same MP3, so a new recording needs its sounds mixed in again. `listen.py` turns all of it into the page when you run `build.py`.
+`content/listen.json` holds each scene: its words, its picture and `"starts"`, the second at which each paragraph is spoken. The recording is `site/assets/audio/ID.mp3`, named after the scene's `"id"`. A scene with no recording is left off the page. The sounds and music are mixed into the same MP3, so a new recording needs its sounds mixed in again. Each recording opens with 2.5 seconds of sound before the first word, which is already counted in `"starts"`. `listen.py` turns all of it into the page when you run `build.py`.
 
 ## See it on your computer
 Run `python -m http.server 8000 -d site`, then open http://localhost:8000 in your browser.
