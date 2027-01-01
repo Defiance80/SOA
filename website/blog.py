@@ -159,7 +159,9 @@ def dress(page, address, post=None, page_address=None):
     if path(post).startswith("blog/"):
         page = swap(page, '<a href="blog.html">', '<a href="blog.html" aria-current="true">')   # a post belongs to the Blog part of the menu
         # and the list that holds the Blog link is the one that lights up, and opens first on a phone
-        page = re.sub(r'<details name="menu">(?=(?:(?!</details>).)*<a href="blog.html" aria-current)', '<details name="menu" class="here">', page)
+        page, lit = re.subn(r'<details name="menu">(?=(?:(?!</details>).)*<a href="blog.html" aria-current)', '<details name="menu" class="here">', page)
+        if lit != 1:
+            raise SystemExit("The menu in build.py has changed: blog.py could not find the one list that holds the Blog link.")
     picture = f'{address}/assets/img/blog/{post["image"]}-share.jpg'
     page = swap(page, f"{address}/assets/img/share.jpg", picture)
     page = swap(page, '<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{post["date"]}">')
