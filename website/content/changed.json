@@ -24,7 +24,11 @@
   "day": "2027-01-01"
  },
  "vehicles": {
-  "words": "fb4f64360506",
+  "words": "79bcdfb8e13c",
+  "day": "2027-01-01"
+ },
+ "bestiary": {
+  "words": "32c2737f7941",
   "day": "2027-01-01"
  },
  "lore": {
@@ -32,7 +36,7 @@
   "day": "2027-01-01"
  },
  "guide": {
-  "words": "2ff459e0546b",
+  "words": "36bf712b63db",
   "day": "2027-01-01"
  },
  "gallery": {
