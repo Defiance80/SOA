@@ -8,7 +8,7 @@
 
 ## Pacers, weapons, stones and the force field
 
-The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: one line of text and two links per page.
+The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: a saying from the books, who said it, and two links per page. Keep every saying word for word as the books have it.
 
 ## The theme music
 
@@ -155,6 +155,9 @@ Fonts: IM Fell Double Pica and Alegreya, both under the SIL Open Font License.
 
 ## Questions, breadcrumbs, schema and the author page
 
+- **What a character says** under their name is `"quote"` in `content/characters.json`, word for word from the books, without the quotation marks (the build adds them). `"line"` is the short description the guide uses. `"faith"` is the Belief row, and a person without one has no such row: only write what the books say.
+- **The faiths page** is written in `content/faiths.json`, one entry per belief: its picture, two paragraphs, a `"quote"` (or a `"verse"`, one line per entry), who said it (`"by"`), and the question at the end (`"ask"`). The words around the list are in `pages/faiths.html`.
+- **A city with nothing written about it** keeps an empty `"text"` in `content/places.json`, and joins the line "Drawn on the map" under its country.
 - **Questions and answers** near the foot of each page live in `content/answers.json`, under the page's short name. Write a link in an answer as `[words](books.html)`. The home page keeps its own, in `content/questions.json`.
 - **Breadcrumbs** (Home / The world / Weapons) and **schema** (a hidden description of the page that search engines and AI assistants read) are made by `build.py` for every page in `MENU`, `MORE` and `LEGAL`. There is nothing to write by hand, so they can't disagree with the page. Google stopped showing question lists in its results in 2026; the questions are here for readers first.
 - **The author page** is `pages/author.html`, at `/author`. It is in `MORE`: linked from the footer, home and books, and left out of the top menu.

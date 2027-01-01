@@ -1,0 +1,130 @@
+[
+  {
+    "id": "polk",
+    "name": "The Word of Polk",
+    "short": "Polk",
+    "tag": "The empire’s faith",
+    "image": "assets/img/places/utilta.webp",
+    "alt": "A lone soldier on the road to Utilta, a city of white towers that rises out of the desert",
+    "text": [
+      "Start where the priests are strictest. They will not call Polk a god. They call him a law, like the pull that brings a stone back to the ground. You don’t pray to a law. You learn it. This one, they say, woke the Utiltan people out of the mud, lifted them body and mind, and left its teaching with five Apostles to carry.",
+      "The temples were schools first, and half the old ones still have workshops under the nave. The first engineers were scholars of the faith who had spent their lives on a few pages, and Eltech came out of those workshops. So the priests who guard the city’s prayers also taught it to build machines."
+    ],
+    "quote": "Every light in this city runs on something a priest worked out on his knees. So does Orma. They don’t preach that part.",
+    "by": "Raijeen, to his brother",
+    "ask": "Why does the priesthood wear one sun, when the older sign had two? A man can still lose his post for wearing it."
+  },
+  {
+    "id": "volshe",
+    "name": "Volshe",
+    "short": "Volshe",
+    "tag": "The Eliants’ creed, and the Spire’s oldest heresy",
+    "image": "assets/img/blog/aelayla-teaches.webp",
+    "alt": "Aelayla, a Black woman with braided hair, teaches a young Black boy from an open book by lamplight",
+    "text": [
+      "A bowl of water set by the door is an old sign of the practice, and in the wrong street it can get a family hurt. In the Lower City its disciples keep no temple and wear no office. They pass the teaching hand to hand, where power can’t easily seize it.",
+      "Volshe holds that the unknown is not wicked just because nobody has understood it yet, and that a gift of the mind is a debt owed to other people. The healer teaches the household to heal. The scholar leaves the seal broken behind her. Everything is vibration, its masters say. A stone is a slow song, and a thought is a fast one. Some say more than that: the Eliants descend from the five Apostles, and the teaching is carried in the blood instead of on the page."
+    ],
+    "quote": "Attention is a hand. Where you put it, the world takes shape.",
+    "by": "Madalene, on what her Volshe masters taught her",
+    "ask": "Can anyone really walk the Veil between this world and the next? Aelayla has met two people who claimed they could. She knows one was lying."
+  },
+  {
+    "id": "zeminists",
+    "name": "The teachings of Zemaeus",
+    "short": "Zemaeus",
+    "tag": "The patient road",
+    "image": "assets/img/places/northsea.webp",
+    "alt": "A frozen northern sea under a pale sun, with one thread of smoke on the horizon",
+    "text": [
+      "A Zeminist will tell you that you need neither temple nor machine. The body can climb the same road by itself, slowly, if you are patient with it and honest. Still the flesh. Slow the heart. Balance the five that make you: earth and water, fire and air and ether.",
+      "The first line every Zeminist child learns is also the shortest: what you are is enough. Their schools copy it with great care. They have to. Change one word of a sentence like that and you have a different faith."
+    ],
+    "quote": "Still the flesh, and the light within will rise to meet the light without.",
+    "by": "The first teaching of Zemaeus",
+    "ask": "How do they know that no one has ever changed a word?"
+  },
+  {
+    "id": "veil",
+    "name": "The Veil",
+    "short": "The Veil",
+    "tag": "The faith of the deep cities",
+    "image": "assets/img/places/uwell.webp",
+    "alt": "An underground city of bridges and blue-green light",
+    "text": [
+      "In Utilta the priests wish you good reasoning. In Uwell a woman at a spice stall wishes you light, and a tired miner gives the words back to her without ceremony. A stranger can’t tell whether it is a prayer or good manners.",
+      "They hold that the Veil has no favorites. It covers in order, the way the sky goes dark at the end of a day, and nobody thinks the dark hates the light. Every spirit is bound to it in birth and in death, round and round, on its wheel. Among them the Ringbound do nothing alone: strength is shared, the way healing is shared. And an order older than Uwell’s throne, the Veils of Lumina, stands guard over the country against whatever crosses."
+    ],
+    "quote": "There’s no humor in the Veil. No bias. It doesn’t choose who it likes.",
+    "by": "Aesir",
+    "ask": "What does it cost to close a tear in the Veil? The order’s oath says a Veil pays in her own blood, and keeps no other record."
+  },
+  {
+    "id": "stonecant",
+    "name": "The Stonecant",
+    "short": "Stonecant",
+    "tag": "The keepers of the cord",
+    "image": "assets/img/scenes/coast.webp",
+    "alt": "Waterfalls on forested sea cliffs under a storm, with an old rail line along the edge",
+    "text": [
+      "Some believers argue about what the old tablets mean. The cord-keepers refuse to. They wear a cord of knots around the wrist and chant the words exactly as they were cut, and they won’t change a syllable to make one kinder.",
+      "The passages that are sealed stay sealed. So if you ever hear a verse that no cord-keeper knows, someone has made it up, and made it up for a reason."
+    ],
+    "quote": "I asked her once who wrote it. She said nobody wrote it. She said it was left.",
+    "by": "Aesir, on an old keeper in Shadewalk",
+    "ask": "Left by whom, and for whom to find?"
+  },
+  {
+    "id": "hearthkeeping",
+    "name": "Hearthkeeping",
+    "short": "Hearthkeeping",
+    "tag": "What mothers pass down",
+    "image": "assets/img/scenes/lesson.webp",
+    "alt": "Aelayla, a Black mother with long braids, reads an old picture book by candlelight with a young Black boy",
+    "text": [
+      "You can be raised in this one and never be told its name. Aelayla taught it to both her sons. She was good at it, Aesir says. She just never told them that’s what it was.",
+      "There is an order of Hearthkeepers, and people quote them on love, on parting and on the gentlest kind of cage. In the Vasari family the teaching goes from mother to daughter. It sounds like advice for getting a child to bed, until you hear the reasons."
+    ],
+    "quote": "Sing to the sleeping only the songs that go down. The songs that go up are for calling things.",
+    "by": "Hearthkeeping instruction, as Vasari mothers pass it to their daughters",
+    "ask": "Who first sang one of the songs that go up, and what came?"
+  },
+  {
+    "id": "starborn",
+    "name": "The Starborn",
+    "short": "Starborn",
+    "tag": "Keepers of the gods before Polk",
+    "image": "assets/img/tech/eloquence.webp",
+    "alt": "The planet Eloquence from space, lit gold-green by one sun and dim red by the other, with a great storm in its southern sea",
+    "text": [
+      "Before there was a Word of Polk there were older gods, and the Starborn kept them. They also watched the sky. The Spire teaches seven wandering lights. A Starborn chart draws eight rings around the suns, inks the fourth one black with its moon beside it like a seed, and under it somebody has written here.",
+      "Past the eighth ring the chart-maker left the page bare, except for one word. It means unfinished."
+    ],
+    "quote": "The Starborn kept the old gods before Polk, and watched that sky for longer than Utilta has had a name.",
+    "by": "Raijeen, over a chart the Chancery would burn",
+    "ask": "How many gods were there, before there was only one name to swear by?"
+  },
+  {
+    "id": "sleeping-gods",
+    "name": "The Sleeping Gods",
+    "short": "Sleeping Gods",
+    "tag": "The north’s oldest story",
+    "image": "assets/img/places/nirarch.webp",
+    "alt": "An armored hand on a carved wall of robed figures and horned beasts",
+    "text": [
+      "Cut into the cliffs of the Nirarch are robed figures above and horned beasts below. The early northern tribes worshipped those figures. The gods did not die, child, the story goes. They only lay down to rest, and the world was built quietly ever after, so as not to wake them.",
+      "In the south it is a bedtime story with a rhyme. In the north they still say the name quietly."
+    ],
+    "verse": [
+      "Down went the first and down went the last,",
+      "and all of the ones between.",
+      "Don’t count the beds, don’t count the beds,",
+      "don’t ask what the counting means.",
+      "Sleep, little sun, and sleep, little sun,",
+      "the lamps are lit beneath your faces,",
+      "and they’ll tell us when it’s done."
+    ],
+    "by": "The rhyme, as the Emperor’s grandmother had it",
+    "ask": "How many beds are in the rhyme? The Emperor’s grandmother used to count them on her fingers. She needed both hands."
+  }
+]

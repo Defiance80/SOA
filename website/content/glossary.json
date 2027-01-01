@@ -158,7 +158,7 @@
       },
       {
         "term": "Volshe",
-        "text": "The Eliants’ own creed, older than the empire’s faith and counted a heresy by it. It teaches that a gift of the mind is a debt owed outward."
+        "text": "The Eliants’ own creed, counted a heresy by the empire’s priests. It teaches that the unknown is not wicked, that everything is vibration, and that a gift of the mind is a debt owed to other people. A bowl of water by the door is its old sign."
       },
       {
         "term": "Utiltans",
@@ -166,7 +166,7 @@
       },
       {
         "term": "Polkism",
-        "text": "The empire’s faith, half science and half spirit, founded on the word of Polk. It has a hymn for the greater sun and an opinion on everyone else’s beliefs."
+        "text": "The empire’s faith, half science and half spirit, founded on the word of Polk. Its priests call Polk a law and not a god. Its temples were schools first, and the first engineers came out of them."
       },
       {
         "term": "Sword Priests of the Volshe",
@@ -187,6 +187,34 @@
       {
         "term": "War of the Black Queen",
         "text": "Also called the Renegade Wars. Queen Nazir of Utilta turned on Uwell, and Khalderis died of it. Utilta has kept its gates shut ever since."
+      },
+      {
+        "term": "Apostles, the five",
+        "text": "They were given Polk’s teaching to carry. The empire says they made the world safe. No scripture says from what."
+      },
+      {
+        "term": "Hearthkeeping",
+        "text": "A quiet teaching that mothers pass to their children, often without telling them its name. It is careful about which songs are sung to the sleeping."
+      },
+      {
+        "term": "Ringbound, the",
+        "text": "People of Uwell who do nothing alone. They share force the way others share healing, and hold that no one can call up that current alone."
+      },
+      {
+        "term": "Stonecant, the",
+        "text": "The old words, chanted exactly as they were cut. Its cord-keepers will not change a syllable to make it kinder, and will not say what it describes."
+      },
+      {
+        "term": "Veil, the",
+        "text": "What lies between the living world and whatever is on the other side of it. Uwell blesses by it. It can wear thin, and it can tear."
+      },
+      {
+        "term": "Word, the",
+        "text": "The one true teaching, which every faith in the empire swears it kept. The oldest Eliant fragments say it was broken into pieces on purpose."
+      },
+      {
+        "term": "Zeminists",
+        "text": "Followers of Zemaeus, who need neither temple nor machine. They still the flesh, slow the heart, and balance the five that make a person: earth, water, fire, air and ether."
       }
     ]
   },
@@ -264,7 +292,7 @@
       },
       {
         "term": "Zorda",
-        "text": "A sealed legacy of ancient knowledge and power, said to open only to three Keys scattered long ago across the world."
+        "text": "The old teaching that the faiths of Eloquence argue over, and a sealed legacy of ancient knowledge and power, said to open only to three Keys scattered long ago across the world."
       },
       {
         "term": "Field of force",
