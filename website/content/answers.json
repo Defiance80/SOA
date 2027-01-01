@@ -107,8 +107,8 @@
   ],
   "guide": [
     {
-      "q": "What world is this a guide to?",
-      "a": "Eloquence. It has two suns, one moon, and nations on the ground, under it and up in the sky. You can see most of it on [the map](world.html)."
+      "q": "I like a mystery. What should I look up first?",
+      "a": "Try the Indextos, who vanished long before the Eliant Wars and left ruins no one living can read. Then [Ari-Sapeia](places.html#ari-sapeia), the land behind a storm that never breaks, and the [Black Queen](lore.html), whose name Utilta struck out."
     },
     {
       "q": "I’m brand new. Where should I start?",
@@ -223,6 +223,10 @@
     {
       "q": "What is the difference between Polk and Volshe?",
       "a": "Polk gives frightened people an order they can hold, and a wall around it. Volshe says the unknown is not wicked just because nobody has understood it yet. Klemnar had a saying that wisdom was keeping both, and paying what that costs."
+    },
+    {
+      "q": "Which faith is the oldest?",
+      "a": "Nobody has settled it. The [Starborn](#starborn) kept older gods before there was a Word of Polk. In the Nirarch, the early northern tribes worshipped the robed figures cut into the cliffs, the ones now called the [Sleeping Gods](#sleeping-gods)."
     }
   ]
 }

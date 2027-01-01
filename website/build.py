@@ -153,7 +153,7 @@ MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Find out what kind of book it is, and what to read first."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Sky-ships, cold seas, wild beasts, and faiths far older than the empire’s."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
@@ -901,7 +901,7 @@ def guide_entries():
     rows += [("Houses", h["name"], h["text"][0], f'houses.html#{h["id"]}') for h in houses + other_houses]
     for land in places:
         rows.append(("Places", land["name"], land["text"][0], f'places.html#{land["id"]}'))
-        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "Its name is drawn on the map."), f'places.html#{t["id"]}') for t in land["places"]]
+        rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "Find it on the map."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
     rows += [("Beasts", b["name"], f'{b["facts"][0][1]}. {b["text"][0]}', f'bestiary.html#{b["id"]}') for b in beasts["named"]]

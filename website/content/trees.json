@@ -1304,7 +1304,7 @@
     "sealed": true,
     "name": "Sealed",
     "note": "Nobody in Quandrum knows a name",
-    "text": "Ask, and you will get a blank look."
+    "text": "The house name means Eternal Flame."
    }
   ]
  },
@@ -1323,7 +1323,7 @@
     "sealed": true,
     "name": "Sealed",
     "note": "No one has come back with a name",
-    "text": "Sailors tell stories about the house, and not one of them has a name in it."
+    "text": "The house is said to rule behind a storm that never breaks."
    }
   ]
  },
@@ -1342,7 +1342,7 @@
     "sealed": true,
     "name": "Sealed",
     "note": "Ask in Karkadann. Ask quietly",
-    "text": "The family does not discuss it."
+    "text": "They do not say where the name came from."
    }
   ]
  }
