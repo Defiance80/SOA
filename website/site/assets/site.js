@@ -53,9 +53,10 @@ if (!calm && !$('.map')) {
   requestAnimationFrame(step);
 }
 
-/* ---------- Characters: pick one from the row ---------- */
+/* ---------- Characters: pick one from the row, press an arrow, or slide with a thumb ---------- */
 if ($('.stage')) {
-  const people = $$('.person'), links = $$('.roster a');
+  const stage = $('.stage'), people = $$('.person'), links = $$('.roster a');
+  const at = () => people.findIndex(p => p.classList.contains('on'));
   const show = (id, focus) => {
     const i = people.findIndex(p => p.id === id);
     if (i < 0) return false;
@@ -82,13 +83,55 @@ if ($('.stage')) {
     const id = a.getAttribute('href').slice(1);
     show(id);
     history.replaceState(null, '', '#' + id);
-    if (innerWidth <= 900) $('.stage').scrollIntoView();
+    if (innerWidth <= 900) stage.scrollIntoView();
   }));
+
+  // Fetch the two people next door ahead of time, so the next one is there the moment you ask.
+  const beside = n => people[(at() + n + people.length) % people.length];
+  const ready = () => [1, -1].forEach(n => $$('.whole,.place', beside(n)).forEach(p => { new Image().src = p.src; }));
+  // One step along the row: 1 is the next person, -1 the one before. After the last comes the first again.
+  const step = n => {
+    const id = beside(n).id;
+    stage.style.setProperty('--from', n * 50 + 'px');       // the new person comes in from the side you are heading for
+    show(id);
+    history.replaceState(null, '', '#' + id);
+    ready();
+    if (stage.getBoundingClientRect().top < -innerHeight * .4) stage.scrollIntoView();   // reading far down: go back up to the picture
+  };
+  $('.turn.on', stage).addEventListener('click', () => step(1));
+  $('.turn.back', stage).addEventListener('click', () => step(-1));
+  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+
+  // Sliding. site.css lets the browser keep up-and-down scrolling and pinching on the stage, and hands sideways movement to us.
+  let down = null, slid = false;
+  const drop = () => { if (down) { down.el.style.translate = down.el.style.opacity = ''; down = null; } };
+  stage.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return drop();                         // a second finger means a pinch
+    slid = false;
+    if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY, t: e.timeStamp, el: $('.portrait', people[at()]) };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!down) return;
+    const x = e.clientX - down.x;
+    if (!slid && (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - down.y))) return;
+    slid = true;
+    down.el.style.translate = x + 'px 0';                    // the picture follows the thumb
+    down.el.style.opacity = Math.max(.25, 1 - Math.abs(x) / innerWidth);
+  });
+  stage.addEventListener('pointerup', e => {
+    if (!down) return;
+    const x = e.clientX - down.x, quick = Math.abs(x) / (e.timeStamp - down.t) > .4;
+    drop();
+    if (slid && (Math.abs(x) > 70 || quick)) step(x < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', drop);
+  // A slide that starts on a button must not press it as well.
+  stage.addEventListener('click', e => { if (slid && e.detail) { e.preventDefault(); e.stopPropagation(); } slid = false; }, true);
+
   addEventListener('keydown', e => {
     if (e.target.matches('input') || !$('.stage').offsetParent || !/^Arrow(Left|Right)$/.test(e.key)) return;
-    const now = people.findIndex(p => p.classList.contains('on'));
-    const next = (now + (e.key === 'ArrowRight' ? 1 : people.length - 1)) % people.length;
-    links[next].click(); links[next].focus({ preventScroll: true });
+    const next = (at() + (e.key === 'ArrowRight' ? 1 : people.length - 1)) % people.length;
+    links[next].click(); links[next].focus({ preventScroll: true }); ready();
   });
 }
 
