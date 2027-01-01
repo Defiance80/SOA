@@ -2,8 +2,8 @@
  "dakshad": {
   "history": [
    "House Dakshad is eight hundred years old and has spent most of that time pretending to be plain. Its founder, Kavis, was a diplomat who brought warring clans to one table and kept the ears of the old embassies.",
-   "The habit of listening stayed in the blood. In the Eliant Wars it was Lady Eshvara who found out what the enemy planned. In the War of the Black Queen a Dakshad carried the family’s two Accronium swords to Uwell. Utilta called him a hero. Uwell called him a pillager. The house came home wealthy, and every heir since has inherited the burden with the blades.",
-   "Mandu turned it into a soldier’s house. He liked to say he was the first Dakshad in eight centuries to be caught listening, and so the first who had to take up a sword."
+   "The habit of listening stays in the blood. Lady Eshvara was a spymaster in the Eliant Wars. Another heir carried the family’s two Accronium swords, and the matched blades are still in the house.",
+   "Under Lord General Mandu Dakshad it is a soldier’s house, and the home of two sons he found in the Nirarch Mountains."
   ],
   "people": [
    {
@@ -40,7 +40,7 @@
     "tie": "distant",
     "name": "Lady Eshvara",
     "note": "Spymaster in the Eliant Wars",
-    "text": "She took rebel networks apart, and was known for a cold head and grey choices."
+    "text": "A spymaster, known for a cold head and grey choices."
    },
    {
     "id": "bearer",
@@ -54,7 +54,7 @@
     "tie": "distant",
     "name": "Rhavan Dakshad",
     "note": "The heir who bore the swords",
-    "text": "The Dakshad of the War of the Black Queen: a hero in Utilta and a pillager in Uwell. His two matched blades are still in the house."
+    "text": "He bore the family’s two matched blades. Utilta calls him a hero, and Uwell calls him a pillager."
    },
    {
     "id": "ilvane",
@@ -80,7 +80,7 @@
     "tie": "distant",
     "name": "Lord Tovan Dakshad",
     "note": "Mandu’s grandfather",
-    "text": "He swore he could read the writing on the swords: “What a man keeps for himself is buried with him. What he gives away goes on walking.”"
+    "text": "He swore he could read the writing on the swords."
    },
    {
     "id": "tamsira",
@@ -105,7 +105,7 @@
     ],
     "name": "Lord Jyvar Dakshad",
     "note": "Mandu’s father",
-    "text": "Another Lord General once told Mandu it was a shame how things ended with him. Mandu did not reply."
+    "text": "Head of the house before his son."
    },
    {
     "id": "imara",
@@ -130,7 +130,7 @@
     ],
     "who": "mandu",
     "note": "Lord General of Utilta",
-    "text": "Head of the house. He rode into the Nirarch Mountains and came home with two sons."
+    "text": "Head of the house, and father of two sons he found in the Nirarch Mountains."
    },
    {
     "id": "aelayla",
@@ -141,7 +141,7 @@
     "wed": "mandu",
     "who": "aelayla",
     "note": "Born to House Vasari",
-    "text": "She married him for the questions he asked at the back of her lectures: never who won, always who wrote down the names."
+    "text": "A scholar who cares less about who won a war than about who wrote down the names."
    },
    {
     "id": "aesir",
@@ -178,7 +178,7 @@
  "sulph": {
   "history": [
    "The Sulphs were small nobility until the Eliant Wars, when Darion Sulph held Utilta’s eastern border and would not be moved off it. The throne made him Lord Commander and gave him land. His family has been giving the army generals ever since.",
-   "They are loyal, and hard to frighten. Bandar’s wife Narissa was an Eliant healer who built clinics in the low wards, on the unfashionable idea that her people were people. She died in her clinic on the night Orma runners raided it. The twins were nine."
+   "They are loyal, and hard to frighten. General Bandar Sulph leads the house now, and his twins Askan and Naska carry its name."
   ],
   "people": [
    {
@@ -242,7 +242,7 @@
     ],
     "name": "Davorin Sulph",
     "note": "Bandar’s brother, a retired quartermaster",
-    "text": "He lives in a small manor above the northern terraces, and still has an old south-road map from his quartermaster years.",
+    "text": "He lives in a small manor above the northern terraces.",
     "tie": "distant"
    },
    {
@@ -268,7 +268,7 @@
     "wed": "bandar",
     "name": "Narissa Sulph",
     "note": "Eliant healer",
-    "text": "A scholar of biotech who taught collared Eliants to read their own charts. Everyone liked her, which was half her trouble."
+    "text": "A scholar of biotech, known for her clinics in the low wards."
    },
    {
     "id": "askan",
@@ -302,8 +302,8 @@
  },
  "rolt": {
   "history": [
-   "The Rolts were not born to the throne. They were voted onto it. When the Black Queen fell and House Nazir fell with her, the twelve founding houses sat down under the Founders’ Compact, one vote to a house, and chose a Rolt. They have chosen a Rolt every time since. The last three emperors were all named Fenice: grandfather, father and son.",
-   "The lion over the family vault is the size of a pony. There are Rolt cousins on the council and a Rolt nephew among the emperor’s knights, but only one child on the throne’s side of the family, and she prefers a sword to a speech."
+   "House Rolt holds the throne under the Founders’ Compact, which gives the twelve founding houses one vote each over an empty chair. The last three emperors were all named Fenice: grandfather, father and son.",
+   "The lion over the family vault is the size of a pony. There are Rolt cousins on the council and a Rolt nephew among the emperor’s knights. The Emperor’s daughter prefers a sword to a speech."
   ],
   "people": [
    {
@@ -353,7 +353,7 @@
     ],
     "name": "Fenice Rolt the Second",
     "note": "The old emperor, Fenice’s father",
-    "text": "He and his Empress opposed the match when their son was engaged to Aelayla. Aelayla remembers his Chancery: it held her in the cells beneath its steps four times."
+    "text": "Emperor before his son."
    },
    {
     "id": "mother",
@@ -364,7 +364,7 @@
     "wed": "old",
     "name": "Empress Sabelle Rolt",
     "note": "Fenice’s mother",
-    "text": "She thought her son eccentric, and never knew enough to say how."
+    "text": "Empress beside Fenice the Second."
    },
    {
     "id": "sister",
@@ -443,7 +443,7 @@
     "tie": "distant",
     "name": "Lord Cassian Rolt",
     "note": "Fenice’s second cousin, Advisor for the Interior",
-    "text": "He had a minor seat and an excellent memory, and found the memory was worth more. He knows the twelve houses as a vintner knows his cellar."
+    "text": "Advisor for the Interior, with an excellent memory. He knows the twelve houses as a vintner knows his cellar."
    },
    {
     "id": "tavin",
@@ -481,14 +481,14 @@
     "near": "madalene",
     "name": "Liora",
     "note": "Madalene’s cousin, from Faint",
-    "text": "Her mother is Dayla’s sister, who married into Faint to end a quarrel about a river. Liora has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
+    "text": "Dayla’s niece. She has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
    }
   ]
  },
  "aisech": {
   "history": [
-   "When the War of the Black Queen ruined the land above Uwell, somebody had to gather the people who were left. The Aisech did. They brought the survivors together underground, set the mines to work and gave the dark a law.",
-   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. The house has kept its people alive with hard bargains, and it knows what they cost. Madam Nidus sits in the cobra now. She had a husband once, and he died."
+   "The Aisech rule Uwell, the country under the rock. They gave its people mines to work and a law to live by.",
+   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. Madam Nidus sits in it now. The house keeps its people alive with hard bargains, and it knows what they cost."
   ],
   "people": [
    {
@@ -499,7 +499,7 @@
     ],
     "name": "The first Matriarchs",
     "note": "Names not recorded",
-    "text": "They held the survivors together and built a country under the rock."
+    "text": "They built a country under the rock."
    },
    {
     "id": "nidus",
@@ -558,8 +558,8 @@
  "altheron": {
   "history": [
    "Five generations ago a woman named Sethra Altheron built the Damascus Council’s eyes out of nothing. She was its First Minister of Espionage. Its spies still learn her sayings by heart, and most of them have no idea whose they are.",
-   "Her great-grandson Eryas decided that a house which knew everything the Council knew ought to be the Council. He failed. They walked him through Karkadann in chains on a market day, took back the titles and the seat, and left the family its black fortress in the crags, so that every child in the city could look up and point.",
-   "In the crags the Altherons rebuilt the only way left to them, in the shadows, with quiet favors and a science of their own. Their children are raised on combat, secrets and the training of the mind. Damascus’s other nobles fear them and do not invite them to dinner."
+   "The house has no seat on the Council today. It keeps a black fortress in the crags above Karkadann, where every child in the city can look up and point.",
+   "Its children are raised on combat, secrets and the training of the mind. Damascus’s other nobles fear the Altherons and do not invite them to dinner."
   ],
   "words": "A house that has been thrown down can never be loved again. It can only be needed.",
   "by": "Lysira Altheron, to her grandson",
@@ -598,8 +598,8 @@
      "between"
     ],
     "name": "Eryas Altheron",
-    "note": "The failed rebel",
-    "text": "Sethra’s great-grandson. He tried to overthrow the Council and was led through Karkadann in chains. The family remembers him as a visionary, and as a warning."
+    "note": "Visionary of the house",
+    "text": "Sethra’s great-grandson. The family remembers him as a visionary, and as a warning."
    },
    {
     "id": "lysira",
@@ -613,7 +613,7 @@
     "tie": "distant",
     "name": "Lysira Altheron",
     "note": "Inventor and visionary",
-    "text": "Veskar’s grandmother, who raised him. She worked at a bench in the fortress cellar, and Damascus’s secret agents still use what she made."
+    "text": "Veskar’s grandmother, who raised him. Damascus’s secret agents still use what she made."
    },
    {
     "id": "parent",
@@ -639,14 +639,14 @@
     ],
     "who": "veskar",
     "note": "Head of the house",
-    "text": "The most gifted Altheron in generations, and the one who put the name back in people’s mouths."
+    "text": "The most gifted Altheron in generations."
    }
   ]
  },
  "vasari": {
   "history": [
-   "Vasari means something like those who keep the light lit, in the old Eliant speech. They are a house of copyists, archivists and, in Aelayla’s words, argumentative old women. They came out of Profront with the books when everything else burned.",
-   "Centuries later, Utilta sent a man over the frozen lakes to Fame with a purse, and paid for Eliant scholars by the head. Zahra Vasari walked her small daughter across the ice. Her husband carried the books. He framed the bill of sale and hung it where dinner guests had to read it."
+   "Vasari means something like those who keep the light lit, in the old Eliant speech. They are a house of copyists, archivists and, in Aelayla’s words, argumentative old women.",
+   "Their line goes back to the keepers of Profront, and their books are older than most countries."
   ],
   "people": [
    {
@@ -682,7 +682,7 @@
     "wed": "zahra",
     "name": "Kael Vasari",
     "note": "Scholar of the old texts",
-    "text": "Aelayla’s father, who carried the books over the ice and kept the receipt."
+    "text": "Aelayla’s father, and keeper of the family’s books."
    },
    {
     "id": "aelayla",
@@ -696,7 +696,7 @@
     ],
     "who": "aelayla",
     "note": "Scholar of the Lyceum",
-    "text": "Their daughter. She married into House Dakshad and brought the library with her."
+    "text": "Daughter of Zahra and Kael. She brought the library with her into House Dakshad."
    },
    {
     "id": "serai",
@@ -710,98 +710,47 @@
     "tie": "distant",
     "name": "Serai",
     "note": "Cousin, a physician",
-    "text": "Tried every remedy in Utilta at Zahra’s bedside."
+    "text": "The physician of the family."
    }
   ]
  },
  "nazir": {
   "history": [
-   "Before the lion there was the black sun. House Nazir wore the crown of Utilta, and its last queen ruled a nation of order and was beloved. Then, two hundred and fifty years ago, her clarity began to leave her. She made war on Uwell, and the city of Khalderis died of it.",
-   "Utilta shut its gates and struck her name. Uwell kept it. The Nazirs lost their titles, and those who were left were exiled or worse. With the throne empty, the founding houses sat down together and voted, and the crown went to House Rolt."
+   "Before the lion there was the black sun. House Nazir wore the crown of Utilta before House Rolt did.",
+   "Its last queen is the one Utilta calls the Black Queen. The city struck her name and remembers only the color. Why it did is a story for the books."
   ],
   "words": "The truth lies in the shadows.",
   "by": "Motto of House Nazir",
   "people": [
    {
-    "id": "azhar",
+    "id": "line",
     "at": [
-     0.5,
+     0,
      0
     ],
-    "name": "King Azhar Nazir",
-    "note": "Ruled before the Rolts",
-    "text": "Wore the crown of Utilta when the black sun still flew over it."
-   },
-   {
-    "id": "sefira",
-    "at": [
-     1.5,
-     0
-    ],
-    "wed": "azhar",
-    "name": "Queen Sefira Nazir",
-    "note": "Azhar’s wife",
-    "text": "The Black Queen’s grandmother."
-   },
-   {
-    "id": "zahir",
-    "at": [
-     1,
-     1
-    ],
-    "from": [
-     "azhar",
-     "sefira"
-    ],
-    "name": "King Zahir Nazir",
-    "note": "The last Nazir king",
-    "text": "Left his daughter a nation in good order."
-   },
-   {
-    "id": "amaris",
-    "at": [
-     2,
-     1
-    ],
-    "wed": "zahir",
-    "name": "Queen Amaris Nazir",
-    "note": "Zahir’s wife",
-    "text": "Mother of Naden and Kasim."
+    "name": "The Nazir line",
+    "note": "Names not recorded",
+    "text": "Someone has scratched out their faces."
    },
    {
     "id": "queen",
     "at": [
-     1,
-     2
+     0,
+     1
     ],
     "from": [
-     "zahir",
-     "amaris"
+     "line"
     ],
-    "name": "Queen Naden Nazir",
+    "tie": "distant",
+    "name": "Queen Nazir",
     "note": "The Black Queen",
-    "text": "The last of her house to rule. Utilta kept only the color."
-   },
-   {
-    "id": "line",
-    "at": [
-     2,
-     2
-    ],
-    "from": [
-     "zahir",
-     "amaris"
-    ],
-    "name": "Kasim Nazir and his family",
-    "note": "Naden’s brother, exiled",
-    "text": "Stripped of their titles when the Queen fell. Someone has scratched out their faces."
+    "text": "The last of her house to wear the crown."
    }
   ]
  },
  "halle": {
   "history": [
-   "Corwin Halle’s grandfather built the family fortune out of three trade routes and a good marriage. Raijeen worked that out in his head and said it aloud.",
-   "Two of those three routes run through Eliant brokers in the Lower City, which is not a thing House Halle brings up at dinner."
+   "Merchant money in good coats. The family fortune rests on three trade routes and a good marriage."
   ],
   "people": [
    {
@@ -837,7 +786,7 @@
     ],
     "name": "Lord Marcel Halle",
     "note": "Corwin’s father",
-    "text": "A lord with creditors."
+    "text": "Head of the house."
    },
    {
     "id": "odette",
@@ -848,7 +797,7 @@
     "wed": "father",
     "name": "Lady Odette Halle",
     "note": "Corwin’s mother",
-    "text": "She married a lord with creditors."
+    "text": "She married into the merchant house."
    },
    {
     "id": "corwin",
@@ -862,14 +811,14 @@
     ],
     "name": "Corwin Halle",
     "note": "Student at the Academy",
-    "text": "He picked on someone smaller at the Academy, and met Raijeen."
+    "text": "A merchant lord’s son, with the manners of one."
    }
   ]
  },
  "ashar": {
   "history": [
    "The children of Ashar are trained from birth in two things at once, the mind and the blade, because the house believes that real strength comes when knowledge guides the hand. The flame on the crest sits in a spiral, for learning that goes round and is renewed.",
-   "Coming of age means passing the Flame Trials. The house is said to have kept a vast archive. Where it stood, and who is left, nobody in Quandrum knows enough to ask."
+   "Coming of age means passing the Flame Trials. The house is said to have kept a vast archive, and nobody in Quandrum knows where it stood."
   ],
   "people": [
    {
@@ -907,7 +856,7 @@
  "senae": {
   "history": [
    "The name carries weight in the trade and politics of Damascus. It is newer there than the great old houses, and it climbed faster than any of them.",
-   "There is a reason the family does not discuss its beginnings. Very few people know it, and they guard it well."
+   "The family does not discuss its beginnings."
   ],
   "people": [
    {
