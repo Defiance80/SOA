@@ -273,10 +273,12 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .small{float:right;width:210px;aspect-ratio:4/5;object-fit:cover;margin:4px 0 12px 24px}
 
 /* characters */
-.stage{position:relative;isolation:isolate;overflow:hidden;background:var(--void)}
-.person{position:relative;isolation:isolate;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;column-gap:20px;padding:0 max(var(--gutter),calc(50vw - 700px));min-height:max(620px,calc(100svh - 74px - 158px));outline:0;overflow:hidden}
+.stage{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--void)}
+.person{position:relative;isolation:isolate;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;column-gap:20px;padding:0 max(var(--gutter),calc(50vw - 700px));min-height:max(620px,calc(100svh - 74px - 158px));outline:0;overflow:hidden;overflow:clip}
 .js .person{display:none}.js .person.on{display:grid}
-.js .stage{touch-action:pan-y pinch-zoom}html:not(.js) .stage .turn{display:none}.stage .turn{top:42%;right:max(10px,calc(50vw - 776px))}.stage .turn.back{right:auto;left:max(10px,calc(50vw - 776px))}
+/* On the picture a sideways thumb means "next character", and two thumbs do nothing ("Look closer" enlarges it), so the page can't end up zoomed in by accident. */
+/* If the page is zoomed in, the browser gets every gesture back, so you can move around and zoom out again. */
+.js .stage{touch-action:pan-y pinch-zoom}.js .portrait,.js .stage .turn{touch-action:pan-y}.js.zoomed .stage,.js.zoomed .portrait,.js.zoomed .stage .turn{touch-action:auto}.roster{touch-action:manipulation}html:not(.js) .stage .turn{display:none}.stage .turn{top:42%;right:max(10px,calc(50vw - 776px))}.stage .turn.back{right:auto;left:max(10px,calc(50vw - 776px))}
 @media(min-width:901px) and (max-width:1240px){.stage .turn{width:42px;height:42px;right:5px}.stage .turn.back{left:5px}}
 .place{position:absolute;inset:-20px;width:calc(100% + 40px);max-width:none;height:calc(100% + 40px);object-fit:cover;object-position:50% 34%;z-index:-3;filter:brightness(.5) saturate(.8) blur(3px)}
 .person::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(42% 62% at 28% 46%,color-mix(in srgb,var(--light) 62%,#0000),#0000 72%),linear-gradient(90deg,#050b0900 30%,#050b09cc 74%),linear-gradient(#050b0900 60%,#050b09)}
