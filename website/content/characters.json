@@ -20,7 +20,7 @@
       "Aesir trusts nothing he hasn’t taken apart with his own hands. He would argue with a theorem, pick a lock or start a fight to learn how it works, and the pits of the Ninth know him as Aesir the Red."
     ],
     "quote": "Do you ever feel like everything they taught us is a map with half its roads painted over?",
-    "faith": "Asked if he had become a man of the order in Uwell, he said no. Then he explained its Veil better than a priest could"
+    "faith": "Raised between Polk and Volshe, and he argues with both"
   },
   {
     "id": "raijeen",
@@ -83,7 +83,7 @@
     "gift": "Bio Projection",
     "bio": [
       "Somebody taught him courtesy, and somebody else taught him the sword. He will use both on you in the same breath, and apologize for one of them.",
-      "Who he is, and who sent him, is a question for the second book."
+      "You will find him in the second book. The rest is his to tell."
     ],
     "quote": "Then maybe gods were doctors once. Or doctors were gods, to the people they mended."
   },
@@ -105,9 +105,9 @@
     "gift": "Sword Master",
     "bio": [
       "Thirty years a soldier, and careful with every word he gives the throne. He rode into the Nirarch Mountains after a horde of Beastmen and came home with two sons.",
-      "What he found there he told to the Emperor alone."
+      "At home he is a husband and a father. In the field he is the man other soldiers look for when the noise starts."
     ],
-    "quote": "Someone meant for them to be found by another hand, in another hour. We were neither.",
+    "quote": "Keep yourself on the far side of trouble, son. Trouble looks for someone to carry it home.",
     "faith": "The word of Polk, spoken over his dead"
   },
   {
@@ -150,7 +150,7 @@
     "gift_kind": "Skill",
     "gift": "Archery",
     "bio": [
-      "She met the brothers in an Academy line and had an opinion ready. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
+      "She has an opinion ready before you finish your sentence. Naska knows which streets are safe, whose palm to grease and which silences are traps.",
       "She fights with a bow, stands her ground, and seldom lets a foolish sentence finish."
     ],
     "quote": "A man being laughed at goes one of two ways. He keeps shouting, or he starts counting."
@@ -176,7 +176,7 @@
       "Older than Naska by a quarter of an hour. He maps the streets, keeps the count and stands wherever the line is thinnest.",
       "He is Raijeen’s closest friend, and the only person who tells him when he has misread a room."
     ],
-    "quote": "I will have to choose between the plan and you. I already know what I will choose, and other people may die for it.",
+    "quote": "Let’s see how the equation feels with the numbers put right.",
     "faith": "Polk, learned the way a boy learns to stand when a general enters"
   },
   {
@@ -290,9 +290,9 @@
     "gift": "Strategy, played over decades",
     "bio": [
       "Madam Nidus holds a country the surface believes is dead. Her throne is black basalt wound with silver serpents, and she fills the hall before she speaks.",
-      "House Aisech has carried Uwell’s rule for generations. She knows what that has cost, and who is still owed."
+      "House Aisech has carried Uwell’s rule for generations. She rules by patience, and she plans in decades."
     ],
-    "quote": "I have buried two hundred and six of you. I know every one of your mothers’ names. Shall I begin saying them?",
+    "quote": "In Uwell, my dear, even family must sleep with one eye open.",
     "faith": "Kept to herself. In anger she has sworn by “every buried god”"
   },
   {
@@ -335,8 +335,8 @@
     "gift_kind": "Skill",
     "gift": "Brute strength, helped along by biotech",
     "bio": [
-      "Master Guardsman to Madam Nidus, and the man she trusts to keep Uwell safe. He is six foot eight, and the center of every room he drinks in.",
-      "His men love him, and he has seen to it. The laughter is a performance, and it can stop in an instant."
+      "Master Guardsman to Madam Nidus, and the head of her guard. He is six foot eight, and the center of every room he drinks in.",
+      "He laughs loudly, drinks with his men and carries a blade most people could not lift."
     ],
     "quote": "If you heard the rumors, they’re probably true."
   },
@@ -359,7 +359,7 @@
     "bio": [
       "Born in the black fortress above Karkadann, to a great name with no friends left. His grandmother Lysira raised him there, looking down on the city that had shamed his family, and taught him that a fallen house is never loved again. It can only be needed.",
       "So he made himself needed. He has a plain face that nobody can describe an hour later, a low voice, and endless patience. He collects what people want hidden and sells it back to them slowly. The men who run Utilta’s underworld check who is listening before they say his name.",
-      "He is as good with a blade as he is with a secret, and he would rather you never found out. He has a weakness for pears. He has been looking for something for a long time, and he is close."
+      "He is as good with a blade as he is with a secret, and he would rather you never found out. He has a weakness for pears."
     ],
     "quote": "Strength is common. Give me enough coin and I can purchase a thousand strong men."
   },
@@ -383,7 +383,7 @@
       "He folds free cities into one hand, and he has not lost a war he started. He prefers not to start them. Money is quieter.",
       "His soldiers are made to read his Doctrine from end to end. The ram on the cover is the only picture in it."
     ],
-    "quote": "I don’t make soldiers, Dakshad. Soldiers are cheap. I make what soldiers pray to."
+    "quote": "Never send an army where a purse would serve."
   },
   {
     "id": "corvis",
@@ -425,8 +425,8 @@
     "gift_kind": "Skill",
     "gift": "Influence, bought quietly",
     "bio": [
-      "Half the Academy rests on her gifts, and nobody can name one person she owes a favor. Mandu has never trusted wealth that quiet.",
-      "She pays to have gifted children found early. Ask yourself what for."
+      "Half the Academy rests on her gifts, and nobody can name one person she owes a favor.",
+      "Money is her only weapon, and she spends it quietly."
     ],
     "quote": "Men who pay perfectly and are never seen aren’t being generous. They’re keeping accounts we haven’t been shown."
   }

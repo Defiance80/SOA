@@ -91,27 +91,27 @@ NEXT = {
     "places": ("A border post is the last place a country admits that it ends.", "Zahra Vasari, Notes Toward an Honest Map",
                ("faiths", "See what each land believes"), ("houses", "See the houses")),
     "characters": ("Blood decides only who a soul begins its life beside; it has never once decided who that soul will die for.", "Ysolde Marran, Elder of the Eliant Enclave",
-                   ("gallery", "Watch Episode 1"), ("books", "See the books")),
+                   ("gallery", "Watch Episode 1"), ("books", "Get the Books")),
     "houses": ("Every alliance is a marriage, and every marriage contract has a clause about the children.", "Lord Cassian Rolt, on the Founders’ Compact",
                ("characters", "Meet the characters"), ("lore", "Read the history")),
     "weapons": ("Temper two blades in one fire; they will still take two different edges.", "Sefu Adaka, Cradle-Master of the Eliant Enclave",
                 ("characters", "See who carries them"), ("vehicles", "See the vehicles")),
     "vehicles": ("A carriage at night is a confessional with wheels.", "Ezzar, keeper of the East Line",
-                 ("gallery", "Watch Episode 1"), ("books", "See the books")),
+                 ("gallery", "Watch Episode 1"), ("books", "Get the Books")),
     "bestiary": ("Off the path, the forest stops being a place and becomes an appetite.", "Cut into the leaning waystone at the forest’s edge",
                  ("vehicles", "See what flies above them"), ("places", "Read about every land")),
     "lore": ("Burn a library and you have only taught its readers to memorize.", "Abeni Rho, Lantern-Scribe of Profront",
-             ("books", "See the books"), ("faiths", "Meet the faiths")),
+             ("books", "Get the Books"), ("faiths", "Meet the faiths")),
     "faiths": ("Polk made his Apostles, and his Apostles made the world safe. No scripture says from what.", "Note in the margin of a Polkist primer, hand unknown",
-               ("books", "See the books"), ("lore", "Read the history")),
+               ("books", "Get the Books"), ("lore", "Read the history")),
     "guide": ("What a clerk never writes down, no one born after him can grieve.", "Pell Arro, copyist of the Chancery records",
               ("books", "Start with Book One"), ("faiths", "Meet the faiths")),
     "gallery": ("Watch where the lamp-glow slides away, and you will have found what the lamp has no name for.", "Hesper Ondo, Optics Master of the Utiltan Lyceum",
-                ("books", "See the books"), ("characters", "Meet the characters")),
+                ("books", "Get the Books"), ("characters", "Meet the characters")),
     "listen": ("A library is a city that agreed to remember.", "Catalogue of the Great Library of Khalderis",
-               ("books", "See the books"), ("gallery", "Watch Episode 1")),
+               ("books", "Get the Books"), ("gallery", "Watch Episode 1")),
     "author": ("Plant a fig for your grandchildren, the terraces say. You will only ever sit in shade by the grace of whoever planted yours.", "Gardeners’ proverb of the western terraces",
-               ("books", "See the books"), ("characters", "Meet the characters")),
+               ("books", "Get the Books"), ("characters", "Meet the characters")),
     "genesis": ("A tomb shut from without keeps the living out. A tomb shut from within was keeping a promise.", "Archivist Temi Ossa, on a rubbing taken in the Nirarch",
                 ("listen", "Hear scenes from Book One"), ("characters", "Meet the characters")),
     "parasites": ("Whatever you feed in the dark will learn your footsteps. Be careful what learns them.", "Nursery saying of the lower districts, Shadewalk",
@@ -123,7 +123,7 @@ NEXT = {
     "books": ("Every empire keeps two archives: the one it shows its children, and the one it shows no one.", "Carved above the Chancery’s lower stacks, Solspire",
               ("characters", "Meet the characters"), ("listen", "Hear scenes read aloud")),
     "blog": ("Up the hill they ask whose son you are. Down the hill they ask what you can carry.", "Saying of Utilta’s Lower City",
-             ("characters", "Meet the characters"), ("books", "See the books")),
+             ("characters", "Meet the characters"), ("books", "Get the Books")),
 }
 
 # The menu at the top: a heading, then the pages that drop down under it. No heading means a plain link.
@@ -153,7 +153,7 @@ MORE = [
     ("genesis", "Genesis of Two Sons", "Genesis of Two Sons, Book One | Shadows of Ascension",
      "Two boys are found asleep in a tomb sealed from the inside. Genesis of Two Sons is Book One of Shadows of Ascension, a dark fantasy by Cory Austin."),
     ("parasites", "Parasites & Prophecies", "Parasites & Prophecies, Book Two | Shadows of Ascension",
-     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. Children are vanishing, and the cure for sale is a poison. No spoilers."),
+     "Parasites & Prophecies is Book Two of Shadows of Ascension by Cory Austin. See who is in it, what kind of book it is, and what to read first."),
     ("film-khalderis", "Khalderis: The Black Queen", "Khalderis: The Black Queen, a dark fantasy short film",
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
@@ -1038,6 +1038,12 @@ def hardcover(book):
             f'<p><a class="plaque lit" href="{sold["link"]}">Buy the hardcover</a></p></div></div>')
 
 
+def buy_now():
+    """The two buy buttons at the top of the books page, so "Get the Books" opens on a way to get them."""
+    sold = [(name, shop["book_patch"][book]) for book, name in (("book-1", "Book One"), ("book-2", "Book Two")) if shop["book_patch"][book]]
+    return f'<p class="buy">{"".join(f"""<a class="plaque lit" href="{b["link"]}">Buy {name}, {money(b["price_cents"])}</a>""" for name, b in sold)}</p>' if sold else ""
+
+
 def map_for_sale():
     """The map's own part of the books page. Left out until the map can be ordered."""
     if not offers("map"):
@@ -1112,8 +1118,6 @@ BLOCKS = {
     "theatre": theatre(),
     "watch_khalderis": watch(film_on("film-khalderis")),
     "watch_thought": watch(film_on("film-thought")),
-    "cast_genesis": cast("aesir", "raijeen", "mandu", "aelayla", "naska", "askan"),
-    "cast_parasites": cast("aesir", "raijeen", "madalene", "khataar", "nidus", "borum"),
     "cast_khalderis": cast("aesir", "khataar"),
     "cast_thought": cast("madalene", "aesir", "raijeen"),
     "scenes_to_hear": scenes_to_hear(),
@@ -1134,6 +1138,7 @@ BLOCKS = {
     "guide": guide(),
     "story_steps": story_steps(),
     "seal_row": seal_row(),
+    "buy_now": buy_now(),
     "offer_1": hardcover("book-1") + offers("book-1-audio"),
     "offer_2": hardcover("book-2") + offers("book-2-audio"),
     "map_for_sale": map_for_sale(),
@@ -1144,7 +1149,7 @@ BLOCKS = {
     "tax_note": " before tax" if shop["sales_tax"] else "",
     "cancel_line": cancel_line(),
     "ship_where": ship_where(),
-    "books_call": "Pre-order the books" if shop["open"] else "See the books",
+    "books_call": "Get the Books",
     "shots": shots(),
     "own_weapons": own_weapons(),
     "blades": rack(armory["blades"]),
