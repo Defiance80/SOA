@@ -4,10 +4,10 @@
       "id": "orgonusapes",
       "name": "Orgonusapes",
       "tag": "The southern forest",
-      "alt": "A line of colossal silver-backed Orgonusapes walks through a misty forest, and a wagon on the stone road is smaller than the nearest one’s hand",
+      "alt": "A colossal Orgonusape with a heavy brow, lower tusks and silver-grey fur grips a tree and glares down at a broken wagon on a stone road, with two more behind it in the mist",
       "text": [
         "You feel an Orgonusape before you see it. The road shivers, then rests, then shivers again. Somewhere back in the green, a tree as thick as a house post snaps without much effort.",
-        "They walk on their knuckles in single file, heads low, black in the face and silver down the back. On the oldest, the silver has gone nearly white. Their eyes are small, and they use them. One will stop, turn its head, look at the people on the road for a long time, and decide.",
+        "They walk on their knuckles in single file, heads low. The face is black and creased, with a brow like a stone ledge and lower tusks that stand up past the lip. The fur hangs long and dark and turns silver down the back. On the oldest, the silver has gone nearly white. Their eyes are small, and they use them. One will stop, turn its head, look at the people on the road for a long time, and decide.",
         "Then it goes on walking. They have kept the same distance from that road for generations. You can ride through with a wagon of fruit and they won’t cross for it. Step off the stone, though, forty paces, maybe fifty, and you are in their house."
       ],
       "facts": [["Size", "The smallest stand twenty feet at the shoulder"], ["Moves", "On its knuckles, and upright when it means it"], ["Voice", "A bark you feel in your chest"], ["Stay alive", "Keep to the path"]],
@@ -18,25 +18,25 @@
       "id": "cattarhines",
       "name": "CattaRhines",
       "tag": "Far east of the southern forest",
-      "alt": "A CattaRhine stands upright on two legs in a forest clearing at dusk, with black bars on orange fur, folds of grey hide on its shoulders and one heavy horn",
+      "alt": "A CattaRhine leans on a shattered tree on its two hind legs, with cracked grey hide banded in rust and black, an orange mane, curved fangs and one great horn on its snout",
       "text": [
-        "A CattaRhine stands up. That is what people can’t get past. It rises on two thick legs and looks at you from over your head, and for a breath you take it for a man in armor.",
-        "The armor is its own hide. It lies in grey folds across the shoulders and the chest, heavy as harness plate. Everywhere the plates stop, the fur begins, burnt orange with black bars running through it. A single horn grows from the bridge of the nose, and below it are the long teeth of something that has never eaten grass.",
+        "A CattaRhine stands up. That is what people can’t get past. What you took for a boulder with moss on it rises on two thick legs, leans its weight on the nearest tree, and the tree breaks.",
+        "Its hide is grey and cracked, as thick as your hand is wide, and the color burns up through it in bands of rust and black, the way iron shows heat. Coarse orange hair breaks out along the neck and spine and runs down the forearms. The skull is long and low, with curved fangs in front. Over them stands one great horn, grown straight out of the bone of the snout.",
         "They keep to the far eastern side of the southern forest, where the weather suits them and there is enough to live on. Leave a CattaRhine alone, stay out of its ground, and it will usually let you go by."
       ],
-      "facts": [["Size", "Taller than any man"], ["Moves", "On two feet"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "Black bars on burnt orange, and one horn"], ["Stay alive", "Keep out of its ground"]]
+      "facts": [["Size", "Taller than any man"], ["Moves", "On two feet"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "Grey hide banded in rust and black, and one great horn"], ["Stay alive", "Keep out of its ground"]]
     },
     {
       "id": "falbears",
       "name": "Falbears",
       "tag": "Above the eastern trees",
-      "alt": "A Falbear flies low over a misty forest at sunset, its broad wings spread, with a heavy furred head and a feathered body",
+      "alt": "A Falbear lands among the trees at sunset, with a hooked black beak, gold eyes, quills that thicken into shaggy brown fur, four clawed feet and enormous barred wings",
       "text": [
         "Stand four tall men on each other’s shoulders, and the top one is looking a Falbear in the eye.",
-        "It has a wide, heavy head, small round ears, and thick dark fur down to the collar. There the fur turns into feathers. They lie close over the whole deep chest, barred brown and cream, each one as long as your arm. The wings fold flat against its sides. Under all that weight are yellow feet with hooked claws that can close around a wagon.",
+        "The beak comes first, black and hooked, under gold eyes that don’t seem to blink. Long dark quills cover the head and neck. By the shoulders they have coarsened into shaggy brown fur, though nobody can show you the place where one becomes the other. Behind that comes the bulk of it, a deep chest and a heavy back on four broad clawed feet, and wings that are wider than the clearing it lands in.",
         "And it flies. It never goes high. It stays down near the treetops of the eastern forest, close to its food and its own weather, so what you notice first is the light going out above you. Most Falbears will pass over and keep going if you are only passing through."
       ],
-      "facts": [["Size", "Twenty-five feet"], ["Moves", "On the wing, very low"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "Fur at the head, feathers from the collar down"], ["Armed with", "Hooked claws, and its own weight"]]
+      "facts": [["Size", "Twenty-five feet"], ["Moves", "On the wing, very low"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "A hooked black beak, and quills that thicken into fur"], ["Armed with", "Beak, claws, and its own weight"]]
     },
     {
       "id": "leviathans",
