@@ -251,6 +251,12 @@ def check_content():
     for name, shape in outlines.items():
         if name not in {land["id"] for land in places} or not re.fullmatch(r"M\d+ \d+(L\d+ \d+){2,}Z", shape):
             raise SystemExit(f'"{name}" in outlines.json needs a country with that id in places.json, and a shape like M10 10L20 10L20 20Z.')
+    ids = [beast["id"] for beast in beasts["named"]]
+    for beast in beasts["named"]:
+        if not re.fullmatch(r"[a-z0-9-]+", beast["id"]) or ids.count(beast["id"]) > 1:
+            raise SystemExit(f'beasts.json: "{beast["id"]}" must be used once, in small letters, digits and hyphens.')
+        if not beast.get("alt", "").strip() or not beast.get("text") or not beast.get("facts"):
+            raise SystemExit(f'{beast["name"]} in beasts.json needs "alt", "text" and "facts". The first fact is its size, which the guide shows.')
     if not media["films"]:
         raise SystemExit("media.json needs at least one film. The first one is framed on the home page.")
     for film in media["films"]:
