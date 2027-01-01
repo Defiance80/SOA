@@ -308,6 +308,7 @@ def check_trees():
     faces = {person["id"] for person in characters}
     for house, tree in trees.items():
         ids = [p["id"] for p in tree["people"]]
+        rows = {p["id"]: p["at"][-1] for p in tree["people"]}
         for p in tree["people"]:
             where = f'trees.json, {house}, "{p["id"]}"'
             if not re.fullmatch(r"[a-z0-9-]+", p["id"]) or ids.count(p["id"]) > 1:
@@ -316,11 +317,16 @@ def check_trees():
                 raise SystemExit(f'{where}: "at" needs two numbers, [how far right, how far down].')
             if "who" in p and p["who"] not in faces:
                 raise SystemExit(f'{where}: characters.json has no "{p["who"]}".')
+            if p.get("sealed") and "who" in p:
+                raise SystemExit(f'{where}: a sealed person must not have "who", because that would show their name and picture.')
             if p.get("tie", "blood") not in TIES:
                 raise SystemExit(f'{where}: "tie" must be one of {", ".join(TIES)}.')
             for other in [*p.get("from", []), *(p[key] for key in ("wed", "near") if key in p)]:
                 if other not in ids:
                     raise SystemExit(f'{where} is tied to "{other}", who is not in that tree.')
+            # Parents above their children also means nobody can end up as their own ancestor.
+            if "from" in p and (not p["from"] or any(rows[parent] >= p["at"][1] for parent in p["from"])):
+                raise SystemExit(f'{where}: "from" needs at least one parent, and every parent must stand on a higher row.')
 
 
 def for_sale():

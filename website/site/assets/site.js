@@ -640,7 +640,7 @@ if ($('.lineage')) {
   const shown = () => $('.lineage[open]');
   const fromAddress = () => {
     const wanted = $$('.lineage').find(d => d.id === location.hash.slice(1)), open = shown();
-    if (open && open !== wanted) open.close();
+    if (open && open !== wanted) { open.left = true; open.close(); }     // the address has already moved on
     if (!wanted || wanted.open) return;
     wanted.showModal(); wanted.scrollTop = 0;
     const branches = $('.branches', wanted), over = branches.scrollWidth - branches.clientWidth;
@@ -654,8 +654,9 @@ if ($('.lineage')) {
     $('.shut-tree', d).addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });     // a press outside the window
     d.addEventListener('close', () => {
+      if (d.left) { d.left = false; return; }
       if (location.hash !== '#' + d.id) return;
-      if (history.state && history.state.tree) history.back(); else history.replaceState(null, '', location.pathname);
+      if (history.state && history.state.tree) history.back(); else history.replaceState(null, '', location.pathname + location.search);
     });
   });
   addEventListener('popstate', fromAddress); addEventListener('hashchange', fromAddress); fromAddress();
