@@ -78,7 +78,8 @@ PATHS = {
     "index": "",
     "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "bestiary": "world/bestiary", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
     "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
-    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
+    "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "film-silk-roads": "gallery/silk-roads-doused-by-flames", "film-whisper": "gallery/the-whisper-before-the-siege",
+    "film-patience": "gallery/patience-chase", "film-crown": "gallery/the-crown-unmade-by-thunder", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
 }
 PATHS.update({post["id"]: blog.path(post) for post in blog.posts})
@@ -120,6 +121,14 @@ NEXT = {
                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
     "film-thought": ("Lay the rope straight and you can see where it began. Gather it in your hand and every year is touching.", "Master Tavrel Ossane, to a nine-year-old Madalene",
                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-silk-roads": ("A city that breathes only its own breath sickens on it.", "Old Eliant saying, carried out of Klemnar",
+                        ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-whisper": ("A city that hides its water hides its history in the same dark, and the dark keeps better books than any archive.", "Dorun Takai, last engineer of the Lower Waterworks",
+                     ("genesis", "See the book it came from"), ("gallery", "See more films")),
+    "film-patience": ("What walks north by daylight walks into the Book.", "Painted on the milestones of the old East Line",
+                      ("parasites", "See the book it came from"), ("gallery", "See more films")),
+    "film-crown": ("The brighter a crown is polished, the more it was polished to hide.", "Hadras Ulle, of the Solspire Scriptorium",
+                   ("parasites", "See the book it came from"), ("gallery", "See more films")),
     "books": ("Every empire keeps two archives: the one it shows its children, and the one it shows no one.", "Carved above the Chancery’s lower stacks, Solspire",
               ("characters", "Meet the characters"), ("listen", "Hear scenes read aloud")),
     "blog": ("Up the hill they ask whose son you are. Down the hill they ask what you can carry.", "Saying of Utilta’s Lower City",
@@ -158,6 +167,14 @@ MORE = [
      "Watch Khalderis: The Black Queen, an eight-minute dark fantasy horror film from the world of Shadows of Ascension by Cory Austin. Strong language."),
     ("film-thought", "Where Thought Becomes Reality", "Where Thought Becomes Reality, a fantasy short film",
      "Watch a two-minute dark fantasy film on the deck of an airship: Madalene, Aesir and Raijeen, from Shadows of Ascension by Cory Austin."),
+    ("film-silk-roads", "Silk Roads Doused by Flames", "Silk Roads Doused by Flames, a fantasy lore short film",
+     "Watch a one-minute dark fantasy film about Klemnar, the lost city of the Eliants, told by Aelayla. From Shadows of Ascension by Cory Austin."),
+    ("film-whisper", "The Whisper Before the Siege", "The Whisper Before the Siege, a dark fantasy film",
+     "Watch a one-minute dark anime fantasy film set in the buried kingdom of Uwell, with Aesir and Kha’Taar. From Shadows of Ascension by Cory Austin."),
+    ("film-patience", "Patience Chase", "Patience Chase, a dark anime fantasy short film",
+     "Watch a one-minute chase along the sea cliffs: an old rail engine, hovering mounts and laser fire. From Shadows of Ascension by Cory Austin."),
+    ("film-crown", "The Crown Unmade By Thunder", "The Crown Unmade By Thunder, a fantasy film",
+     "Watch a one-minute dark anime fantasy film with Aesir, his two short swords and the lightning in them. From Shadows of Ascension by Cory Austin."),
     ("listen", "Listen", "Hear scenes from the dark fantasy books | Shadows of Ascension",
      "Press play on scenes from Genesis of Two Sons, a dark fantasy audiobook sampler with the words lighting up as they are read."),
     ("faiths", "Faiths", "The faiths of Eloquence | Shadows of Ascension",
@@ -795,7 +812,7 @@ def host():
     name = "assets/img/figures/aelayla-welcome.webp"
     if not (SITE / name).exists():
         return ""
-    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="1200" height="1500">'
+    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="840" height="1046">'
 
 
 def map_piece(land):
@@ -1135,7 +1152,15 @@ BLOCKS = {
     "theatre": theatre(),
     "watch_khalderis": watch(film_on("film-khalderis")),
     "watch_thought": watch(film_on("film-thought")),
+    "watch_silk_roads": watch(film_on("film-silk-roads")),
+    "watch_whisper": watch(film_on("film-whisper")),
+    "watch_patience": watch(film_on("film-patience")),
+    "watch_crown": watch(film_on("film-crown")),
     "cast_khalderis": cast("aesir", "khataar"),
+    "cast_silk_roads": cast("aelayla"),
+    "cast_whisper": cast("aesir", "khataar"),
+    "cast_patience": cast("aesir", "raijeen", "remo", "kama"),
+    "cast_crown": cast("aesir"),
     "cast_thought": cast("madalene", "aesir", "raijeen"),
     "scenes_to_hear": scenes_to_hear(),
     "gallery_row": gallery_row(),
@@ -1337,7 +1362,7 @@ def finish(page):
 
     Links and files start with "/", which means "from the top of the site". Without it, a page
     inside /world would look for its pictures in /world/assets and find nothing.
-    The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
+    The style sheets, scripts, pictures and recordings also get a stamp made from their contents (?v=...). Browsers
     keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
     page = re.sub(r'(<(?:a|div) class="tome"[^>]*>)(<img src="assets/img/book-(\d)\.webp"[^>]*>)', hardback, page)
@@ -1345,7 +1370,7 @@ def finish(page):
 
     def stamp(m):
         file = m[0].lstrip("/")
-        if file.endswith((".css", ".js", *PICTURES)) and (SITE / file).exists():
+        if file.endswith((".css", ".js", ".mp3", *PICTURES)) and (SITE / file).exists():
             file += fingerprint(SITE / file)
         return "/" + file
     page = re.sub(re.escape(ADDRESS) + r'/(assets/[^"?\s]+)(?=")', lambda m: ADDRESS + stamp([m[1]]), page)      # share pictures

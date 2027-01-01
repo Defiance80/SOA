@@ -6,13 +6,16 @@
 </header>
 
 <section class="field" id="field">
-  <div class="title"><h2>Why does nobody fire bullets?</h2><p>The Eliants, and the technology companies, build fields of force that stop metal in the air. So the oldest weapons stayed, and the strangest ones took over. Send something at the field and see.</p></div>
-  <div class="range">
-    <canvas width="1200" height="480" aria-hidden="true"></canvas>
-    <div class="shots">{{shots}}</div>
+  <div class="arena">
+    <picture class="far"><source media="(max-width:900px)" srcset="assets/img/scenes/avenue-small.webp"><img src="assets/img/scenes/avenue.webp" alt="A wet stone avenue between black towers and red banners, with warships in a storm-grey sky" width="1920" height="1084" loading="lazy"></picture>
+    <i class="fog" aria-hidden="true"></i>
+    <canvas aria-hidden="true"></canvas>
+    <div class="title"><h2>Why does nobody fire bullets?</h2><p>The Eliants, and the technology companies, build fields of force that stop metal in the air. So the oldest weapons stayed, and the strangest ones took over. Send something at the field and see.</p></div>
+    <div class="report" hidden><b></b><p></p></div>
   </div>
-  <p class="aside">Eloquence has limited resources, so nothing that works gets thrown away. A sword needs no fuel. In a gifted hand, no field can stop it.</p>
+  <div class="shots" role="group" aria-label="Send something at the field">{{shots}}</div>
 </section>
+<p class="aside after-field">Eloquence has limited resources, so nothing that works gets thrown away. A sword needs no fuel. In a gifted hand, no field can stop it.</p>
 
 <section class="own" id="own">
   <div class="title"><h2>The weapon and the hand</h2><p>Plain metal stops at a field of force. Metal that a gifted hand has touched does not. So it matters who is holding it. And everyone here has a name for theirs.</p></div>
@@ -33,3 +36,4 @@
   <div class="title"><h2>Their machines run on stone</h2><p>Crystals and stones are at the heart of the technology on Eloquence. Four worth knowing.</p></div>
   <ul>{{stones}}</ul>
 </section>
+<script src="assets/field.js" defer></script>

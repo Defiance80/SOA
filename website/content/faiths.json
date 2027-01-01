@@ -4,8 +4,8 @@
     "name": "The Word of Polk",
     "short": "Polk",
     "tag": "The empire’s faith",
-    "image": "assets/img/places/utilta.webp",
-    "alt": "A lone soldier on the road to Utilta, a city of white towers that rises out of the desert",
+    "image": "assets/img/faiths/polk.webp",
+    "alt": "A Black priest in plain ivory robes, one gold disc at his throat, kneels in a temple workshop before a brass engine as its crystal lights for the first time",
     "text": [
       "Start where the priests are strictest. They will not call Polk a god. They call him a law, like the pull that brings a stone back to the ground. You don’t pray to a law. You learn it. This one, they say, woke the Utiltan people out of the mud, lifted them body and mind, and left its teaching with five Apostles to carry.",
       "The temples were schools first, and half the old ones still have workshops under the nave. The first engineers were scholars of the faith who had spent their lives on a few pages, and Eltech came out of those workshops. So the priests who guard the city’s prayers also taught it to build machines."
@@ -19,8 +19,8 @@
     "name": "Volshe",
     "short": "Volshe",
     "tag": "The Eliants’ creed, and the Spire’s oldest heresy",
-    "image": "assets/img/blog/aelayla-teaches.webp",
-    "alt": "Aelayla, a Black woman with braided hair, teaches a young Black boy from an open book by lamplight",
+    "image": "assets/img/faiths/volshe.webp",
+    "alt": "At night, by the door of a poor house, an elderly Black woman with silver locs holds her open hand over a bowl of water and the water rises into glowing rings while a girl copies her",
     "text": [
       "A bowl of water set by the door is an old sign of the practice, and in the wrong street it can get a family hurt. In the Lower City its disciples keep no temple and wear no office. They pass the teaching hand to hand, where power can’t easily seize it.",
       "Volshe holds that the unknown is not wicked just because nobody has understood it yet, and that a gift of the mind is a debt owed to other people. The healer teaches the household to heal. The scholar leaves the seal broken behind her. Everything is vibration, its masters say. A stone is a slow song, and a thought is a fast one. Some say more than that: the Eliants descend from the five Apostles, and the teaching is carried in the blood instead of on the page."
@@ -34,8 +34,8 @@
     "name": "The teachings of Zemaeus",
     "short": "Zemaeus",
     "tag": "The patient road",
-    "image": "assets/img/places/northsea.webp",
-    "alt": "A frozen northern sea under a pale sun, with one thread of smoke on the horizon",
+    "image": "assets/img/faiths/zeminists.webp",
+    "alt": "A Black teacher sits with eyes closed on a snowy mountain ledge as stone, water, fire, wind and a sphere of ether circle around a warm light waking in the chest",
     "text": [
       "A Zeminist will tell you that you need neither temple nor machine. The body can climb the same road by itself, slowly, if you are patient with it and honest. Still the flesh. Slow the heart. Balance the five that make you: earth and water, fire and air and ether.",
       "The first line every Zeminist child learns is also the shortest: what you are is enough. Their schools copy it with great care. They have to. Change one word of a sentence like that and you have a different faith."
@@ -49,8 +49,8 @@
     "name": "The Veil",
     "short": "The Veil",
     "tag": "The faith of the deep cities",
-    "image": "assets/img/places/uwell.webp",
-    "alt": "An underground city of bridges and blue-green light",
+    "image": "assets/img/faiths/veil.webp",
+    "alt": "Black miners and market women hold hands in a ring in an underground city while one current of blue-green light passes through all of them",
     "text": [
       "In Utilta the priests wish you good reasoning. In Uwell a woman at a spice stall wishes you light, and a tired miner gives the words back to her without ceremony. A stranger can’t tell whether it is a prayer or good manners.",
       "They hold that the Veil has no favorites. It covers in order, the way the sky goes dark at the end of a day, and nobody thinks the dark hates the light. Every spirit is bound to it in birth and in death, round and round, on its wheel. Among them the Ringbound do nothing alone: strength is shared, the way healing is shared. And an order older than Uwell’s throne, the Veils of Lumina, stands guard over the country against whatever crosses."
@@ -64,8 +64,8 @@
     "name": "The Stonecant",
     "short": "Stonecant",
     "tag": "The keepers of the cord",
-    "image": "assets/img/scenes/coast.webp",
-    "alt": "Waterfalls on forested sea cliffs under a storm, with an old rail line along the edge",
+    "image": "assets/img/faiths/stonecant.webp",
+    "alt": "An old Black woman with a knotted red cord around her wrist chants with her fingers on a slate tablet taller than a house, and the marks glow where she reads",
     "text": [
       "Some believers argue about what the old tablets mean. The cord-keepers refuse to. They wear a cord of knots around the wrist and chant the words exactly as they were cut, and they won’t change a syllable to make one kinder.",
       "The passages that are sealed stay sealed. So if you ever hear a verse that no cord-keeper knows, someone has made it up, and made it up for a reason."
@@ -79,8 +79,8 @@
     "name": "Hearthkeeping",
     "short": "Hearthkeeping",
     "tag": "What mothers pass down",
-    "image": "assets/img/scenes/lesson.webp",
-    "alt": "Aelayla, a Black mother with long braids, reads an old picture book by candlelight with a young Black boy",
+    "image": "assets/img/faiths/hearthkeeping.webp",
+    "alt": "A Black mother sings beside a low fire, and her song drifts over her sleeping daughter like golden embers while the grandmother listens by the window",
     "text": [
       "You can be raised in this one and never be told its name. Aelayla taught it to both her sons. She was good at it, Aesir says. She just never told them that’s what it was.",
       "There is an order of Hearthkeepers, and people quote them on love, on parting and on the gentlest kind of cage. In the Vasari family the teaching goes from mother to daughter. It sounds like advice for getting a child to bed, until you hear the reasons."
@@ -94,8 +94,8 @@
     "name": "The Starborn",
     "short": "Starborn",
     "tag": "Keepers of the gods before Polk",
-    "image": "assets/img/tech/eloquence.webp",
-    "alt": "The planet Eloquence from space, lit gold-green by one sun and dim red by the other, with a great storm in its southern sea",
+    "image": "assets/img/faiths/starborn.webp",
+    "alt": "A Black star-watcher in a violet cloak points to a great round chart of two suns and eight rings, the fourth world inked black with a small moon beside it",
     "text": [
       "Before there was a Word of Polk there were older gods, and the Starborn kept them. They also watched the sky. The Spire teaches seven wandering lights. A Starborn chart draws eight rings around the suns, inks the fourth one black with its moon beside it like a seed, and under it somebody has written here.",
       "Past the eighth ring the chart-maker left the page bare, except for one word. It means unfinished."
@@ -109,8 +109,8 @@
     "name": "The Sleeping Gods",
     "short": "Sleeping Gods",
     "tag": "The north’s oldest story",
-    "image": "assets/img/places/nirarch.webp",
-    "alt": "An armored hand on a carved wall of robed figures and horned beasts",
+    "image": "assets/img/faiths/sleeping-gods.webp",
+    "alt": "Giant robed gods of dark stone lie asleep under a mountain with lamps burning beneath their faces as one small traveler walks softly past",
     "text": [
       "Cut into the cliffs of the Nirarch are robed figures above and horned beasts below. The early northern tribes worshipped those figures. The gods did not die, child, the story goes. They only lay down to rest, and the world was built quietly ever after, so as not to wake them.",
       "In the south it is a bedtime story with a rhyme. In the north they still say the name quietly."
