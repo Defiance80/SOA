@@ -17,26 +17,26 @@
     {
       "id": "cattarhines",
       "name": "CattaRhines",
-      "tag": "Walks upright",
+      "tag": "Far east of the southern forest",
       "alt": "A towering striped beast stands upright on two legs at dusk, with plates of grey hide on its shoulders and a heavy horn above its muzzle",
       "text": [
         "A CattaRhine stands up. That is what people can’t get past. It rises on two thick legs and looks at you from over your head, and for a breath you take it for a man in armor.",
         "The armor is its own hide. It lies in grey folds across the shoulders and the chest, heavy as harness plate. Everywhere the plates stop, the fur begins, burnt orange with black bars running through it. A single horn grows from the bridge of the nose, and below it are the long teeth of something that has never eaten grass.",
-        "You could hide from something that looks like this in tall grass or in broken stone. You would only have to notice it first."
+        "They keep to the far eastern side of the southern forest, where the weather suits them and there is enough to live on. Leave a CattaRhine alone, stay out of its ground, and it will usually let you go by."
       ],
-      "facts": [["Size", "Taller than any man"], ["Moves", "On two feet"], ["Look for", "Black bars on burnt orange, and one horn"]]
+      "facts": [["Size", "Taller than any man"], ["Moves", "On two feet"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "Black bars on burnt orange, and one horn"], ["Stay alive", "Keep out of its ground"]]
     },
     {
       "id": "falbears",
       "name": "Falbears",
-      "tag": "Twenty-five feet tall",
+      "tag": "Above the eastern trees",
       "alt": "A gigantic beast with a feathered body, folded wings and a broad furred head rears up on a mountain ledge under a storm sky",
       "text": [
         "Stand four tall men on each other’s shoulders, and the top one is looking a Falbear in the eye.",
         "It has a wide, heavy head, small round ears, and thick dark fur down to the collar. There the fur turns into feathers. They lie close over the whole deep chest, barred brown and cream, each one as long as your arm. The wings fold flat against its sides. Under all that weight are yellow feet with hooked claws that can close around a wagon.",
-        "People who tell you about a Falbear tend to start with the feathers. They get quieter when they come to the feet."
+        "And it flies. It never goes high. It stays down near the treetops of the eastern forest, close to its food and its own weather, so what you notice first is the light going out above you. Most Falbears will pass over and keep going if you are only passing through."
       ],
-      "facts": [["Size", "Twenty-five feet"], ["Look for", "Fur at the head, feathers from the collar down"], ["Armed with", "Hooked claws, and its own weight"]]
+      "facts": [["Size", "Twenty-five feet"], ["Moves", "On the wing, very low"], ["Lives", "The eastern side of Quandrum’s southern forest"], ["Look for", "Fur at the head, feathers from the collar down"], ["Armed with", "Hooked claws, and its own weight"]]
     },
     {
       "id": "leviathans",
