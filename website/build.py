@@ -799,7 +799,7 @@ def host():
     name = "assets/img/figures/aelayla-welcome.webp"
     if not (SITE / name).exists():
         return ""
-    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="1200" height="1500">'
+    return f'<img src="{name}" alt="Aelayla, a Black woman in a flowing midnight gown of stars, holding out one hand toward the list of countries" width="840" height="1046">'
 
 
 def map_piece(land):

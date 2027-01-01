@@ -248,7 +248,8 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .gazetteer{overflow-y:auto;background:var(--green)}.brief{padding:30px 28px 0}.index{padding:0 28px 50px;background:var(--green)}
 .gazetteer h1{font-size:36px}
 .host{display:flex;align-items:flex-end;justify-content:space-between}.host p{font:italic 27px/1.15 Fell,serif;color:#ffe2a0;margin:22px 0 18px;text-wrap:balance}
-.host img{flex:none;width:62%;height:auto;margin:0 -14px 0 -30px;mask:linear-gradient(#000 82%,#0000)}.host:has(img) p{align-self:center}
+.host:has(img){position:relative;isolation:isolate;justify-content:flex-end}.host:has(img)::before{content:"";position:absolute;inset:0 -28px 0 10%;z-index:-1;background:radial-gradient(closest-side,#d9b25e3d,#3f8f7426 55%,#0000)}
+.host img{flex:none;width:90%;max-width:400px;height:auto;margin-right:-12px;mask:linear-gradient(#000 82%,#0000)}.host:has(img) p{position:absolute;left:0;bottom:13%;width:40%;margin:0;font-size:29px;text-shadow:0 2px 10px #000}
 .index details{border-top:1px solid var(--vein)}.index details:last-child{border-bottom:1px solid var(--vein)}
 .index summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 2px;line-height:1.35}
 .index summary::-webkit-details-marker{display:none}
