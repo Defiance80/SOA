@@ -1046,17 +1046,17 @@ def finish(page):
 
     Links and files start with "/", which means "from the top of the site". Without it, a page
     inside /world would look for its pictures in /world/assets and find nothing.
-    The style sheets and scripts also get a stamp made from their contents (?v=...). Browsers keep
-    them for a year, and a changed file has a new stamp, so visitors never see an old one.
+    The style sheets, scripts and pictures also get a stamp made from their contents (?v=...). Browsers
+    keep them for a week or more, and a changed file has a new stamp, so visitors never see an old one.
     """
     page = re.sub(r'(href=")([a-z0-9-]+)\.html(?=["#?])', lambda m: m[1] + path_of(m[2]), page)
 
     def stamp(m):
-        file = m[1]
-        if file.endswith((".css", ".js")):
+        file = m[0].lstrip("/")
+        if file.endswith((".css", ".js", ".webp")) and (SITE / file).exists():
             file += "?v=" + hashlib.sha256((SITE / file).read_bytes()).hexdigest()[:8]
         return "/" + file
-    return re.sub(r'(?<=[="\'(])(assets/[^"\')\s]+)', stamp, page)
+    return re.sub(r'(?:(?<=[="\'(])|(?<=w, )/)assets/[^"\')\s]+', stamp, page)
 
 
 def check_links(finished):
