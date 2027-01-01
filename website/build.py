@@ -324,13 +324,18 @@ def character_stage():
         house_row = f'<div><dt>House</dt><dd><a href="houses.html#{house["id"]}">{safe(house["name"][6:])}</a></dd></div>' if house else ""
         by = f'<cite>{safe(c["quote_by"])}</cite>' if c["quote_by"] else ""
         quote = safe(c["quote"]) if c["quote_by"] else f"“{safe(c['quote'])}”"
+        # A picture named ID-back.webp in the figures folder adds a button that turns the person around. "back" in characters.json describes it.
+        behind = turn = ""
+        if (SITE / f'assets/img/figures/{c["id"]}-back.webp').exists():
+            behind = f'\n    <img class="rear" src="assets/img/figures/{c["id"]}-back.webp" alt="{safe(c["back"])}" height="1080" loading="lazy">'
+            turn = '\n    <button class="nearer flip" type="button">See the back</button>'
         out.append(f'''
 <article class="person" id="{c["id"]}" tabindex="-1" style="--light:{c["light"]}">
   <img class="place" src="assets/img/{c["backdrop"]}.webp" alt="{BACKDROPS[c["backdrop"]]}" {when}>
   <b class="ghost" aria-hidden="true">{safe(c["name"].split()[0])}</b>
-  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>
+  <div class="portrait"><img class="whole" src="assets/img/figures/{c["id"]}.webp" alt="{safe(c["alt"])}" height="1080" {when}>{behind}
     <img class="close" src="assets/img/people/{c["id"]}.webp" alt="{safe(c["name"])}, seen close up" loading="lazy">
-    <button class="nearer" type="button">Look closer</button></div>
+    <button class="nearer" type="button">Look closer</button>{turn}</div>
   <div class="about framed">
     {seal_of(house)}
     <h2>{safe(c["name"])}</h2>
