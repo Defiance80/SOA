@@ -433,7 +433,9 @@ def watch(film):
     if not film.get("vimeo"):
         return f'<div class="player framed"><video controls playsinline src="assets/film/{film["id"]}.mp4" poster="assets/img/scenes/{film["id"]}.webp"></video></div>'
     link = f'https://player.vimeo.com/video/{film["vimeo"]}{"&" if "?" in film["vimeo"] else "?"}dnt=1&title=0&byline=0&portrait=0&color=d9b25e'
-    return f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    # The plain link underneath is for anyone whose browser or network blocks the player.
+    return (f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+            f'<a class="elsewhere" href="https://vimeo.com/{safe(film["vimeo"])}">Watch on Vimeo</a>')
 
 
 def film_on(name):
