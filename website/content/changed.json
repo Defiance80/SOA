@@ -44,8 +44,8 @@
   "day": "2026-12-31"
  },
  "blog": {
-  "words": "b7e3d011ac1e",
-  "day": "2026-12-31"
+  "words": "59da864eba8b",
+  "day": "2027-01-01"
  },
  "genesis": {
   "words": "46bcf23a88e3",
@@ -87,9 +87,13 @@
   "words": "87cbe3226993",
   "day": "2026-12-31"
  },
+ "black-sands": {
+  "words": "ee8c677dcdaa",
+  "day": "2027-01-01"
+ },
  "black-anime": {
-  "words": "dbf0fd2cc3d6",
-  "day": "2026-12-31"
+  "words": "f5def1b671da",
+  "day": "2027-01-01"
  },
  "black-anime-girls": {
   "words": "3050d58aea12",

@@ -13,6 +13,7 @@ TO ADD A POST
    "crumb" is its short name in the trail at the top of the page (Home / Blog / My post).
    Add "top": true to give a page its own address without /blog, like /black-anime, and a link in the footer.
    Add "path" to file it under another page: "black-anime/girls" puts it at /black-anime/girls, below /black-anime.
+   Add "about" when a post is about somebody else, so search engines aren't told it is about our books.
    A section called "Quick answers", with each question as an h3, is also sent to search engines as questions and answers.
 4. Run build.py.
 
@@ -163,7 +164,7 @@ def dress(page, address, post=None, page_address=None):
     facts = {"@context": "https://schema.org", "@type": "BlogPosting" if path(post).startswith("blog/") else "Article", "headline": post["title"], "description": post["description"],
              "image": picture, "datePublished": post["date"] + "T12:00:00+00:00", "url": link, "mainEntityOfPage": link,
              "author": {"@type": "Person", "@id": address + "/author#cory-austin", "name": "Cory Austin", "url": address + "/author"},
-             "about": {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
+             "about": post.get("about") or {"@type": "BookSeries", "name": "Shadows of Ascension", "genre": "Dark fantasy"}}
     blocks = [facts]
     if questions(post):
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

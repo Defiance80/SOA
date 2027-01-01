@@ -945,7 +945,7 @@ def facts(name, title, description):
     site = {"@type": "WebSite", "@id": ADDRESS + "/#site", "name": "Shadows of Ascension", "url": ADDRESS + "/", "inLanguage": "en", "publisher": CORY,
             "alternateName": ["Shadows of Ascension by Cory Austin", "Shadows Ascended", "shadowsascended.com"], "about": {"@id": SERIES["@id"]}}
     page = {"@type": KIND_OF_PAGE.get(name, "WebPage"), "@id": link, "url": link, "name": title, "description": description,
-            "isPartOf": {"@id": site["@id"]}, "about": SERIES, "author": CORY, "inLanguage": "en"}
+            "isPartOf": {"@id": site["@id"]}, "about": next((post["about"] for post in blog.posts if post["id"] == name and "about" in post), SERIES), "author": CORY, "inLanguage": "en"}
     graph = [site, page]
     steps = steps_to(name)
     if steps:

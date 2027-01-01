@@ -64,5 +64,22 @@
     "description": "Orma is a glowing mineral that lights a world and ruins those who drink it. See how power works in Eloquence, and which Black anime characters compare.",
     "alt": "A gloved hand closes around a glowing red Orma crystal among broken stones",
     "teaser": "Fire, lightning, and a glowing mineral that eats tomorrow to feed today."
+  },
+  {
+    "id": "black-sands",
+    "crumb": "Black Sands",
+    "date": "2027-01-01",
+    "image": "riders-utilta",
+    "position": "50% 45%",
+    "title": "Black Sands: a salute to the comic book house that built its own gate",
+    "browser_title": "Black Sands: A Salute to Black Comic Book Pioneers",
+    "description": "Black Sands is a leader in independent Black comic books. A salute to Manuel and Geiszel Godoy, their best series, and the Black anime writers coming next.",
+    "alt": "Kha’Taar and Aesir, a Black woman and a Black man with red locs, sit on hovering pacers and look out over a walled city",
+    "teaser": "They heard no, came back, and built a home for Black kings. A thank-you to Black Sands, and where to start reading.",
+    "about": {
+      "@type": "Organization",
+      "name": "Black Sands Entertainment",
+      "url": "https://blacksandsentertainment.com/"
+    }
   }
 ]
