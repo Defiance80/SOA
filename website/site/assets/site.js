@@ -632,3 +632,32 @@ if (scenes) {
   const watch = new IntersectionObserver(seen => seen.forEach(s => { if (s.isIntersecting) mark(each.indexOf(s.target)); }), { root: scenes, threshold: .6 });
   each.forEach(s => watch.observe(s));
 }
+
+/* ---------- Family trees ----------
+   Pressing a house opens a window with its history and tree. The address gets #altheron-tree,
+   so the open window can be shared, and the Back button closes it. */
+if ($('.lineage')) {
+  const shown = () => $('.lineage[open]');
+  const fromAddress = () => {
+    const wanted = $$('.lineage').find(d => d.id === location.hash.slice(1)), open = shown();
+    if (open && open !== wanted) { open.left = true; open.close(); }     // the address has already moved on
+    if (!wanted || wanted.open) return;
+    wanted.showModal(); wanted.scrollTop = 0;
+    const branches = $('.branches', wanted), over = branches.scrollWidth - branches.clientWidth;
+    branches.scrollLeft = over / 2; $('.slide', wanted).hidden = over < 2;
+  };
+  $$('[data-tree]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;     // the visitor asked for a new tab
+    e.preventDefault(); history.pushState({ tree: true }, '', a.hash); fromAddress();
+  }));
+  $$('.lineage').forEach(d => {
+    $('.shut-tree', d).addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });     // a press outside the window
+    d.addEventListener('close', () => {
+      if (d.left) { d.left = false; return; }
+      if (location.hash !== '#' + d.id) return;
+      if (history.state && history.state.tree) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+  addEventListener('popstate', fromAddress); addEventListener('hashchange', fromAddress); fromAddress();
+}

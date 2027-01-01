@@ -1,6 +1,6 @@
 # Shadows of Ascension website
 
-- `content/` holds the characters, houses, smaller houses (`other_houses.json`), factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
+- `content/` holds the characters, houses, smaller houses (`other_houses.json`), house histories and family trees (`trees.json`), factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
 - `content/shop.json` holds the prices, the ship date and the switch that opens the shop.
 - `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.
@@ -55,6 +55,18 @@ Don't delete it: without it, Vercel publishes every file in the repository.
 
 After that, every change merged into `main` updates the live site.
 Run `build.py` before you commit, because Vercel publishes `site/` exactly as it is saved here.
+
+## House histories and family trees
+Pressing a seal on the houses page opens a window with the history of that house and its tree. All of it is in `content/trees.json`, one block per house, under the house's id. The build places the people and draws the lines, so you never touch the drawing itself.
+
+- `"history"`: the paragraphs at the top. `"words"` and `"by"` add a quote (leave both out for none).
+- `"people"`: one entry each. `"at": [1, 2]` means one place from the left and two rows down, and halves are allowed. `"note"` is the line under the picture, and `"text"` is the line in the list below the tree.
+- Someone with a page on the site has `"who"`, their id in `characters.json`: the tree then uses their picture and links to them. Everybody else has a `"name"` and gets a plain outline.
+- `"from"` lists the parents and draws the line down. `"wed"` joins two people side by side. `"near"` is for a cousin whose exact link isn't known.
+- `"tie"` changes the kind of line: `chosen` (adopted), `distant` (names or steps missing) or `sealed` (a secret). Without it, the line means parent and child.
+- `"sealed": true` shows a red wax seal. **Never write the real name of a sealed person in this file, not even as a note: the repository can be read by anyone.**
+
+A link such as `/world/houses#altheron-tree` opens that tree directly.
 
 ## Change the map or the lands
 - `content/places.json` holds every country, with its kingdom or ruler in `"power"` and its cities inside `"places"`. It feeds the map labels, the list beside the map and the Lands and cities page together, so you change a word once.
