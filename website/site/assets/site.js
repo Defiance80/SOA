@@ -11,7 +11,22 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const b = $('.burger'), nav = $('#nav');
   const set = open => { nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open); };
   b.addEventListener('click', () => set(!nav.classList.contains('open')));
-  nav.addEventListener('click', () => set(false));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  // The lists under each heading. They open by themselves; this adds opening by pointing, and closing when you leave.
+  const lists = [...nav.querySelectorAll('details')], wide = matchMedia('(min-width:901px)');
+  const shut = but => lists.forEach(d => { if (d !== but) d.open = false; });
+  b.addEventListener('click', () => { shut(); const here = nav.querySelector('details.here'); if (here && !wide.matches) here.open = true; });
+  lists.forEach(d => {
+    let later;
+    const mouse = e => wide.matches && e.pointerType === 'mouse';
+    d.addEventListener('pointerenter', e => { if (mouse(e)) { clearTimeout(later); shut(d); d.open = true; } });
+    d.addEventListener('pointerleave', e => { if (mouse(e)) later = setTimeout(() => { if (!d.querySelector(':focus-visible')) d.open = false; }, 180); });
+    // Pointing has already opened the list, so a mouse click on the heading must not shut it again.
+    d.firstElementChild.addEventListener('click', e => { if (e.pointerType === 'mouse' && wide.matches) { e.preventDefault(); d.open = true; } else shut(d); });
+    d.addEventListener('focusout', e => { if (wide.matches && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
+  });
+  addEventListener('keydown', e => { const d = lists.find(d => d.open); if (e.key === 'Escape' && d) { d.open = false; if (d.contains(document.activeElement)) d.firstElementChild.focus(); } });
+  addEventListener('pointerdown', e => { if (wide.matches && !nav.contains(e.target)) shut(); });
 }
 
 /* ---------- Embers and ash drifting up the screen ---------- */
