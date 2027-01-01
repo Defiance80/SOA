@@ -435,7 +435,7 @@ def watch(film):
     link = f'https://player.vimeo.com/video/{film["vimeo"]}{"&" if "?" in film["vimeo"] else "?"}dnt=1&title=0&byline=0&portrait=0&color=d9b25e'
     # The plain link underneath is for anyone whose browser or network blocks the player.
     return (f'<div class="player framed"><iframe src="{safe(link)}" title="{safe(film["title"])}" width="1280" height="720" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-            f'<a class="elsewhere" href="https://vimeo.com/{safe(film["vimeo"])}">Watch on Vimeo</a>')
+            f'<a class="elsewhere" href="https://vimeo.com/{safe(film["vimeo"].replace("?h=", "/"))}">Watch on Vimeo</a>')
 
 
 def film_on(name):
