@@ -177,16 +177,16 @@
     "text": [
       "The cold land north across the sea. Its tribes live by alchemy and combat, and carry weapons and armor infused with both. Its capital is Volkhorra."
     ],
-    "image": "faint",
-    "alt": "A harbor market in Faint",
+    "image": "volkhorra",
+    "alt": "Volkhorra in the snow: a city climbing a black cliff over glowing foundries, with two giant statues of armored warriors guarding the harbor",
     "source": "book",
     "places": [
       {
         "id": "volkhorra",
         "name": "Volkhorra",
         "text": "The seat of an empire, a city built down the face of a black cliff into a bay that never quite freezes, because the foundries keep it warm. Its alchemists take the poor and the caught and remake them into the horned soldiers the south calls Beastmen.",
-        "image": "",
-        "alt": "",
+        "image": "faint",
+        "alt": "A harbor market in Faint",
         "tag": "Capital"
       }
     ]
@@ -198,8 +198,8 @@
     "text": [
       "An empire and a technological power across the western sea, run with cold efficiency and a soldier’s discipline. It collars its Eliants. The ungifted are spent in the mines, and the gifted are marched at the front of the ranks. Its capital is Karkadann."
     ],
-    "image": "damascus",
-    "alt": "Black iron spires and furnace smoke under a fortress on a crag, with worked-out mines in the foreground",
+    "image": "karkadann",
+    "alt": "Karkadann at dusk: soldiers and hovering war machines on parade before huge iron walls, with lit towers, airships and a fortress on a crag behind them",
     "source": "book",
     "places": [
       {
@@ -223,18 +223,18 @@
   {
     "id": "rindon",
     "name": "Rindon",
-    "power": "The nation in the sky",
+    "power": "The empire in the sky",
     "text": [
-      "A nation that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built. Its capital, Aetheris, hangs in the open air."
+      "An empire that lives largely in the sky, on the far side of the world from Utilta. Its air-warships are the finest ever built. Its capital, Aetheris, hangs in the open air."
     ],
-    "image": "rindon",
-    "alt": "A silver city floating on islands of rock among the clouds, with waterfalls falling to green valleys",
+    "image": "aetheris",
+    "alt": "Scholars with books cross a white bridge toward Aetheris, a shining city of winged towers on islands floating among sunlit clouds",
     "source": "book",
     "places": [
       {
         "id": "aetheris",
         "name": "Aetheris",
-        "text": "The capital, hung thousands of feet up in the open air. Its high academy takes students from every nation that can pay for the passage.",
+        "text": "The capital, hung thousands of feet up in the open air, and as beautiful as a heaven. Scholars come to it from all over the world, and its high academy takes students from every nation that can pay for the passage.",
         "image": "",
         "alt": "",
         "tag": "Capital"
@@ -291,7 +291,7 @@
         "id": "irx-kai",
         "name": "Irx-Kai",
         "tag": "Capital",
-        "text": "The capital, and a haunting remnant of the golden age of the Indextos.",
+        "text": "The capital: a massive ancient city of magnificent design, walled off from the world. It is like Klemnar in its making, and older. What stands there now is a haunting remnant of the golden age of the Indextos.",
         "image": "",
         "alt": ""
       },
