@@ -550,10 +550,13 @@ def house_list():
     return "".join(out)
 
 
-def other_house_list():
-    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row."""
+def other_house_list(beyond=False):
+    """The smaller houses. Same kind of seal as the great houses, but no figures, so they share one row.
+    Houses marked "beyond" in the JSON come from outside Quandrum and get a row of their own."""
     out = []
     for h in other_houses:
+        if h.get("beyond", False) != beyond:
+            continue
         words = f'<blockquote>“{safe(h["words"])}”<cite>{safe(h["by"])}</cite></blockquote>' if h["words"] else ""
         out.append(f'''
 <section id="{h["id"]}" style="--light:{h["light"]}">
@@ -891,6 +894,7 @@ BLOCKS = {
     "character_roster": character_roster(),
     "house_list": house_list(),
     "other_house_list": other_house_list(),
+    "far_house_list": other_house_list(beyond=True),
     "faction_list": faction_list(),
     "map_lands": map_lands(),
     "land_index": land_index(),

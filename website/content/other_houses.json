@@ -33,5 +33,43 @@
     ],
     "words": "Your grandfather’s fortune is three trade routes and a good marriage.",
     "by": "Raijeen, to Corwin Halle"
+  },
+  {
+    "id": "ashar",
+    "light": "#e08a3a",
+    "beyond": true,
+    "name": "House Ashar",
+    "mark": "A flame held in a spiral",
+    "text": [
+      "An old house of warriors who were scholars first. The name means Eternal Flame.",
+      "Ask for it anywhere in Quandrum and you will get a blank look. Nobody there has heard of it yet."
+    ],
+    "words": "From wisdom, power; from power, light.",
+    "by": "Motto of House Ashar"
+  },
+  {
+    "id": "pyranthos",
+    "light": "#e3b23c",
+    "beyond": true,
+    "name": "House Pyranthos",
+    "mark": "A phoenix ringed by a blazing sun",
+    "text": [
+      "The house said to rule Ari-Sapeia, the land shut behind a storm that never breaks.",
+      "No one living has been there to ask. Sailors keep the stories, and they tell them quietly."
+    ],
+    "words": "",
+    "by": ""
+  },
+  {
+    "id": "senae",
+    "light": "#8f97a8",
+    "beyond": true,
+    "name": "House Senae",
+    "mark": "A coin laid over a sword",
+    "text": [
+      "A name that carries weight in Damascus. The people who carry it do not say where it came from."
+    ],
+    "words": "Never send an army where a purse would serve.",
+    "by": "As it is quoted in Karkadann"
   }
 ]
