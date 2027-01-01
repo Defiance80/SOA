@@ -279,7 +279,7 @@ html:not(.js) .map{overflow:auto;touch-action:auto}
 .roster img{width:100%;height:92px;object-fit:cover;object-position:50% 0;background:var(--green);border:2px solid var(--vein)}
 .roster a:hover img{border-color:var(--gold)}.roster a[aria-current] img{border-color:#ffdf8c;background:#1b5a43}
 .roster a[aria-current]{color:#ffdf8c}.roster span{display:block;padding-top:6px}
-.sealed img{background:#0a1d16}.roster .sealed>div{color:#86ab98}
+
 .roster-note{padding:10px var(--gutter) 26px;margin:0 auto;max-width:none;text-align:right;color:#a9c4b4}
 
 /* the scene across the top of a page */
