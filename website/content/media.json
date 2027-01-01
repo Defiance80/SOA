@@ -3,7 +3,9 @@
     {"id": "black-queen", "page": "film-khalderis", "vimeo": "1258876481", "uploaded": "2026-12-30T20:22:12-05:00", "seconds": 481, "title": "Khalderis: The Black Queen", "label": "Episode 1", "alt": "Aesir, a Black man with long burgundy locs, holds blue light in his palm beside Kha’Taar, a Black woman in gold and green armor",
       "text": "A horror film set in Khalderis, the city Uwell sealed and never counted, with Aesir and Kha’Taar.", "note": "Horror, with strong language."},
     {"id": "thought", "page": "film-thought", "vimeo": "1258841608", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 112, "title": "Where Thought Becomes Reality", "label": "Short film", "alt": "Raijeen, Madalene and Aesir, all Black, sit at a table on the deck of an airship, looking down at a knife",
-      "text": "A conversation about the power of thought on the deck of an airship, with Madalene, Aesir and Raijeen. From Parasites & Prophecies.", "note": ""}
+      "text": "A conversation about the power of thought on the deck of an airship, with Madalene, Aesir and Raijeen. From Parasites & Prophecies.", "note": ""},
+    {"id": "silk-roads", "page": "film-silk-roads", "vimeo": "1258841609", "uploaded": "2026-12-30T15:58:33-05:00", "seconds": 67, "title": "Silk Roads Doused by Flames", "label": "Short film", "alt": "Klemnar in its golden age: white domes, crystal towers and waterfalls around a great tree in the middle of the water",
+      "text": "Aelayla opens an old picture book by candlelight and tells of Klemnar, the city that built with thought.", "note": ""}
   ],
   "scenes": [
     {"id": "coast", "title": "The coastal line", "alt": "A rail line curving past waterfalls on forested sea cliffs under a storm"},
