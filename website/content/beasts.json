@@ -1,0 +1,61 @@
+{
+  "named": [
+    {
+      "id": "orgonusapes",
+      "name": "Orgonusapes",
+      "tag": "The southern forest",
+      "alt": "A colossal silver-backed beast with a black face walks on its knuckles between giant trees, dwarfing an old stone road",
+      "text": [
+        "You feel an Orgonusape before you see it. The road shivers, then rests, then shivers again. Somewhere back in the green, a tree as thick as a house post snaps without much effort.",
+        "They walk on their knuckles in single file, heads low, black in the face and silver down the back. On the oldest, the silver has gone nearly white. Their eyes are small, and they use them. One will stop, turn its head, look at the people on the road for a long time, and decide.",
+        "Then it goes on walking. They have kept the same distance from that road for generations. You can ride through with a wagon of fruit and they won’t cross for it. Step off the stone, though, forty paces, maybe fifty, and you are in their house."
+      ],
+      "facts": [["Size", "The smallest stand twenty feet at the shoulder"], ["Moves", "On its knuckles, and upright when it means it"], ["Voice", "A bark you feel in your chest"], ["Stay alive", "Keep to the path"]],
+      "quote": "Keep the path. The forest will forgive a trespass. It has never yet forgiven a theft.",
+      "by": "Proverb of the southern patrols"
+    },
+    {
+      "id": "cattarhines",
+      "name": "CattaRhines",
+      "tag": "Walks upright",
+      "alt": "A towering striped beast stands upright on two legs at dusk, with plates of grey hide on its shoulders and a heavy horn above its muzzle",
+      "text": [
+        "A CattaRhine stands up. That is what people can’t get past. It rises on two thick legs and looks at you from over your head, and for a breath you take it for a man in armor.",
+        "The armor is its own hide. It lies in grey folds across the shoulders and the chest, heavy as harness plate. Everywhere the plates stop, the fur begins, burnt orange with black bars running through it. A single horn grows from the bridge of the nose, and below it are the long teeth of something that has never eaten grass.",
+        "You could hide from something that looks like this in tall grass or in broken stone. You would only have to notice it first."
+      ],
+      "facts": [["Size", "Taller than any man"], ["Moves", "On two feet"], ["Look for", "Black bars on burnt orange, and one horn"]]
+    },
+    {
+      "id": "falbears",
+      "name": "Falbears",
+      "tag": "Twenty-five feet tall",
+      "alt": "A gigantic beast with a feathered body, folded wings and a broad furred head rears up on a mountain ledge under a storm sky",
+      "text": [
+        "Stand four tall men on each other’s shoulders, and the top one is looking a Falbear in the eye.",
+        "It has a wide, heavy head, small round ears, and thick dark fur down to the collar. There the fur turns into feathers. They lie close over the whole deep chest, barred brown and cream, each one as long as your arm. The wings fold flat against its sides. Under all that weight are yellow feet with hooked claws that can close around a wagon.",
+        "People who tell you about a Falbear tend to start with the feathers. They get quieter when they come to the feet."
+      ],
+      "facts": [["Size", "Twenty-five feet"], ["Look for", "Fur at the head, feathers from the collar down"], ["Armed with", "Hooked claws, and its own weight"]]
+    },
+    {
+      "id": "leviathans",
+      "name": "Leviathans",
+      "tag": "The sea",
+      "alt": "The ridged back of an immense sea serpent rises from black water glowing blue, far below a small airship with lit lanterns",
+      "text": [
+        "The sea has owners. Leviathans were living in it before anyone thought to put a hull on the water, and the great serpents have never moved over to make room.",
+        "From above you see a long shape under the surface, and then you see that it is still going. When one rolls, a dark ridged back comes up, and the whole sea heaves behind it. Where it goes down, the water burns a cold blue for a mile, and a ship’s compass swings toward the light and won’t come back until it fades.",
+        "So people looked up. The air became the safer road, and it has stayed that way. The straits around Ankt are still theirs. They breed there, and almost no ship that touched that water has come home."
+      ],
+      "facts": [["Size", "The length of a harbor mole, the great stone arm that shelters a port"], ["Breeds", "In the straits around Ankt"], ["Leaves behind", "A mile of cold blue light"], ["Stay alive", "Fly"]],
+      "quote": "Nothing governs them. They take a ship as a pike takes a duckling.",
+      "by": "Said of the straits of Ankt, in Parasites & Prophecies"
+    }
+  ],
+  "seen": [
+    {"name": "The tusked herds", "text": "Deep in the southern forest, something trumpets and a whole herd answers. They are the size of gatehouses, and they strip the branches as they go by."},
+    {"name": "The one that keeps pace", "text": "A long low body just inside the tree line, striped in shadow, with pads that make no sound. Turn your head and it’s a fallen log. Look forward, and it is walking again."},
+    {"name": "The sledge teams of Faint", "text": "Shaggy, with curled horns, and yoked in teams to long sledges on iron runners. Visitors ride behind them for a whole day without learning what they are called."}
+  ]
+}

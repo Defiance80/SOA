@@ -46,6 +46,8 @@ MENU = [
      "Laser swords, plasma rifles and the blades Black fantasy heroes carry. See the weapons of Eloquence, and why nobody in this dark fantasy world fires bullets."),
     ("vehicles", "Vehicles", "Sci-fi fantasy airships and hover vehicles | Shadows of Ascension",
      "Hovering pacers, Terrocs, airships and huge Skyships. See how people travel, trade and go to war in the dark fantasy world of Shadows of Ascension."),
+    ("bestiary", "Beasts", "Fantasy bestiary, the beasts of Eloquence | Shadows of Ascension",
+     "Four wild beasts of a dark fantasy world: the Orgonusapes, the CattaRhines, the Falbears and the Leviathans. How big they are, and how people stay alive."),
     ("lore", "Lore", "Lore, history and glossary | Shadows of Ascension",
      "The Eliant Wars, the Black Queen, Orma and the Sleeping Gods: a short history and searchable glossary for the Black fantasy world of Shadows of Ascension."),
     ("guide", "Guide", "World guide, index and glossary | Shadows of Ascension",
@@ -74,7 +76,7 @@ HIDDEN = {page[0] for page in ORDER_PAGES} | {"404"}      # search engines are a
 # or, if you must, add the old one to "redirects" in the vercel.json at the top of the repository.
 PATHS = {
     "index": "",
-    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
+    "places": "world/lands", "houses": "world/houses", "weapons": "world/weapons", "vehicles": "world/vehicles", "bestiary": "world/bestiary", "lore": "world/lore", "faiths": "world/faiths", "guide": "world/guide",
     "listen": "books/listen", "genesis": "books/genesis-of-two-sons", "parasites": "books/parasites-and-prophecies",
     "film-khalderis": "gallery/khalderis-the-black-queen", "film-thought": "gallery/where-thought-becomes-reality", "thanks": "cart/thanks",
     "terms": "legal/terms", "privacy": "legal/privacy", "disclaimer": "legal/disclaimer", "copyright": "legal/copyright",
@@ -96,6 +98,8 @@ NEXT = {
                 ("characters", "See who carries them"), ("vehicles", "See the vehicles")),
     "vehicles": ("A carriage at night is a confessional with wheels.", "Ezzar, keeper of the East Line",
                  ("gallery", "Watch Episode 1"), ("books", "See the books")),
+    "bestiary": ("Off the path, the forest stops being a place and becomes an appetite.", "Cut into the leaning waystone at the forest’s edge",
+                 ("vehicles", "See what flies above them"), ("places", "Read about every land")),
     "lore": ("Burn a library and you have only taught its readers to memorize.", "Abeni Rho, Lantern-Scribe of Profront",
              ("books", "See the books"), ("faiths", "Meet the faiths")),
     "faiths": ("Polk made his Apostles, and his Apostles made the world safe. No scripture says from what.", "Note in the margin of a Polkist primer, hand unknown",
@@ -188,6 +192,7 @@ houses = load("houses")
 other_houses = load("other_houses")     # the smaller houses, shown in one row under the five great ones
 trees = load("trees")          # the longer history of each house and its family tree
 faiths = load("faiths")        # what each people believes, for the page of faiths
+beasts = load("beasts")        # the wild animals, for the Bestiary page
 places = load("places")        # every country, with its cities inside it
 outlines = load("outlines")    # the shape of each country on the map picture
 glossary = load("glossary")
@@ -824,6 +829,35 @@ def faith_list():
     return "".join(out)
 
 
+def beast_links():
+    return "".join(f'<a href="#{b["id"]}">{safe(b["name"])}</a>' for b in beasts["named"])
+
+
+def beast_list():
+    """The Bestiary: one large scene to each animal, then what is known about it.
+
+    The picture is site/assets/img/beasts/ID.webp, 1920 by 1080. A beast with no picture yet shows its words alone.
+    "facts" are the short rows under the words, and "quote" can be left out.
+    """
+    out = []
+    for b in beasts["named"]:
+        picture = f'assets/img/beasts/{b["id"]}.webp'
+        scene = f'<img src="{picture}" alt="{safe(b["alt"])}" width="1920" height="1080" loading="lazy">' if (SITE / picture).exists() else ""
+        rows = "".join(f"<div><dt>{safe(label)}</dt><dd>{safe(answer)}</dd></div>" for label, answer in b["facts"])
+        quote = f'<blockquote>“{safe(b["quote"])}”<cite>{safe(b["by"])}</cite></blockquote>' if "quote" in b else ""
+        out.append(f'''
+<section class="beast" id="{b["id"]}">
+  {scene}
+  <div class="wrap"><div><p class="tag">{safe(b["tag"])}</p><h2>{safe(b["name"])}</h2>{paragraphs(b["text"])}</div>
+    <div><dl>{rows}</dl>{quote}</div></div>
+</section>''')
+    return "".join(out)
+
+
+def beast_sightings():
+    return "".join(f'<div><h3>{safe(s["name"])}</h3><p>{safe(s["text"])}</p></div>' for s in beasts["seen"])
+
+
 def story_steps():
     """Home page: what the whole story is about, in five short steps."""
     return "".join(f'<li><h3>{safe(s["head"])}</h3><p>{safe(s["text"])}</p><a class="go" href="{s["link"]}">{safe(s["label"])}</a></li>' for s in start)
@@ -842,6 +876,7 @@ def guide_entries():
         rows += [("Places", t["name"], (f'{t["tag"]}, {land["name"]}. ' if t.get("tag") else f'{land["name"]}. ') + (t["text"] or "The map has its name. The books have not reached it yet."), f'places.html#{t["id"]}') for t in land["places"]]
     rows += [("Weapons", w["name"], w["text"], f'weapons.html#{w["id"]}') for w in armory["own"] + armory["blades"] + armory["guns"]]
     rows += [("Vehicles", v["name"], v["text"], f'vehicles.html#{v["id"]}') for f in fleet for v in f["items"]]
+    rows += [("Beasts", b["name"], f'{b["facts"][0][1]}. {b["text"][0]}', f'bestiary.html#{b["id"]}') for b in beasts["named"]]
     # A word that already has its own place on the site is listed once, with the link.
     taken = {plain(name) for _, name, _, _ in rows}
     for part in glossary:
@@ -864,7 +899,7 @@ def guide():
     for row in rows:
         parts.setdefault(plain(row[1])[0].upper(), []).append(row)
     letters = "".join(f'<a href="#letter-{letter.lower()}">{letter}</a>' for letter in parts)
-    kinds = "".join(f'<button type="button" data-kind="{safe(kind)}" aria-pressed="false">{safe(kind)}</button>' for kind in ["People", "Houses", "Places", *[k for k in KINDS.values() if k != "Places"], "Weapons", "Vehicles"])
+    kinds = "".join(f'<button type="button" data-kind="{safe(kind)}" aria-pressed="false">{safe(kind)}</button>' for kind in ["People", "Houses", "Places", *[k for k in KINDS.values() if k != "Places"], "Weapons", "Vehicles", "Beasts"])
     body = ""
     for letter, group in parts.items():
         entries = "".join(
@@ -1088,6 +1123,9 @@ BLOCKS = {
     "own_weapons": own_weapons(),
     "blades": rack(armory["blades"]),
     "guns": rack(armory["guns"]),
+    "beast_links": beast_links(),
+    "beast_list": beast_list(),
+    "beast_sightings": beast_sightings(),
     "fleet": fleet_list(),
     "flight": flight(),
     "stones": stones(),
@@ -1150,7 +1188,7 @@ if settings["profiles"]:      # Cory's own pages elsewhere, such as Goodreads. T
     CORY["sameAs"] = settings["profiles"]
 SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "alternateName": "Shadows of Ascension by Cory Austin", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}
 KIND_OF_PAGE = {"characters": "CollectionPage", "places": "CollectionPage", "houses": "CollectionPage", "weapons": "CollectionPage",
-                "vehicles": "CollectionPage", "faiths": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
+                "vehicles": "CollectionPage", "bestiary": "CollectionPage", "faiths": "CollectionPage", "guide": "CollectionPage", "gallery": "CollectionPage", "books": "CollectionPage", "author": "ProfilePage"}
 
 
 # The two books as search engines should know them: place in the series, title, cover, page, and ISBN once there is one.

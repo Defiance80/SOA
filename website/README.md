@@ -10,6 +10,10 @@
 
 The Weapons page is written in `content/weapons.json`: the five things a visitor can send at the force field ("shots"), each character's own weapon ("own"), the light swords ("blades"), the guns and the stones. The Vehicles page is written in `content/vehicles.json`; "up" says how high each one flies, from 0 (the road) to 100, which also sets its order in the painted scenes. "height", "line" and "scene" are the words on its scene and a description of the painting, and the painting itself is `site/assets/img/sky/ID.webp`. Change the words there and run `python3 build.py`. The pictures are in `site/assets/img/tech/`. The call to action that closes each page is the `NEXT` list near the top of `build.py`: a saying from the books, who said it, and two links per page. Keep every saying word for word as the books have it.
 
+## The Bestiary
+
+The Beasts page (`/world/bestiary`) is written in `content/beasts.json`. `"named"` holds the four animals, and `"seen"` holds the ones travelers describe and nobody has named. Each named animal shows the picture `site/assets/img/beasts/ID.webp` (1920 x 1080), named after its `"id"`. Without that file the animal shows its words alone. Describe each animal as itself, never as a mix of two others.
+
 ## The theme music
 
 The song is `site/assets/audio/theme.mp3`, a 62-second loop cut from "Iron and Incantation". The last two seconds are blended into the first two, so nobody hears where it starts over. The code is the block "The theme music" in `site/assets/site.js`.
@@ -31,7 +35,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | Address | What is there |
 |---|---|
 | `/` | Home |
-| `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/lore` | The map, and everything about the world under it |
+| `/world`, then `/world/lands`, `/world/houses`, `/world/weapons`, `/world/vehicles`, `/world/bestiary`, `/world/lore` | The map, and everything about the world under it |
 | `/characters`, `/gallery`, `/books` | People, films, books |
 | `/books/genesis-of-two-sons`, `/books/parasites-and-prophecies` | One page for each book |
 | `/books/listen` | Scenes from the books, read aloud |
