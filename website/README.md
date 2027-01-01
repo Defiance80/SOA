@@ -1,6 +1,6 @@
 # Shadows of Ascension website
 
-- `content/` holds the characters, houses, factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
+- `content/` holds the characters, houses, smaller houses (`other_houses.json`), factions, places, map outlines, glossary, the home page questions (`questions.json`) and the films and scenes (`media.json`).
 - `content/shop.json` holds the prices, the ship date and the switch that opens the shop.
 - `pages/` holds the layout of each page, and the words of the home, lore and books pages.
 - `build.py` joins the two into finished pages. Run `python build.py` in this folder after any change.

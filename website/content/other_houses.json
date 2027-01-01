@@ -1,0 +1,37 @@
+[
+  {
+    "id": "vasari",
+    "light": "#e0a94a",
+    "name": "House Vasari",
+    "mark": "The kept flame over an open book",
+    "text": [
+      "Aelayla’s birth house. Eliant copyists, archivists and scholars, and older than Utilta’s walls.",
+      "When Profront burned, they came out carrying the books."
+    ],
+    "words": "Not who carry it. Who keep it.",
+    "by": "Aelayla, on the light in her family’s name"
+  },
+  {
+    "id": "nazir",
+    "light": "#8a2f3c",
+    "name": "House Nazir",
+    "mark": "The crowned black sun",
+    "text": [
+      "The house of Queen Nazir, who ruled a nation of order until her clarity began to leave her and the land went dark with it.",
+      "Utilta struck her name and remembers only the color: the Black Queen."
+    ],
+    "words": "",
+    "by": ""
+  },
+  {
+    "id": "halle",
+    "light": "#b98c3c",
+    "name": "House Halle",
+    "mark": "Two joined rings over three roads",
+    "text": [
+      "Merchant money in good coats. Its son Corwin made himself known at the Academy by picking on someone smaller."
+    ],
+    "words": "Your grandfather’s fortune is three trade routes and a good marriage.",
+    "by": "Raijeen, to Corwin Halle"
+  }
+]
