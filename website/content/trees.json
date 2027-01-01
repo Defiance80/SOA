@@ -40,12 +40,12 @@
      "eshvara"
     ],
     "tie": "distant",
-    "name": "The heir who bore the swords",
-    "note": "Name not recorded",
+    "name": "Rhavan Dakshad",
+    "note": "The heir who bore the swords",
     "text": "The Dakshad of the War of the Black Queen: a hero in Utilta and a pillager in Uwell. His two matched blades are still in the house."
    },
    {
-    "id": "father",
+    "id": "grandfather",
     "at": [
      1,
      3
@@ -54,15 +54,28 @@
      "bearer"
     ],
     "tie": "distant",
-    "name": "Mandu’s father",
-    "note": "Name not recorded",
+    "name": "Lord Tovan Dakshad",
+    "note": "Mandu’s grandfather",
+    "text": "He swore he could read the writing on the swords: “What a man keeps for himself is buried with him. What he gives away goes on walking.”"
+   },
+   {
+    "id": "father",
+    "at": [
+     1,
+     4
+    ],
+    "from": [
+     "grandfather"
+    ],
+    "name": "Lord Jyvar Dakshad",
+    "note": "Mandu’s father",
     "text": "Another Lord General once told Mandu it was a shame how things ended with him. Mandu did not reply."
    },
    {
     "id": "mandu",
     "at": [
      1,
-     4
+     5
     ],
     "from": [
      "father"
@@ -75,7 +88,7 @@
     "id": "aelayla",
     "at": [
      2,
-     4
+     5
     ],
     "wed": "mandu",
     "who": "aelayla",
@@ -86,7 +99,7 @@
     "id": "aesir",
     "at": [
      1,
-     5
+     6
     ],
     "from": [
      "mandu",
@@ -101,7 +114,7 @@
     "id": "raijeen",
     "at": [
      2,
-     5
+     6
     ],
     "from": [
      "mandu",
@@ -140,9 +153,9 @@
      "darion"
     ],
     "tie": "distant",
-    "name": "The elder Sulphs",
-    "note": "Names not recorded",
-    "text": "One of them, Bandar’s grandmother, taught him a rhyme about gods who only lay down to rest."
+    "name": "Garrun and Nashira Sulph",
+    "note": "Bandar’s grandparents",
+    "text": "Nashira taught Bandar a rhyme about gods who only lay down to rest."
    },
    {
     "id": "davorin",
@@ -155,7 +168,8 @@
     ],
     "name": "Davorin Sulph",
     "note": "Quartermaster, retired",
-    "text": "The twins’ uncle. He lives in a small manor above the northern terraces, and still has an old south-road map from his quartermaster years."
+    "text": "The twins’ uncle. He lives in a small manor above the northern terraces, and still has an old south-road map from his quartermaster years.",
+    "tie": "distant"
    },
    {
     "id": "bandar",
@@ -168,7 +182,8 @@
     ],
     "who": "bandar",
     "note": "General",
-    "text": "Head of the house, and Mandu’s oldest comrade in arms."
+    "text": "Head of the house, and Mandu’s oldest comrade in arms.",
+    "tie": "distant"
    },
    {
     "id": "narissa",
@@ -213,64 +228,103 @@
  },
  "rolt": {
   "history": [
-   "Twelve houses claim descent from Utilta’s Founders, and under the Founders’ Compact any of them may put a name to an empty throne. No one has had the chance in three hundred years. Fenice’s grandfather ruled, then his father, and now Fenice.",
+   "Twelve houses claim descent from Utilta’s Founders, and under the Founders’ Compact any of them may put a name to an empty throne. No one has had the chance in three hundred years. Three emperors named Fenice Rolt have sat there in a row: grandfather, father and son.",
    "The lion over the family vault is the size of a pony. There are Rolt cousins on the council and a Rolt nephew among the emperor’s knights, but only one child on the throne’s side of the family, and she prefers a sword to a speech."
   ],
   "people": [
    {
-    "id": "grandfather",
+    "id": "founder",
     "at": [
      1.5,
      0
     ],
-    "name": "Fenice’s grandfather",
-    "note": "Emperor. Name not recorded",
-    "text": "The standing orders of the Solward, the emperor’s own knights, were last revised in his reign."
+    "name": "The founder",
+    "note": "Name worn smooth",
+    "text": "The name over the Rolt vault has been touched by so many hands and winters that nobody can read it."
+   },
+   {
+    "id": "grandfather",
+    "at": [
+     1,
+     1
+    ],
+    "name": "Fenice Rolt the First",
+    "note": "Emperor, Fenice’s grandfather",
+    "text": "The standing orders of the Solward, the emperor’s own knights, were last revised in his reign.",
+    "tie": "distant",
+    "from": [
+     "founder"
+    ]
+   },
+   {
+    "id": "grandmother",
+    "at": [
+     2,
+     1
+    ],
+    "wed": "grandfather",
+    "name": "Empress Ismene Rolt",
+    "note": "Fenice’s grandmother",
+    "text": "She frightened Fenice to sleep with the story of the Sleeping Gods, and the rhyme that goes with it."
    },
    {
     "id": "old",
     "at": [
-     1.5,
-     1
+     1,
+     2
     ],
     "from": [
-     "grandfather"
+     "grandfather",
+     "grandmother"
     ],
-    "name": "The old emperor",
-    "note": "Fenice’s father. Name not recorded",
-    "text": "Aelayla remembers his Chancery. It held her in the cells beneath its steps four times."
+    "name": "Fenice Rolt the Second",
+    "note": "The old emperor, Fenice’s father",
+    "text": "He and his Empress opposed the match when their son was engaged to Aelayla. Aelayla remembers his Chancery: it held her in the cells beneath its steps four times."
+   },
+   {
+    "id": "mother",
+    "at": [
+     2,
+     2
+    ],
+    "wed": "old",
+    "name": "Empress Sabelle Rolt",
+    "note": "Fenice’s mother",
+    "text": "She thought her son eccentric, and never knew enough to say how."
    },
    {
     "id": "sister",
     "at": [
      0,
-     2
+     3
     ],
     "from": [
-     "old"
+     "old",
+     "mother"
     ],
-    "name": "Fenice’s sister",
-    "note": "Name not recorded",
+    "name": "Lady Corisande Rolt",
+    "note": "Fenice’s sister",
     "text": "Mother of Tavin."
    },
    {
     "id": "fenice",
     "at": [
      1,
-     2
+     3
     ],
     "from": [
-     "old"
+     "old",
+     "mother"
     ],
     "who": "rolt",
-    "note": "Emperor",
+    "note": "Fenice Rolt the Third, Emperor",
     "text": "Head of the house and of the empire. He was a soldier first."
    },
    {
     "id": "dayla",
     "at": [
      2,
-     2
+     3
     ],
     "wed": "fenice",
     "who": "dayla",
@@ -281,48 +335,49 @@
     "id": "oren",
     "at": [
      3,
-     2
+     3
     ],
     "from": [
-     "grandfather"
+     "grandfather",
+     "grandmother"
     ],
     "tie": "distant",
     "name": "Lord Oren Rolt",
-    "note": "Cousin, on the council",
+    "note": "Fenice’s cousin, on the council",
     "text": "He holds a minor seat on the council."
    },
    {
     "id": "cassian",
     "at": [
      4,
-     2
+     3
     ],
     "from": [
-     "grandfather"
+     "founder"
     ],
     "tie": "distant",
     "name": "Lord Cassian Rolt",
-    "note": "Second cousin, Advisor for the Interior",
+    "note": "Fenice’s second cousin, Advisor for the Interior",
     "text": "He had a minor seat and an excellent memory, and found the memory was worth more. He knows the twelve houses as a vintner knows his cellar."
    },
    {
     "id": "tavin",
     "at": [
      0,
-     3
+     4
     ],
     "from": [
      "sister"
     ],
     "name": "Tavin Rolt",
-    "note": "Officer of the Solward",
-    "text": "The Emperor’s nephew. He wears the lion among the emperor’s own knights."
+    "note": "Fenice’s nephew, officer of the Solward",
+    "text": "He wears the lion among the emperor’s own knights."
    },
    {
     "id": "madalene",
     "at": [
      1.5,
-     3
+     4
     ],
     "from": [
      "fenice",
@@ -336,12 +391,12 @@
     "id": "liora",
     "at": [
      3,
-     3
+     4
     ],
     "near": "madalene",
     "name": "Liora",
-    "note": "Cousin, from Faint",
-    "text": "She has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
+    "note": "Madalene’s cousin, from Faint",
+    "text": "She calls the Empress Aunt Dayla. She has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
    }
   ]
  },
@@ -609,8 +664,8 @@
      0,
      0
     ],
-    "name": "Corwin’s grandfather",
-    "note": "Three trade routes. Name not recorded",
+    "name": "Aldric Halle",
+    "note": "Three trade routes",
     "text": "He made the fortune."
    },
    {
@@ -620,8 +675,8 @@
      0
     ],
     "wed": "grandfather",
-    "name": "His wife",
-    "note": "“A good marriage.” Name not recorded",
+    "name": "Perrine Halle",
+    "note": "“A good marriage”",
     "text": "She made it respectable."
    },
    {
@@ -634,7 +689,7 @@
      "grandfather",
      "grandmother"
     ],
-    "name": "Lord Halle",
+    "name": "Lord Marcel Halle",
     "note": "Corwin’s father",
     "text": "A lord with creditors."
    },
