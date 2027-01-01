@@ -9,12 +9,23 @@
    {
     "id": "kavis",
     "at": [
-     1.5,
+     1,
      0
     ],
     "name": "Kavis Dakshad",
     "note": "Founder of the house",
     "text": "A negotiator who made peace between warring clans, eight hundred years ago."
+   },
+   {
+    "id": "nandira",
+    "at": [
+     2,
+     0
+    ],
+    "wed": "kavis",
+    "name": "Lady Nandira Dakshad",
+    "note": "Kavis’s wife",
+    "text": "The house begins with the two of them."
    },
    {
     "id": "eshvara",
@@ -23,7 +34,8 @@
      1
     ],
     "from": [
-     "kavis"
+     "kavis",
+     "nandira"
     ],
     "tie": "distant",
     "name": "Lady Eshvara",
@@ -33,7 +45,7 @@
    {
     "id": "bearer",
     "at": [
-     1.5,
+     1,
      2
     ],
     "from": [
@@ -45,18 +57,41 @@
     "text": "The Dakshad of the War of the Black Queen: a hero in Utilta and a pillager in Uwell. His two matched blades are still in the house."
    },
    {
+    "id": "ilvane",
+    "at": [
+     2,
+     2
+    ],
+    "wed": "bearer",
+    "name": "Lady Ilvane Dakshad",
+    "note": "Rhavan’s wife",
+    "text": "She married the man Utilta calls a hero and Uwell calls a pillager."
+   },
+   {
     "id": "grandfather",
     "at": [
      1,
      3
     ],
     "from": [
-     "bearer"
+     "bearer",
+     "ilvane"
     ],
     "tie": "distant",
     "name": "Lord Tovan Dakshad",
     "note": "Mandu’s grandfather",
     "text": "He swore he could read the writing on the swords: “What a man keeps for himself is buried with him. What he gives away goes on walking.”"
+   },
+   {
+    "id": "tamsira",
+    "at": [
+     2,
+     3
+    ],
+    "wed": "grandfather",
+    "name": "Lady Tamsira Dakshad",
+    "note": "Mandu’s grandmother",
+    "text": "Her husband swore he could read the swords."
    },
    {
     "id": "father",
@@ -65,11 +100,23 @@
      4
     ],
     "from": [
-     "grandfather"
+     "grandfather",
+     "tamsira"
     ],
     "name": "Lord Jyvar Dakshad",
     "note": "Mandu’s father",
     "text": "Another Lord General once told Mandu it was a shame how things ended with him. Mandu did not reply."
+   },
+   {
+    "id": "imara",
+    "at": [
+     2,
+     4
+    ],
+    "wed": "father",
+    "name": "Lady Imara Dakshad",
+    "note": "Mandu’s mother",
+    "text": "Her son became Lord General of Utilta."
    },
    {
     "id": "mandu",
@@ -78,7 +125,8 @@
      5
     ],
     "from": [
-     "father"
+     "father",
+     "imara"
     ],
     "who": "mandu",
     "note": "Lord General of Utilta",
@@ -136,12 +184,23 @@
    {
     "id": "darion",
     "at": [
-     1.5,
+     1,
      0
     ],
     "name": "Darion Sulph",
     "note": "Lord Commander in the Eliant Wars",
     "text": "A minor lord’s son who held the eastern border and made the family’s name."
+   },
+   {
+    "id": "adanna",
+    "at": [
+     2,
+     0
+    ],
+    "wed": "darion",
+    "name": "Adanna Sulph",
+    "note": "Darion’s wife",
+    "text": "She married a minor lord’s son, and he made the family’s name on the eastern border."
    },
    {
     "id": "elders",
@@ -150,7 +209,8 @@
      1
     ],
     "from": [
-     "darion"
+     "darion",
+     "adanna"
     ],
     "tie": "distant",
     "name": "Garrun and Nashira Sulph",
@@ -347,9 +407,20 @@
     "text": "He holds a minor seat on the council."
    },
    {
-    "id": "cassian",
+    "id": "celandre",
     "at": [
      4,
+     3
+    ],
+    "wed": "oren",
+    "name": "Lady Celandre Rolt",
+    "note": "Oren’s wife",
+    "text": "She married into the Emperor’s side of the family."
+   },
+   {
+    "id": "cassian",
+    "at": [
+     5,
      3
     ],
     "from": [
@@ -396,14 +467,14 @@
     "near": "madalene",
     "name": "Liora",
     "note": "Madalene’s cousin, from Faint",
-    "text": "She calls the Empress Aunt Dayla. She has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
+    "text": "Her mother is Dayla’s sister, who married into Faint to end a quarrel about a river. Liora has a workshop at a college across the sea, and brass goggles pushed up into a great deal of hair."
    }
   ]
  },
  "aisech": {
   "history": [
    "When the War of the Black Queen ruined the land above Uwell, somebody had to gather the people who were left. The Aisech did. They brought the survivors together underground, set the mines to work and gave the dark a law.",
-   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. The house has kept its people alive with hard bargains, and it knows what they cost."
+   "The rule passes to a Matriarch, and every one of them has sat in the same silver cobra. The house has kept its people alive with hard bargains, and it knows what they cost. Madam Nidus sits in the cobra now. She had a husband once, and he died."
   ],
   "people": [
    {
@@ -429,6 +500,17 @@
     "who": "nidus",
     "note": "Matriarch of Uwell",
     "text": "She says that in Uwell even family must sleep with one eye open."
+   },
+   {
+    "id": "husband",
+    "at": [
+     0,
+     1
+    ],
+    "wed": "nidus",
+    "name": "Nidus’s husband",
+    "note": "Died before Book One",
+    "text": "He is gone, and Nidus rules without him."
    },
    {
     "id": "hidden",
@@ -682,7 +764,7 @@
    {
     "id": "father",
     "at": [
-     0.5,
+     0,
      1
     ],
     "from": [
@@ -694,13 +776,25 @@
     "text": "A lord with creditors."
    },
    {
+    "id": "odette",
+    "at": [
+     1,
+     1
+    ],
+    "wed": "father",
+    "name": "Lady Odette Halle",
+    "note": "Corwin’s mother",
+    "text": "She married a lord with creditors."
+   },
+   {
     "id": "corwin",
     "at": [
      0.5,
      2
     ],
     "from": [
-     "father"
+     "father",
+     "odette"
     ],
     "name": "Corwin Halle",
     "note": "Student at the Academy",
