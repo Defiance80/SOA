@@ -43,6 +43,7 @@ Opening the files by double-click doesn't work: the pages ask for their pictures
 | `/books/listen` | Scenes from the books, read aloud |
 | `/gallery/khalderis-the-black-queen`, `/gallery/where-thought-becomes-reality`, `/gallery/silk-roads-doused-by-flames`, `/gallery/the-whisper-before-the-siege`, `/gallery/patience-chase`, `/gallery/the-crown-unmade-by-thunder` | One page for each film, with the player on it |
 | `/black-anime`, then `/girls` under it | The two Black anime pages |
+| `/author`, `/contact` | About Cory, and the contact form |
 | `/legal/terms`, `/legal/privacy`, `/legal/disclaimer`, `/legal/copyright` | The small print |
 
 - **Write links the short way** in pages and content files, such as `houses.html#rolt`. `build.py` turns them into `/world/houses#rolt`, using the `PATHS` list near its top.
@@ -119,6 +120,21 @@ Before opening, add a rate limit for `/api/checkout` in Vercel under Firewall, s
 Vercel reads a new or changed key on the next deployment, not right away.
 
 Test the till with `node --test api-tests/checkout.test.js` from the top of the repository.
+
+## The contact page
+How it works: the form at `/contact` sends the message to `api/contact.js`, which runs on Vercel and asks Resend, an email company, to deliver it. Press Reply on the email and your answer goes to the visitor.
+
+It needs two settings in Vercel, under Settings, Environment Variables. **Neither one ever goes in this repository**, because anyone could read them here:
+- `RESEND_API_KEY`: the key Resend gives you. It works like a password for sending email.
+- `CONTACT_TO`: the address that receives the messages. Visitors never see it.
+
+Vercel reads new settings on the next deployment, so redeploy after adding them. Until both are there, the page says the form isn't open yet.
+
+- **The sender.** At first the email comes from Resend's test address, which only delivers to the address you opened the Resend account with. So `CONTACT_TO` must be that same address. To use any other, verify shadowsascended.com at Resend, then add `CONTACT_FROM`, such as `Shadows of Ascension <website@shadowsascended.com>`.
+- **The choices under "What is it about?"** are in `content/contact.json`. Run `build.py` after a change.
+- **Spam.** A hidden box catches simple spam programs, and only our own page can send. One visitor can send 5 messages in 10 minutes, but that count is kept loosely. Before you open the form, add a rate limit for `/api/contact` in Vercel under Firewall, so a bot can't flood your inbox.
+
+Test it with `node --test api-tests/contact.test.js` from the top of the repository.
 
 ## Newsletter, contact address and legal pages
 `content/site.json` holds these. Change it, then run `build.py`.

@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="assets/contact.css">
+<header class="banner"><img src="assets/img/scenes/lesson.webp" alt="Aelayla, a Black scholar with gold stars in her braids, shares an old picture book with young Raijeen by candlelight" width="1920" height="1080"><div class="title"><h1>Contact Cory Austin</h1><p>Readers, writers, bookstores, filmmakers: the door is open.</p></div></header>
+<section class="write">
+  <p class="notice" role="status">Opening the form…</p>
+  <noscript><p class="notice">The form needs JavaScript, which is turned off in this browser.</p></noscript>
+  <form class="framed" hidden>
+    <div class="pair">
+      <p><label for="from-name">Your name</label><input id="from-name" name="name" autocomplete="name" required maxlength="100"></p>
+      <p><label for="from-email">Your email address</label><input id="from-email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
+    </div>
+    <p><label for="about">What is it about?</label><select id="about" name="topic" required><option value="">Choose one</option>{{contact_topics}}</select></p>
+    <p><label for="message">Your message</label><textarea id="message" name="message" rows="8" required maxlength="5000"></textarea></p>
+    <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
+    <button class="plaque lit" type="submit">Send the message</button>
+    <p class="wrong" role="alert"></p>
+    <p class="fine">We use your details only to answer you. See the <a href="privacy.html#messages">privacy policy</a>.</p>
+  </form>
+  <div class="sent framed" tabindex="-1" hidden><h2>Message sent</h2><p>Thank you for writing. If it needs an answer, it will come to the email address you gave.</p><p><a class="go" href="books.html">See the books</a></p></div>
+</section>
+<script src="assets/contact.js" defer></script>
