@@ -1273,7 +1273,7 @@ def crumbs(steps):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}<li aria-current="page">{safe(steps[-1][0])}</li></ol></nav>\n'
 
 
-CORY = {"@type": "Person", "@id": ADDRESS + "/author#cory-austin", "name": "Cory Austin", "url": ADDRESS + "/author"}
+CORY = {"@type": "Person", "@id": ADDRESS + "/author#cory-austin", "name": "Cory Austin", "url": ADDRESS + "/author", "image": ADDRESS + "/assets/img/cory-austin.webp"}
 if settings["profiles"]:      # Cory's own pages elsewhere, such as Goodreads. They tell search engines this is the same person.
     CORY["sameAs"] = settings["profiles"]
 SERIES = {"@type": "BookSeries", "@id": ADDRESS + "/books#series", "name": "Shadows of Ascension", "alternateName": "Shadows of Ascension by Cory Austin", "genre": ["Dark fantasy", "Science fantasy"], "url": ADDRESS + "/books", "author": CORY}

@@ -671,3 +671,9 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
 .said{display:block;font:italic 400 19px/1.4 Fell,serif;color:#d9c79a}
 @media(max-width:900px){.aloud dl{grid-template-columns:1fr 1fr}.aloud dt{font-size:26px}.aloud dd{font-size:19px}}
 .about .said{text-align:center;margin:-4px 0 6px}
+/* the author's picture in a ring of gold rope */
+.medal{position:relative;width:300px;aspect-ratio:1;padding:25px;filter:drop-shadow(0 10px 26px #000c)}
+.medal img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.medal::after{content:"";position:absolute;inset:0;background:url(img/ring.webp?v=3b0525bd) center/100%}
+.banner:has(.medal){grid-template-columns:auto 1fr;column-gap:clamp(24px,4vw,56px);align-items:center;align-content:end;padding-left:max(var(--gutter),calc(50vw - 620px));padding-bottom:34px}.banner .medal+.title{margin:0;padding-left:0}
+@media(max-width:900px){.banner:has(.medal){grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:18px;padding:120px 20px 24px}.medal{width:250px;padding:21px}}
