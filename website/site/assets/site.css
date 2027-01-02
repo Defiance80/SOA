@@ -654,7 +654,11 @@ footer p{text-wrap:balance;margin:0 0 .3em;max-width:none;color:#bccabb;font-siz
 @media(max-width:900px){.volume.first{padding-top:90px}.cast-row{grid-template-columns:repeat(2,1fr)}.details div{grid-template-columns:7em 1fr}}
 .hook{font-size:1.3em;line-height:1.35;color:#f2dca4}
 /* The faiths of Eloquence */
-.faith h2{margin:0 0 .35em}.faith .tag{margin:0 0 6px}.faith .wide{width:100%;aspect-ratio:4/3;object-fit:cover}.faith blockquote{margin:1em 0;padding-left:20px;border-left:2px solid var(--gold)}
+.faith h2{margin:0 0 .35em}.faith .tag{margin:0 0 6px}.faith .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.faith .chart{--rope:34px;position:relative;align-self:start;padding:calc(var(--rope)/2)}.faith .chart .wide{display:block;margin:0}
+.faith .chart::after{content:"";position:absolute;inset:0;border:var(--rope) solid transparent;border-image:url(img/frame.webp?v=c79d853e) 64/var(--rope) round;pointer-events:none;filter:drop-shadow(0 3px 6px #000c)}
+@media(max-width:900px){.faith .chart{--rope:28px}}
+.faith blockquote{margin:1em 0;padding-left:20px;border-left:2px solid var(--gold)}
 .wonder{border-top:1px solid #d9b25e59;padding-top:14px}.wonder b{color:var(--gold);font-weight:400}.creed blockquote{text-align:center;margin:1.2em auto}.creed.last{padding-bottom:70px}
 .beast{position:relative;isolation:isolate;scroll-margin-top:70px;border-top:1px solid #d9b25e40;background:#050b09}
 .beast>img{display:block;width:100%;height:min(86svh,56vw);object-fit:cover;mask:linear-gradient(#000 76%,#0000)}
